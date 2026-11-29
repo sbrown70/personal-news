@@ -124,6 +124,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; text-align: cen
     <button class="btn" id="hideRead" aria-pressed="false">Hide read</button>
     <button class="btn" id="markAll">Mark all read</button>
     <button class="btn" id="syncBtn" aria-pressed="false" style="display:none">Sync…</button>
+    <button class="btn" id="fetchNow" style="display:none" title="Rebuild the page with fresh feeds now (uses your sync token)">Fetch now</button>
   </div>
   <main id="main"></main>
   <footer>Built from public RSS feeds. Read state and Read later are stored in this browser, and synced through GitHub if you set that up (Read later → Sync).</footer>
@@ -453,6 +454,9 @@ function render() {
   const status = state.tab === "status";
   document.getElementById("toolbar").style.display = status ? "none" : "";
   document.getElementById("hideRead").setAttribute("aria-pressed", state.hideRead);
+  const fb = document.getElementById("fetchNow");
+  fb.style.display = ghOn() && state.tab !== "status" ? "" : "none";
+  if (!fetchJob.running) fb.textContent = fetchJob.msg || "Fetch now";
   const sb = document.getElementById("syncBtn");
   sb.style.display = state.tab === "later" ? "" : "none";
   sb.setAttribute("aria-pressed", !!state.syncOpen);
@@ -465,6 +469,42 @@ function markRead(ids, value) {
   store.set("read", read); store.set("readGone", readGone);
   ghSoon();
 }
+// ---- Fetch now: starts the site's build on GitHub Actions with the sync token, waits, then reloads.
+// The token needs the personal-news repo with Actions: Read and write (see SYNC.md).
+const fetchJob = { running: false, msg: "" };
+const siteRepo = () => location.hostname.endsWith(".github.io") ? (location.pathname.split("/").filter(Boolean)[0] || "personal-news") : "personal-news";
+async function fetchNow() {
+  if (fetchJob.running || !ghOn()) return;
+  const btn = document.getElementById("fetchNow"), c = gh.cfg;
+  const api = `https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(siteRepo())}/actions`;
+  const hdr = { Authorization: `Bearer ${c.token}`, Accept: "application/vnd.github+json" };
+  const say = m => { btn.textContent = m; };
+  fetchJob.running = true; fetchJob.msg = "";
+  const started = Date.now();
+  try {
+    say("Starting…");
+    const r = await fetch(`${api}/workflows/build.yml/dispatches`, { method: "POST", headers: hdr, body: JSON.stringify({ ref: "main" }) });
+    if (r.status === 403 || r.status === 404) throw new Error("Token needs Actions access (see SYNC.md)");
+    if (!r.ok) throw new Error(`GitHub said ${r.status}`);
+    let run = null;
+    while (Date.now() - started < 10 * 60 * 1000) {
+      await new Promise(res => setTimeout(res, 10000));
+      const secs = Math.round((Date.now() - started) / 1000);
+      say(`Fetching… ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`);
+      const j = await (await fetch(`${api}/workflows/build.yml/runs?event=workflow_dispatch&per_page=1`, { headers: hdr, cache: "no-store" })).json();
+      run = (j.workflow_runs || []).find(x => Date.parse(x.created_at) >= started - 60000);
+      if (run && run.status === "completed") break;
+    }
+    if (!run || run.status !== "completed") throw new Error("Still running; reload in a minute");
+    if (run.conclusion !== "success") throw new Error("The build failed; try again later");
+    say("Done, reloading…");
+    await ghSync();
+    setTimeout(() => location.reload(), 15000);  // give GitHub Pages a moment to publish
+  } catch (e) {
+    fetchJob.running = false; fetchJob.msg = e.message; say(e.message);
+  }
+}
+document.getElementById("fetchNow").onclick = fetchNow;
 function setSyncMsg(m) { state.syncMsg = m; const el = document.getElementById("syncMsg"); if (el) el.textContent = m; }
 const byId = id => DATA.clusters.find(c => c.id === id) || DATA.held.find(c => c.id === id) || Object.values(later).map(v => v.c).find(c => c.id === id);
 

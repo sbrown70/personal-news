@@ -17,6 +17,17 @@ With it, the page saves both to a file (`state.json`) in a private repo of yours
    - On iPhone, the browser and the home-screen app are separate, so connect both.
    - To get the token onto your phone, paste it into a note, copy it from there, then delete the note.
 
+## Fetch now button (optional)
+
+Once a device is connected, a **Fetch now** button appears next to Hide read. It starts the page's build on GitHub right away instead of waiting for the hourly run, then reloads the page when it's done (about 2–3 minutes).
+
+It uses the same token, which needs one more permission. Open github.com/settings/personal-access-tokens, click the **Daily Brief sync** token, then **Edit**:
+- Repository access: add `personal-news` (keep `daily-brief-state`).
+- Repository permissions → **Actions: Read and write**.
+- Save. The token value stays the same, so there's nothing to re-paste.
+
+Without that permission, the button says "Token needs Actions access".
+
 ## How it behaves
 
 - Changes save a few seconds after you make them, and again when you leave the page. Opening the page or coming back to it pulls changes from your other devices.
