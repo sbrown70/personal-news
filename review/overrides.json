@@ -3,6 +3,7 @@
   "themes": [
     "Detailed reporting on what the new Democratic House and Senate majorities plan to do (agenda, oversight, regulation) is wanted, even when it reads as analysis (Empowered Democrats Aim at Weakened Regulation and Corporate Corruption).",
     "Completed baseball signings, trades and hires are wanted even when only one outlet has reported them so far (Sánchez joining Marlins on 1-year contract; Guardians bringing back Griffin on 3-year deal).",
+    "Substantive reporting on how A.I. is changing science, math and research is wanted, even as a single-outlet feature (A.I. Has Upended Math. Is Physics Next?; How A.I. Is Transforming Mathematics).",
     "Exclude forum posts and discussion threads from any source (Knife sharpener thoughts and knife angle musings | Off-Topic Discussion forum).",
     "Light or quirky stories are welcome when they earned their place: covered by two outlets or picked for WaPo's The 7 (Bigfoot, Fiona the hippo, record bird migration)."
   ],
@@ -30,6 +31,14 @@
     "4ab76ccf5e48": {
       "note": "What newly empowered Democrats plan (oversight, regulation, corporate corruption): detailed reporting on the new majorities' agenda has big implications, show it",
       "added": "2026-11-26"
+    },
+    "15100b91bf6e": {
+      "note": "A.I. upending math and physics: substantive reporting on A.I.'s effect on science, wanted",
+      "added": "2026-11-29"
+    },
+    "5429f92d5e1b": {
+      "note": "How A.I. is transforming mathematics: substantive A.I.-and-science reporting, wanted",
+      "added": "2026-11-29"
     }
   },
   "hide": {
