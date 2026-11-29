@@ -2,7 +2,7 @@
 
 A personal news page for one reader. It combines their RSS feeds (formerly in Feedly) with public replacements for their morning newsletters (NYT Morning Briefing, WaPo headlines, MLB Morning Lineup, The Athletic). Duplicate coverage merges into one card with a link per outlet; rumor, clickbait and minor single-outlet stories are held back. Live at https://sbrown70.github.io/personal-news/.
 
-**No logins, ever.** Everything uses public feeds; the reader logs in on the news sites themselves when they click through. Don't add anything that needs credentials, API keys or GitHub secrets without asking.
+**No logins, ever.** Everything uses public feeds; the reader logs in on the news sites themselves when they click through. Don't add anything that needs credentials, API keys or GitHub secrets without asking. The one exception, which the reader chose: optional read-state sync uses a GitHub token kept only in each browser, writing to their private `daily-brief-state` repo (see SYNC.md).
 
 ## How it works
 

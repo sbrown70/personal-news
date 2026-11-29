@@ -126,7 +126,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; text-align: cen
     <button class="btn" id="syncBtn" aria-pressed="false" style="display:none">Sync…</button>
   </div>
   <main id="main"></main>
-  <footer>Built from public RSS feeds. Read state and Read later are stored only in this browser (Read later has a Sync button).</footer>
+  <footer>Built from public RSS feeds. Read state and Read later are stored in this browser, and synced through GitHub if you set that up (Read later → Sync).</footer>
 </div>
 <script>
 const DATA = /*__DATA__*/null;
@@ -142,6 +142,9 @@ let read = store.get("read", {});
 const savedIds = new Set(Object.values(store.get("later", {})).flatMap(v => v.c.links.map(l => l.id)));
 for (const k in read) if (now - read[k] > 8 * 86400 && !savedIds.has(k)) delete read[k];
 store.set("read", read);
+// Stories marked unread again, remembered so GitHub sync doesn't bring the read mark back. Kept 8 days.
+let readGone = store.get("readGone", {});
+for (const k in readGone) if (now - readGone[k] > 8 * 86400) delete readGone[k];
 
 // Read later: lead link id -> a copy of the story, so it stays after it ages off the page.
 // Kept until you remove it. Lives only in this browser.
@@ -167,6 +170,7 @@ function toggleLater(c) {
     delete laterGone[laterKey(c)];
   }
   store.set("later", later); store.set("laterGone", laterGone);
+  ghSoon();
 }
 
 // ---- Read later sync: a code you copy on one device and paste on another. No server involved.
@@ -197,7 +201,96 @@ function mergeLater(other) {
     if (!later[k]) laterGone[k] = Math.max(laterGone[k] || 0, t);
   }
   store.set("later", later); store.set("laterGone", laterGone);
+  ghSoon();
   return { added, removed };
+}
+
+// ---- GitHub sync (optional). Read marks and Read later are saved as state.json in a private
+// repo of your own, using a token stored only in this browser. Works like Shop Book's saving.
+const gh = { cfg: store.get("ghsync", {}), sha: null, timer: null, busy: false, again: false, last: store.get("ghsyncLast", 0), err: "" };
+if (!gh.cfg.owner && location.hostname.endsWith(".github.io")) gh.cfg.owner = location.hostname.split(".")[0];
+if (!gh.cfg.repo) gh.cfg.repo = "daily-brief-state";
+const ghOn = () => !!(gh.cfg.token && gh.cfg.owner && gh.cfg.repo);
+const b64e = str => btoa(unescape(encodeURIComponent(str)));
+const b64d = str => decodeURIComponent(escape(atob(str.replace(/\n/g, ""))));
+async function ghReq(method, body) {
+  const c = gh.cfg;
+  const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/state.json`, {
+    method, cache: "no-store",
+    headers: { Authorization: `Bearer ${c.token}`, Accept: "application/vnd.github+json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (method === "GET" && r.status === 404) {
+    // Missing file is fine (first sync); a missing repo or unseen repo is not.
+    const repo = await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}`, { cache: "no-store", headers: { Authorization: `Bearer ${c.token}` } });
+    if (repo.ok) return null;
+  }
+  if (!r.ok) {
+    const e = new Error(r.status === 401 ? "The token was rejected (expired or mistyped). Make a new one and paste it again."
+      : r.status === 404 ? `Couldn't find ${c.owner}/${c.repo}, or the token can't see it.`
+      : r.status === 403 ? "The token can't write to that repo. Give it Contents: Read and write."
+      : `GitHub said ${r.status}.`);
+    e.status = r.status; throw e;
+  }
+  return r.json();
+}
+const sortObj = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
+const snapshot = () => ({ v: 1, read: sortObj(read), readGone: sortObj(readGone), later: sortObj(later), laterGone: sortObj(laterGone) });
+// Per story, the newer of "marked/saved" and "unmarked/removed" wins.
+function mergeMap(mine, gone, theirs, theirsGone, time) {
+  for (const [k, v] of Object.entries(theirs || {})) {
+    if ((mine[k] && time(mine[k]) >= time(v)) || (gone[k] || 0) >= time(v)) continue;
+    mine[k] = v; delete gone[k];
+  }
+  for (const [k, t] of Object.entries(theirsGone || {})) {
+    if (mine[k] && time(mine[k]) < t) delete mine[k];
+    if (!mine[k] && (gone[k] || 0) < t) gone[k] = t;
+  }
+}
+function prune() {
+  const t = Date.now() / 1000, keep = new Set(Object.values(later).flatMap(v => v.c.links.map(l => l.id)));
+  for (const k in read) if (t - read[k] > 8 * 86400 && !keep.has(k)) delete read[k];
+  for (const k in readGone) if (t - readGone[k] > 8 * 86400) delete readGone[k];
+  for (const k in laterGone) if (t - laterGone[k] > 90 * 86400) delete laterGone[k];
+}
+function saveLocal() { store.set("read", read); store.set("readGone", readGone); store.set("later", later); store.set("laterGone", laterGone); }
+async function ghSync() {
+  if (!ghOn()) return;
+  if (gh.busy) { gh.again = true; return; }
+  gh.busy = true; clearTimeout(gh.timer); gh.timer = null;
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const f = await ghReq("GET");
+      let remote = "";
+      gh.sha = f ? f.sha : null;
+      if (f) {
+        remote = b64d(f.content);
+        const o = JSON.parse(remote);
+        mergeMap(read, readGone, o.read, o.readGone, x => x);
+        mergeMap(later, laterGone, o.later, o.laterGone, x => x.saved);
+        prune(); saveLocal();
+      }
+      const mine = JSON.stringify(snapshot());
+      if (mine === remote) break;
+      try {
+        await ghReq("PUT", { message: "Sync reading state", content: b64e(mine), ...(gh.sha ? { sha: gh.sha } : {}) });
+        break;
+      } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; }  // another device saved first: re-read and merge
+    }
+    gh.last = Date.now() / 1000; store.set("ghsyncLast", gh.last); gh.err = "";
+  } catch (e) { gh.err = e.message || "Sync failed."; }
+  gh.busy = false;
+  const typing = ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
+  if (!typing) render(); else { const el = document.getElementById("ghStatus"); if (el) el.textContent = ghStatusText(); }
+  if (gh.again) { gh.again = false; ghSync(); }
+}
+function ghSoon() { if (!ghOn()) return; clearTimeout(gh.timer); gh.timer = setTimeout(ghSync, 4000); }
+function ghStatusText() {
+  if (gh.busy) return "Syncing…";
+  if (gh.err) return gh.err;
+  if (!gh.last) return "Not synced yet.";
+  const m = Math.round((Date.now() / 1000 - gh.last) / 60);
+  return `Synced ${m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.round(m / 60) + " h ago"}.`;
 }
 
 // "New" = first seen after your previous visit (a visit = 30+ minutes since the last one).
@@ -317,7 +410,15 @@ function renderList() {
   };
   let note = notes[state.tab] ? `<p class="note">${notes[state.tab]}</p>` : "";
   if (state.tab === "later" && state.syncOpen) note += `<div class="sync">
-    <p>Copy a sync code here and paste it on your other device (or in the home-screen app). Pasting merges: stories saved on either side are kept, and ones you removed stay removed. Do it both ways to match fully.</p>
+    <p><b>Automatic sync (GitHub).</b> Keeps read marks and Read later the same on every device, through a private repo of yours.</p>
+    ${ghOn() ? `<p>Connected to ${esc(gh.cfg.owner)}/${esc(gh.cfg.repo)}. <span id="ghStatus">${esc(ghStatusText())}</span></p>
+    <div class="row"><button class="btn" id="ghNow">Sync now</button><button class="btn" id="ghOff">Disconnect this device</button></div>`
+    : `<div class="row"><input class="btn" id="ghOwner" placeholder="GitHub username" value="${esc(gh.cfg.owner || "")}" autocapitalize="off" spellcheck="false">
+      <input class="btn" id="ghRepo" placeholder="Repository" value="${esc(gh.cfg.repo || "")}" autocapitalize="off" spellcheck="false"></div>
+    <div class="row"><input class="btn" id="ghToken" type="password" placeholder="Paste token (github_pat_…)" autocomplete="off" style="flex:1;min-width:0"></div>
+    <div class="row"><button class="btn" id="ghSave">Save &amp; test</button></div>
+    <p class="msg" id="ghStatus">${esc(gh.err)}</p>`}
+    <p style="margin-top:14px"><b>Or copy and paste.</b> Copy a sync code here and paste it on your other device (or in the home-screen app). Pasting merges: stories saved on either side are kept, and ones you removed stay removed. Do it both ways to match fully.</p>
     <div class="row"><button class="btn" id="syncCopy">Copy sync code</button>${navigator.share ? '<button class="btn" id="syncShare">Share…</button>' : ""}</div>
     <textarea id="syncIn" placeholder="Paste a sync code from your other device" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
     <div class="row"><button class="btn" id="syncMerge">Merge into this device</button></div>
@@ -359,8 +460,9 @@ function render() {
 
 function markRead(ids, value) {
   const t = Date.now() / 1000;
-  for (const id of ids) { if (value) read[id] = t; else delete read[id]; }
-  store.set("read", read);
+  for (const id of ids) { if (value) { read[id] = t; delete readGone[id]; } else { delete read[id]; readGone[id] = t; } }
+  store.set("read", read); store.set("readGone", readGone);
+  ghSoon();
 }
 function setSyncMsg(m) { state.syncMsg = m; const el = document.getElementById("syncMsg"); if (el) el.textContent = m; }
 const byId = id => DATA.clusters.find(c => c.id === id) || DATA.held.find(c => c.id === id) || Object.values(later).map(v => v.c).find(c => c.id === id);
@@ -374,6 +476,20 @@ document.addEventListener("click", e => {
       .then(() => setSyncMsg(`Copied a code for ${Object.keys(later).length} saved stories. Paste it on your other device.`))
       .catch(() => setSyncMsg("Couldn't copy automatically. Try Share… instead, or tap Copy again."));
     return;
+  }
+  if (e.target.closest("#ghSave")) {
+    const v = id => document.getElementById(id).value.trim();
+    gh.cfg = { owner: v("ghOwner"), repo: v("ghRepo"), token: v("ghToken") };
+    if (!ghOn()) { gh.err = "Fill in all three boxes."; render(); return; }
+    store.set("ghsync", gh.cfg); gh.err = ""; gh.last = 0;
+    document.getElementById("ghStatus").textContent = "Testing…";
+    ghSync().then(() => { if (gh.err) { gh.cfg.token = ""; store.set("ghsync", gh.cfg); render(); } });
+    return;
+  }
+  if (e.target.closest("#ghNow")) { ghSync(); return; }
+  if (e.target.closest("#ghOff")) {
+    if (!confirm("Disconnect this device? Your reads stay here and in the repo; this device just stops syncing.")) return;
+    gh.cfg.token = ""; store.set("ghsync", gh.cfg); gh.err = ""; render(); return;
   }
   if (e.target.closest("#syncShare")) { makeSyncCode().then(code => navigator.share({ text: code })).catch(() => {}); return; }
   if (e.target.closest("#syncMerge")) {
@@ -410,6 +526,9 @@ document.getElementById("updated").textContent = "Updated " + new Date(DATA.gene
 if (!["top", "later", "all", "promoted", "demoted", "held", "status", ...DATA.sections.map(s => s.id)].includes(state.tab)) state.tab = "top";
 if (state.tab === "top" && !topClusters().length) state.tab = "all";
 render();
+// Pull other devices' changes on open and when you come back to the page; save pending changes when you leave.
+ghSync();
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" || gh.timer) ghSync(); });
 </script>
 </body>
 </html>
