@@ -32,7 +32,7 @@ a { color: inherit; }
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
 header { padding: 28px 0 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 h1 { margin: 0; font: 700 28px/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.01em; }
-.updated { color: var(--muted); font-size: 13px; }
+.updated { color: var(--muted); font-size: 13px; text-align: right; line-height: 1.35; }
 nav.tabs {
   position: sticky; top: 0; z-index: 5; background: var(--bg);
   display: flex; gap: 4px; overflow-x: auto; padding: 10px 0; border-bottom: 1px solid var(--line);
@@ -448,6 +448,7 @@ function renderStatus() {
 }
 
 function render() {
+  if (typeof renderUpdated === "function" && document.getElementById("updated").textContent) renderUpdated();
   renderTabs();
   const status = state.tab === "status";
   document.getElementById("toolbar").style.display = status ? "none" : "";
@@ -522,7 +523,15 @@ document.getElementById("markAll").onclick = () => {
 };
 document.getElementById("q").oninput = e => { state.q = e.target.value.trim(); document.getElementById("main").innerHTML = renderList(); };
 
-document.getElementById("updated").textContent = "Updated " + new Date(DATA.generated * 1000).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+// Header status: when feeds were last fetched, when Claude last reviewed, and (if set up) last GitHub sync.
+function renderUpdated() {
+  const fmt = t => new Date(t * 1000).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+  const parts = [`Fetched ${fmt(DATA.generated)}`];
+  if (DATA.reviewed) parts.push(`Reviewed ${fmt(DATA.reviewed)}`);
+  if (ghOn()) parts.push(gh.err ? "Sync error" : ghStatusText().replace(/\.$/, ""));
+  document.getElementById("updated").innerHTML = parts.map(esc).join("<br>");
+}
+renderUpdated();
 if (!["top", "later", "all", "promoted", "demoted", "held", "status", ...DATA.sections.map(s => s.id)].includes(state.tab)) state.tab = "top";
 if (state.tab === "top" && !topClusters().length) state.tab = "all";
 render();

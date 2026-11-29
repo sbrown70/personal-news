@@ -625,8 +625,14 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
             log(f"   passed via {c['signal']}: [{c['links'][0]['outlet']}] {c['title'][:90]}")
 
     out_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        last_review = json.loads((ROOT / "review" / "decisions.json").read_text()).get("last_review", "")
+        reviewed_at = calendar.timegm(time.strptime(last_review, "%Y-%m-%dT%H:%M:%SZ")) if last_review else 0
+    except Exception:  # noqa: BLE001
+        reviewed_at = 0
     page_data = {
         "generated": now,
+        "reviewed": reviewed_at,
         "sections": cfg["sections"],
         "clusters": clusters,
         "held": held,
