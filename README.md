@@ -2,7 +2,7 @@
 
 A personal news page that combines my RSS feeds and newsletter sources into one list. When several outlets cover the same story, it shows **one card with a link to each outlet's version**.
 
-It is rebuilt every hour by GitHub Actions and published with GitHub Pages. It uses only public RSS feeds, so there are no logins, passwords, API keys or secrets anywhere. If a link goes to a paywalled site, you log in on that site as usual.
+It is rebuilt every hour by GitHub Actions (or on demand with the page's Fetch now button) and published with GitHub Pages. It uses only public RSS feeds, so the build needs no logins, passwords, API keys or secrets. If a link goes to a paywalled site, you log in on that site as usual. The one optional exception: syncing read marks and Read later across devices uses a GitHub token kept only in your own browser (see SYNC.md).
 
 ## How it works
 
