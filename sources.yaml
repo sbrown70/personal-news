@@ -33,6 +33,16 @@
 #   pass_authors  bylines that always show and skip the rumor rules.
 #   pass_keywords  regexes; a headline matching one passes the gate.
 #
+# Keeping analysis on its own card (never merged with other outlets' coverage):
+#   standalone          true = every story from this source gets its own card.
+#   standalone_authors  bylines whose stories get their own card.
+#   standalone_titles   regexes; a matching headline gets its own card.
+#   merge_only_news     true = only headlines matching news_patterns may merge;
+#                       everything else from the source is treated as analysis
+#                       and gets its own card.
+#   news_patterns       regexes for merge_only_news.
+#   analysis_patterns   regexes that mark a headline as analysis even if it matches news_patterns.
+#
 # Dropping entirely (listed under "Filtered out" on the Feeds tab, never shown):
 #   only_authors   keep only posts whose byline contains one of these names.
 #   exclude_titles regexes; a matching headline is dropped.
@@ -120,6 +130,7 @@ sources:
     rumor_rules: true
     drop_question_headlines: true
     pass_authors: [David Adler, Mike Petriello, Tom Tango]
+    standalone_authors: [David Adler, Mike Petriello, Tom Tango]   # Statcast analysis
     # Reported transactions, hires and injuries pass even when only one outlet has them.
     # Shared with The Athletic MLB and ESPN MLB below (*transactions).
     pass_keywords: &transactions
@@ -140,12 +151,14 @@ sources:
     outlet: The Athletic
     section: baseball
     retention_hours: 336
+    standalone: true
     urls: [https://www.nytimes.com/athletic/rss/author/eno-sarris/]
 
   - name: The Athletic - Jesus Cano (Braves beat)
     outlet: The Athletic
     section: baseball
     retention_hours: 168
+    standalone: true
     urls: [https://www.nytimes.com/athletic/rss/author/jesus-cano/]
 
   - name: The Athletic MLB (replaces Athletic emails)
@@ -154,12 +167,39 @@ sources:
     gate: true
     rumor_rules: true
     pass_keywords: *transactions
+    standalone_authors: [Eno Sarris]
+    standalone_titles: ["\\b(Braves|Pirates)\\b"]   # team coverage stays on its own card
+    # News (transactions, injuries, labor and legal moves) can merge with MLB.com/ESPN;
+    # anything else from The Athletic counts as analysis and keeps its own card.
+    merge_only_news: true
+    news_patterns:
+      - "\\(sources?\\)"
+      - "\\bsources?\\s*$"
+      - "\\b\\d+-year\\b"
+      - "\\bagree(s|d)? (to|on)\\b"
+      - "\\bagreement\\b"
+      - "\\b(signs?|signing|signed|re-signs?)\\b"
+      - "\\bbring(s|ing)? back\\b"
+      - "\\b(joins|joining|returns? to)\\b"
+      - "\\b(trades?|traded|acquires?|acquired|claims?|claimed|designated|released)\\b"
+      - "\\b(to hire|hires|hired|named|fires|fired|resigns?|retires?|dies|died)\\b"
+      - "\\b(surgery|torn|fractured?|injur(y|ed)|IL)\\b"
+      - "\\b(sues?|lawsuit|suspended|suspension|bargaining session|trial|proposal)\\b"
+      - "\\b(steps? down|stepping down|back on|committee)\\b"
+    # These mark a headline as analysis even if it also matches a news pattern.
+    analysis_patterns:
+      - "\\?\\s*$"                                    # questions
+      - "\\bPlus:"                                     # newsletter roundups
+      - "\\b(guide|explainer|ranking|ranked|grades?|takeaways|mailbag)\\b"
+      - "\\b(could|should|might|would)\\b"
+      - "^(Why|How|What|Which|Inside|Before)\\b"
     urls: [https://www.nytimes.com/athletic/rss/mlb/]
 
   # ---------- From Feedly: Baseball ----------
   - name: Baseball Prospectus
     outlet: Baseball Prospectus
     section: baseball
+    standalone: true
     urls: [https://www.baseballprospectus.com/feed/]
     site: https://www.baseballprospectus.com
 
@@ -177,12 +217,14 @@ sources:
   - name: FanGraphs
     outlet: FanGraphs
     section: baseball
+    standalone: true
     urls: [https://blogs.fangraphs.com/feed/]
     site: https://blogs.fangraphs.com
 
   - name: Tangotiger Blog
     outlet: Tangotiger
     section: baseball
+    standalone: true
     urls:
       - https://tangotiger.com/index.php/site/atom
       - http://feeds.feedburner.com/tangotiger
@@ -190,6 +232,7 @@ sources:
   - name: Baseball Observer (research)
     outlet: Baseball Observer
     section: baseball
+    standalone: true
     # Aggregates baseball research (papers, Substacks, team blogs); slow-moving.
     retention_hours: 336
     urls: ["https://baseball.observer/feed.rss?search=&sort=date&category=research"]

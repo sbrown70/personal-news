@@ -278,6 +278,23 @@ class Selector:
         return None
 
 
+def standalone(it: dict, src: dict) -> bool:
+    """True if this story should keep its own card (analysis rules in sources.yaml)."""
+    if src.get("standalone"):
+        return True
+    author = (it.get("author") or "").lower()
+    if any(a.lower() in author for a in src.get("standalone_authors", [])):
+        return True
+    title = it["title"]
+    if any(re.search(p, title, re.I) for p in src.get("standalone_titles", [])):
+        return True
+    if src.get("merge_only_news"):
+        if any(re.search(p, title, re.I) for p in src.get("analysis_patterns", [])):
+            return True
+        return not any(re.search(p, title, re.I) for p in src.get("news_patterns", []))
+    return False
+
+
 # Signals worth showing as a small label on the card.
 VISIBLE_SIGNALS = ("NYT front page", "WaPo The 7", "Scoop", "Feature", "Claude pick", "Your pick")
 
@@ -375,6 +392,14 @@ def cluster(items: list[dict], threshold: float, window_h: float, lex_weight: fl
                 i, j = index[a], index[b]
                 sim[i, j] = sim[j, i] = top if verdict == "same" else 0.0
                 decided[i, j] = decided[j, i] = True
+    # Analysis pieces (see standalone rules in sources.yaml) never merge, whatever the score
+    # or review verdict, and aren't sent to the review as pairs.
+    alone = np.array([bool(it.get("_alone")) for it in items])
+    if alone.any():
+        sim[alone, :] = 0.0
+        sim[:, alone] = 0.0
+        decided[alone, :] = True
+        decided[:, alone] = True
     iu = np.triu_indices(n, 1)
     band = ((np.abs(sim[iu] - threshold) < 0.1) & (outlets[iu[0]] != outlets[iu[1]]) & ~decided[iu])
     borderline = [(int(i), int(j), float(v)) for i, j, v in zip(iu[0][band], iu[1][band], sim[iu][band])]
@@ -582,6 +607,9 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
             items.append(it)
     log(f"{len(all_items)} stories in the window; {len(held)} held back as rumor/clickbait")
 
+    for it in items:
+        it["_alone"] = standalone(it, src_by_name[it["source"]])
+    log(f"{sum(it['_alone'] for it in items)} analysis stories kept on their own cards")
     threshold = cfg.get("similarity_threshold", 0.70)
     forced = {tuple(sorted(k.split("|"))): v["verdict"] for k, v in review["pairs"].items()}
     groups, borderline = cluster(items, threshold, cfg.get("merge_window_hours", 48),
