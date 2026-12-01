@@ -304,7 +304,15 @@ let state = {
   q: "",
 };
 
-const isRead = c => c.links.every(l => read[l.id]);
+// A story is read once you've read it, unless a genuinely new report joins it afterwards:
+// one published after you read it AND within 36 hours of the story breaking. Older copies
+// (e.g. a Google News link that changed address) and later analysis pieces don't bring it back.
+const isRead = c => {
+  const readAt = Math.max(0, ...c.links.map(l => read[l.id] || 0));
+  if (!readAt) return false;
+  const start = Math.min(...c.links.map(l => l.time || Infinity));
+  return c.links.every(l => read[l.id] || !l.time || l.time <= readAt || l.time - start > 36 * 3600);
+};
 const isNew = c => visits.prev && c.first_seen > visits.prev && !isRead(c);
 
 function rel(t) {
