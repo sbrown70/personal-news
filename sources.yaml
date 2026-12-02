@@ -186,6 +186,7 @@ sources:
       - "\\b(surgery|torn|fractured?|injur(y|ed)|IL)\\b"
       - "\\b(sues?|lawsuit|suspended|suspension|bargaining session|trial|proposal)\\b"
       - "\\b(steps? down|stepping down|back on|committee)\\b"
+      - "\\block(s|ed|ing)? out\\b"
     # These mark a headline as analysis even if it also matches a news pattern.
     analysis_patterns:
       - "\\?\\s*$"                                    # questions
