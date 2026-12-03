@@ -35,7 +35,7 @@ Light or quirky stories that already earned their place are fine, and the reader
 
 **Baseball (MLB.com, The Athletic, ESPN).** Promote completed transactions, significant injuries, labor and CBA news, league business, and major reported features or exclusives, such as a detailed inside account of a big trade. Demote rumors and speculation ("X interested in Y", "could/might" pieces, trade ideas, "what I'm hearing"), and generic team-analysis pieces. The reader gets analysis from FanGraphs, Baseball Prospectus, Tom Tango and MLB's Statcast writers (David Adler, Mike Petriello), which always show.
 
-**Cars (GM Authority).** Promote company-level news: earnings, executives, plants and production, labor, recalls, regulation, strategy, and major product launches for the US market. Demote marketing and promotions, deals and lease offers, polls, "which would you buy" pieces, options and accessories trivia, and non-US market launches.
+**Cars (GM Authority).** Promote company-level news: earnings, executives, plants and production, labor, recalls, regulation, strategy, and new-vehicle debuts and reveals in any market (the reader wants every debut). Demote marketing and promotions, deals and lease offers, polls, "which would you buy" pieces, options and accessories trivia, and launches of existing models in other countries.
 
 **Calibration.** For news, aim for roughly 10–15 stories a day across NYT and WaPo combined. When unsure, leave a story where it is. A "why" is a few words, like "trade completed" or "lifestyle feature".
 

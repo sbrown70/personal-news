@@ -233,6 +233,7 @@ class Selector:
         self.picks = {k.lower(): v for k, v in (sel.get("editor_pick_urls") or {}).items()}
         for src in sources:
             src["_drop"] = _rx(src.get("drop_titles"))
+            src["_keep"] = _rx(src.get("keep_titles"))
             src["_keywords"] = _rx(src.get("pass_keywords"))
             src["_authors"] = [a.lower() for a in src.get("pass_authors", [])]
 
@@ -249,7 +250,8 @@ class Selector:
             for p in self.rumor:
                 if p.search(title):
                     return "rumor/speculation"
-        for p in src["_drop"]:
+        rescued = any(p.search(title) for p in src["_keep"])
+        for p in ([] if rescued else src["_drop"]):
             if p.search(title):
                 return "clickbait/marketing"
         if src.get("drop_question_headlines") and title.rstrip().endswith("?"):

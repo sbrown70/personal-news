@@ -29,6 +29,7 @@
 #             (NYT's home-page feed is in editors' placement order).
 #   rumor_rules  true = drop rumor/speculation headlines (selection.rumor_patterns).
 #   drop_titles  regexes for headlines to hold back from this source (clickbait).
+#   keep_titles  regexes; a matching headline skips drop_titles and passes the gate.
 #   drop_question_headlines  true = hold back headlines ending in "?".
 #   pass_authors  bylines that always show and skip the rumor rules.
 #   pass_keywords  regexes; a headline matching one passes the gate.
@@ -267,6 +268,12 @@ sources:
       - "\\bWhich (One|Would)\\b"
       - "\\b(Baojun|Wuling)\\b"
       - "\\bIn (Argentina|Brazil|Peru|Chile|Colombia|Ecuador|Uruguay|Paraguay|Bolivia|Venezuela|Central America|Mexico|China|Korea|South Korea|Australia|Japan|the Middle East|South Africa|Uzbekistan|Europe)\\b"
+    # New-vehicle debuts always show, in any market (the reader asked for this),
+    # even when a drop_titles rule (e.g. a non-US market) would match.
+    keep_titles: &debuts
+      - "\\b(debuts?|debuted|unveil(s|ed|ing)?|revealed|reveals?|world premiere)\\b"
+      - "\\bHere Is The (Brand-)?New\\b"
+      - "\\b(brand-new|all-new)\\b"
     # A GM Authority story only it covered still shows if the headline is about
     # the company itself rather than a product or promotion.
     pass_keywords:
@@ -277,6 +284,9 @@ sources:
       - "\\b(tariffs?|regulation|regulators?|EPA|emissions|Congress|federal|law|bill|provision|rule)\\b"
       - "\\b(invest(s|ment|ing)?|billion|acquisition|partnership|Cruise|autonomous|battery plant)\\b"
       - "\\b(sales (results|report|fell|rose|decline|increase|up|down)|market share)\\b"
+      - "\\b(debuts?|debuted|unveil(s|ed|ing)?|revealed|reveals?|world premiere)\\b"
+      - "\\bHere Is The (Brand-)?New\\b"
+      - "\\b(brand-new|all-new)\\b"
     urls: [https://gmauthority.com/blog/feed/]
     site: https://gmauthority.com
 
