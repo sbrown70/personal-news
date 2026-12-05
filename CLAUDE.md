@@ -47,7 +47,7 @@ The site builds only from `main`. Your session may start on its own `claude/...`
 
 ## Scheduled work
 
-- **Daily Brief review**: 5:43 AM, 10:43 AM and 6:43 PM Eastern. A scheduled task wakes the dedicated "Daily Brief reviewer" session (Sonnet), which follows REVIEW.md.
+- **Daily Brief review**: 5:43 AM, 10:43 AM and 6:43 PM Eastern. A scheduled task wakes the dedicated "Daily Brief reviewer (Sonnet)" session, which follows REVIEW.md. Keep that session on Sonnet and use a fresh session for feature work, so the reviewer's context stays small.
 - **Daily Brief weekly overrides tidy**: Sundays at 8:21 PM Eastern, same session. It folds `keep` / `hide` notes into `themes` and removes entries older than 14 days.
 - Both run on the reader's Claude plan, not an API key. The reader can pause them or **Run now** under scheduled tasks in claude.ai.
 
