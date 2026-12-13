@@ -30,8 +30,20 @@ body {
 }
 a { color: inherit; }
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
-header { padding: 28px 0 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-h1 { margin: 0; font: 700 28px/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.01em; }
+.wrap > header { padding: 22px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
+.hside { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.hside .btn { border-radius: 999px; padding: 7px 14px; }
+.updated span { display: block; }
+@media (max-width: 600px) {
+  /* Phone: title and Fetch now on one line, the status on one small line under them. */
+  .wrap > header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-top: 18px; }
+  .hside { display: contents; }
+  .hside .btn { grid-column: 2; grid-row: 1; }
+  .wrap > header .updated { grid-column: 1 / -1; text-align: left; font-size: 12px; }
+  .updated span { display: inline; white-space: nowrap; }
+  .updated span + span::before { content: " · "; }
+}
 .updated { color: var(--muted); font-size: 13px; text-align: right; line-height: 1.35; }
 nav.tabs {
   position: sticky; top: 0; z-index: 5; background: var(--bg);
@@ -224,7 +236,10 @@ body.dash .wrap { max-width: 1360px; }
 <div class="wrap">
   <header>
     <h1>Daily Brief</h1>
-    <span class="updated" id="updated"></span>
+    <div class="hside">
+      <span class="updated" id="updated"></span>
+      <button class="btn" id="fetchNow" style="display:none" title="Rebuild the page with fresh feeds now (uses your sync token)">Fetch now</button>
+    </div>
   </header>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="toolbar" id="toolbar">
@@ -232,7 +247,6 @@ body.dash .wrap { max-width: 1360px; }
     <button class="btn" id="hideRead" aria-pressed="false">Hide read</button>
     <button class="btn" id="markAll">Mark all read</button>
     <button class="btn" id="syncBtn" aria-pressed="false" style="display:none">Sync…</button>
-    <button class="btn" id="fetchNow" style="display:none" title="Rebuild the page with fresh feeds now (uses your sync token)">Fetch now</button>
   </div>
   <main id="main"></main>
   <footer>Built from public RSS feeds. Read state and Read later are stored in this browser, and synced through GitHub if you set that up (Read later → Sync).</footer>
@@ -962,11 +976,11 @@ function render() {
   renderTabs();
   const status = state.tab === "status", dash = state.tab === "dash";
   document.body.classList.toggle("dash", dash);
-  document.getElementById("toolbar").style.display = status || (dash && !ghOn()) ? "none" : "";
+  document.getElementById("toolbar").style.display = status || dash ? "none" : "";
   for (const id of ["q", "hideRead", "markAll"]) document.getElementById(id).style.display = dash ? "none" : "";
   document.getElementById("hideRead").setAttribute("aria-pressed", state.hideRead);
   const fb = document.getElementById("fetchNow");
-  fb.style.display = ghOn() && state.tab !== "status" ? "" : "none";
+  fb.style.display = ghOn() ? "" : "none";
   if (!fetchJob.running) fb.textContent = fetchJob.msg || "Fetch now";
   const sb = document.getElementById("syncBtn");
   sb.style.display = state.tab === "later" ? "" : "none";
@@ -1089,7 +1103,7 @@ function renderUpdated() {
   const parts = [`Fetched ${fmt(DATA.generated)}`];
   if (DATA.reviewed) parts.push(`Reviewed ${fmt(DATA.reviewed)}`);
   if (ghOn()) parts.push(gh.err ? "Sync error" : ghStatusText().replace(/\.$/, ""));
-  document.getElementById("updated").innerHTML = parts.map(esc).join("<br>");
+  document.getElementById("updated").innerHTML = parts.map(p => `<span>${esc(p)}</span>`).join("");
 }
 renderUpdated();
 if (!["dash", "top", "later", "all", "promoted", "demoted", "held", "status", ...DATA.sections.map(s => s.id)].includes(state.tab)) state.tab = "top";
