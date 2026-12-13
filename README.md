@@ -46,6 +46,7 @@ Your corrections live in `review/overrides.json`: `keep` / `hide` for individual
 
 ## The page
 
+- **Dashboard** (opens first): a clock over a landscape that follows the time of day and the weather; your unread stories (most important first) and saved stories; the weather for West Bloomfield (now, rain timing, next 24 hours, 7 days); VOO with a 1D / 1M / 1Y / 5Y chart plus the Dow and Nasdaq; and records, standings, last results and playoff odds for the Atlanta and Detroit teams, by league. Weather and quotes refresh live while the page is open (Open-Meteo, CNBC); sports update with each hourly build (ESPN). Teams out of season fold into one row at the bottom. Settings are in `dashboard.yaml`.
 - **Top Stories**: from the last 36 hours, stories covered by 2 or more outlets or flagged as NYT front page, WaPo The 7, a scoop or a feature. Biggest first.
 - **Everything** and one tab per section (News, Baseball, Cars, Policy & Ideas, Science, AI).
 - Opening any link marks the whole story as read. **Hide read** gives you an inbox-zero view. A **New** badge marks stories that appeared since your last visit.
@@ -72,6 +73,8 @@ Everything is in `sources.yaml`:
 - **Add a feed**: copy one of the entries. To bring over everything from Feedly, export OPML (Feedly → Organize → ⋯ → Export OPML) and add the `xmlUrl` values.
 - **Filters**: edit `filters`. They only apply to sources marked `filter: true`.
 - **Too much or too little merging**: change `similarity_threshold` (default 0.70). Raise it if unrelated stories get merged; lower it if duplicates slip through. Each Actions run logs the story pairs near the threshold so you can see what it's deciding.
+
+The Dashboard's teams, weather location and tickers are in `dashboard.yaml`.
 
 Push to `main` and the page rebuilds. You can also run it by hand: Actions → Build news page → Run workflow.
 

@@ -11,7 +11,8 @@ A personal news page for one reader. It combines their RSS feeds (formerly in Fe
 | `.github/workflows/build.yml` | Hourly (and on every push to `main`): runs `build.py`, publishes `site/` to GitHub Pages. |
 | `build.py` | Fetches feeds → filters (opinion, cooking, wellness) → holds back rumors and clickbait → merges duplicates (sentence embeddings + TF-IDF) → gates single-outlet stories → applies the Claude review → writes `site/index.html` + `site/items.json`. |
 | `sources.yaml` | All feeds and all rules: sections, `gate`, `rumor_rules`, `drop_titles`, `only_authors`, `exclude_titles`, `standalone` (analysis keeps its own card), `pass_authors`, `pass_keywords`, shared `selection` patterns, merge threshold. Comments explain each field. |
-| `templates/index.html` | The page. Tabs: Top Stories, Read later, Everything, sections, Promoted, Demoted, Held back, Feeds. Read state and Read later (a saved copy of each story, kept until removed) live in the browser's local storage; Read later syncs between devices by copy-pasting a code (no server). |
+| `dashboard.py` + `dashboard.yaml` | The Dashboard tab's data, fetched each build: sports from ESPN's `site.web.api.espn.com` (the plain `site.api.espn.com` refuses GitHub), weather from Open-Meteo, VOO/Dow/Nasdaq from CNBC (and Yahoo for YTD bases). All keyless. Weather and quotes also refresh live in the browser (both send CORS headers); the build's copy is the fallback. A failed source only empties its panel. |
+| `templates/index.html` | The page. Tabs: Dashboard (opens first on every visit), Top Stories, Read later, Everything, sections, Promoted, Demoted, Held back, Feeds. Read state and Read later (a saved copy of each story, kept until removed) live in the browser's local storage; Read later syncs between devices by copy-pasting a code (no server). |
 | `REVIEW.md` | Instructions for the Claude review (the editor pass) and the weekly overrides tidy. |
 | `review/decisions.json` | Claude's verdicts (promote, demote, pair merges, what's been reviewed). Written only by `tools/apply_review.py`. |
 | `review/overrides.json` | The reader's own corrections: `themes` (standing taste rules), `keep` / `hide` (story ids). The reader's choices beat Claude's. |
@@ -28,7 +29,8 @@ A personal news page for one reader. It combines their RSS feeds (formerly in Fe
 - **GitHub works through `gh`**, and GitHub Actions runners have open internet. To test anything network-related, run it on Actions and read the log:
   - Rebuild now: `gh workflow run build.yml -R sbrown70/personal-news --ref main`, then `gh run watch <id>`.
   - Read a run's log: `gh run view <id> -R sbrown70/personal-news --log` (or `gh api repos/sbrown70/personal-news/actions/jobs/<job id>/logs`).
-  - Probe a URL from GitHub's servers: `gh workflow run debug.yml -R sbrown70/personal-news --ref main -f urls="<url> <url>"`.
+  - Probe a URL from GitHub's servers: `gh workflow run debug.yml -R sbrown70/personal-news --ref main -f urls="<url> <url>"`. The log shows the CORS header (can the browser fetch it?) and an outline of a JSON reply; `<url>#a.0.b` zooms into one part.
+  - Check the Dashboard's data: `gh workflow run debug.yml -R sbrown70/personal-news --ref main -f dashboard=true`, then read the `[dash]` lines. Its `DASHJSON` line can refresh `tests/dash_sample.json`.
   - Build artifacts **can't** be downloaded here (their storage host is blocked); everything you need is printed to the log.
 - **Local test without network:** `python3 tests/fixture_build.py`.
 
@@ -43,6 +45,7 @@ The site builds only from `main`. Your session may start on its own `claude/...`
 - **Change what the reviewer considers important**: edit `REVIEW.md` (general guidance) or the `themes` in `review/overrides.json` (the reader's taste rules, which win).
 - **Add or remove a source**: edit `sources.yaml`. Probe a new feed URL with the debug workflow first, then push and check the build log line `[ok ] <name>: N kept`. Sites that block GitHub (ESPN, Automotive News) can go through a Google News search feed (`google_news: true`). Slow-posting sources need `retention_hours`.
 - **Too much or too little merging**: `similarity_threshold` / `lexical_weight` in `sources.yaml` (tuned on ~350 labelled pairs; each build logs pairs near the cutoff).
+- **Dashboard teams, weather location, tickers**: `dashboard.yaml`. Team ids are ESPN's (abbreviation for pro teams, number for college and MLS). `detail: true` gets the bigger card with games back and playoff odds (MLB odds from ESPN standings, NFL from ESPN's FPI).
 - **A source is too noisy**: give it `gate: true`, plus `rumor_rules`, `drop_titles` or `pass_keywords` as needed.
 
 ## Scheduled work

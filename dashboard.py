@@ -37,10 +37,10 @@ def log(*args):
     print("[dash]", *args, file=sys.stderr, flush=True)
 
 
-def fetch_json(url: str, tries: int = 2):
+def fetch_json(url: str, tries: int = 2, timeout: int = 20):
     for n in range(tries):
         try:
-            r = requests.get(url, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=20)
+            r = requests.get(url, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=timeout)
             r.raise_for_status()
             return r.json()
         except (requests.Timeout, requests.ConnectionError):
@@ -83,7 +83,8 @@ def weather_url(w: dict) -> str:
 
 def weather(cfg: dict) -> dict:
     url = weather_url(cfg)
-    return {"place": cfg.get("place", ""), "url": url, "data": _try("weather", fetch_json, url)}
+    # Open-Meteo is sometimes slow to answer GitHub's servers; the page fetches it live anyway.
+    return {"place": cfg.get("place", ""), "url": url, "data": _try("weather", fetch_json, url, 3, 30)}
 
 
 # ---------------------------------------------------------------- markets

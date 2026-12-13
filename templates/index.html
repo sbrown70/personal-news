@@ -845,7 +845,7 @@ function teamHTML(t) {
     const bits = [esc(t.standing), t.gb ? `${esc(t.gb)} GB` : ""];
     if (t.clinch === "clinched") bits.push('<span class="odds">Clinched a playoff spot</span>');
     else if (t.clinch === "eliminated") bits.push("Out of the playoffs");
-    else if (t.odds != null) bits.push(`<span class="nw">Playoff odds</span> <span class="odds">${t.odds < 1 && t.odds > 0 ? "<1" : Math.round(t.odds)}%</span>`);
+    else if (t.odds != null) bits.push(`<span class="nw">Playoff odds <span class="odds">${t.odds < 1 && t.odds > 0 ? "&lt;1" : Math.round(t.odds)}%</span></span>`);
     return `<a class="team big" href="${esc(t.site)}" target="_blank" rel="noopener">${badge(t)}
       <span class="nm">${rk}${esc(t.full)}</span><span class="rec">${esc(t.record)}</span>
       <span class="sub">${bits.filter(Boolean).join(" · ")}</span>
