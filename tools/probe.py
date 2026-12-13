@@ -16,7 +16,7 @@ def skeleton(v, depth=0, out=None):
     """Compact outline of a JSON value: keys, list lengths, sample leaves."""
     out = [] if out is None else out
     pad = "      " + "  " * depth
-    if len(out) > 120 or depth > 7:
+    if len(out) > 160 or depth > 7:
         return out
     if isinstance(v, dict):
         for k, x in list(v.items())[:40]:
@@ -29,6 +29,8 @@ def skeleton(v, depth=0, out=None):
         skeleton(v[0], depth, out)
     return out
 for url in sys.argv[1:]:
+    # url#a.0.b shows only that part of a JSON reply (dict keys and list indexes, dot-separated).
+    url, _, path = url.partition("#")
     try:
         r = requests.get(url, headers={"User-Agent": UA, "Origin": ORIGIN}, timeout=25)
     except Exception as ex:
@@ -39,10 +41,15 @@ for url in sys.argv[1:]:
     print(f"    cors: access-control-allow-origin={r.headers.get('access-control-allow-origin')!r}")
     if "json" in ctype or body.lstrip()[:1] in "{[":
         try:
-            print("\n".join(skeleton(r.json())))
+            data = r.json()
+            if isinstance(data, dict):
+                print("    top-level keys:", list(data)[:30])
+            for part in filter(None, path.split(".")):
+                data = data[int(part)] if isinstance(data, list) else data[part]
+            print("\n".join(skeleton(data)))
             continue
-        except ValueError:
-            pass
+        except (ValueError, KeyError, IndexError, TypeError) as ex:
+            print("    json error:", repr(ex)[:200])
     feed = feedparser.parse(r.content)
     if feed.entries:
         print(f"    FEED '{feed.feed.get('title')}' with {len(feed.entries)} entries")
