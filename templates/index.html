@@ -743,7 +743,14 @@ function weatherHTML() {
 }
 
 // -- markets (CNBC quotes and charts)
-const chartBars = j => ((j?.barData?.priceBars) || []).filter(b => b.close).map(b => [+b.tradeTimeinMills, +(+b.close).toFixed(2)]);
+// Same windows as dashboard.py: CNBC sends more history than a range's name says.
+const WINDOW_DAYS = { "5D": 7, "1M": 31, "1Y": 366, "5Y": 5 * 366 };
+function chartBars(j, r) {
+  const pts = ((j?.barData?.priceBars) || []).filter(b => b.close).map(b => [+b.tradeTimeinMills, +(+b.close).toFixed(2)]);
+  if (!pts.length || !WINDOW_DAYS[r]) return pts;
+  const start = pts[pts.length - 1][0] - WINDOW_DAYS[r] * 86400000;
+  return pts.filter(p => p[0] >= start);
+}
 const ET = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const etParts = ms => Object.fromEntries(ET.formatToParts(new Date(ms)).map(p => [p.type, p.value]));
 function session(pts) {
@@ -919,7 +926,7 @@ async function refreshChart(r, force) {
   for (const k of chartKeys(r)) {
     if (!tpl || (!force && live.chartAt[k] && Date.now() - live.chartAt[k] < (k === "1D" ? 120000 : 3600000))) continue;
     try {
-      const pts = chartBars(await (await fetch(tpl.replace("{range}", k), { cache: "no-store" })).json());
+      const pts = chartBars(await (await fetch(tpl.replace("{range}", k), { cache: "no-store" })).json(), k);
       if (pts.length > 1) { live.charts[k] = pts; live.chartAt[k] = Date.now(); if (chartKeys(live.range).includes(k)) swap("dMarkets", marketsHTML()); }
     } catch {}
   }

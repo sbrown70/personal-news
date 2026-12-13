@@ -91,10 +91,18 @@ QUOTE_KEYS = ("symbol", "name", "last", "change", "change_pct", "previous_day_cl
 RANGES = ("1D", "5D", "1M", "1Y", "5Y")  # the page cuts its 1D view (latest session) from 1D or 5D
 
 
-def bars(raw: dict, limit: int = 400) -> list:
-    """CNBC chart reply -> [[epoch ms, close], ...], thinned to at most `limit` points."""
+# CNBC sends more history than a range's name says (its 1M reply holds a year), so keep only
+# the window itself. The page applies the same windows to the charts it fetches live.
+WINDOW_DAYS = {"5D": 7, "1M": 31, "1Y": 366, "5Y": 5 * 366}
+
+
+def bars(raw: dict, rng: str, limit: int = 400) -> list:
+    """CNBC chart reply -> [[epoch ms, close], ...] within the range, thinned to at most `limit` points."""
     pts = [[int(b["tradeTimeinMills"]), round(float(b["close"]), 2)]
            for b in (raw.get("barData") or {}).get("priceBars") or [] if b.get("close")]
+    if pts and rng in WINDOW_DAYS:
+        start = pts[-1][0] - WINDOW_DAYS[rng] * 86400 * 1000
+        pts = [p for p in pts if p[0] >= start]
     step = max(1, -(-len(pts) // limit))
     return pts[::-1][::step][::-1]  # thin from the newest end so the last point survives
 
@@ -118,7 +126,7 @@ def markets(cfg: dict) -> dict:
         meta = (((got["ytd" + s["symbol"]] or {}).get("chart") or {}).get("result") or [{}])[0].get("meta") or {}
         if meta.get("chartPreviousClose"):
             ytd[s["symbol"]] = meta["chartPreviousClose"]
-    charts = {r: bars(got["chart" + r]) for r in RANGES if got["chart" + r]}
+    charts = {r: bars(got["chart" + r], r) for r in RANGES if got["chart" + r]}
     return {
         "symbols": [{"symbol": s["symbol"], "name": s["name"]} for s in syms],
         "quote_url": qurl,
