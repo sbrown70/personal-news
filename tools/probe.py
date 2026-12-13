@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Debug helper: show what a URL returns. Feeds: list entries. HTML: feed links and article links."""
+import json
 import re
 import sys
 
@@ -7,14 +8,41 @@ import feedparser
 import requests
 
 UA = "Mozilla/5.0 (compatible; personal-news-aggregator/1.0)"
+# Sent so the log shows whether a browser on the published page could fetch the URL (CORS).
+ORIGIN = "https://sbrown70.github.io"
+
+
+def skeleton(v, depth=0, out=None):
+    """Compact outline of a JSON value: keys, list lengths, sample leaves."""
+    out = [] if out is None else out
+    pad = "      " + "  " * depth
+    if len(out) > 120 or depth > 7:
+        return out
+    if isinstance(v, dict):
+        for k, x in list(v.items())[:40]:
+            if isinstance(x, (dict, list)):
+                out.append(f"{pad}{k}: {'{...}' if isinstance(x, dict) else f'[{len(x)}]'}")
+                skeleton(x, depth + 1, out)
+            else:
+                out.append(f"{pad}{k}: {json.dumps(x)[:70]}")
+    elif isinstance(v, list) and v:
+        skeleton(v[0], depth, out)
+    return out
 for url in sys.argv[1:]:
     try:
-        r = requests.get(url, headers={"User-Agent": UA}, timeout=25)
+        r = requests.get(url, headers={"User-Agent": UA, "Origin": ORIGIN}, timeout=25)
     except Exception as ex:
         print(f"=== {url} -> ERROR {ex}")
         continue
     body, ctype = r.text, r.headers.get("content-type") or ""
     print(f"=== {url} -> {r.status_code} {ctype} final={r.url} len={len(body)}")
+    print(f"    cors: access-control-allow-origin={r.headers.get('access-control-allow-origin')!r}")
+    if "json" in ctype or body.lstrip()[:1] in "{[":
+        try:
+            print("\n".join(skeleton(r.json())))
+            continue
+        except ValueError:
+            pass
     feed = feedparser.parse(r.content)
     if feed.entries:
         print(f"    FEED '{feed.feed.get('title')}' with {len(feed.entries)} entries")
