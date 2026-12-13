@@ -31,7 +31,7 @@ def skeleton(v, depth=0, out=None):
             return out
         names = [x.get("name") for x in v if isinstance(x, dict) and x.get("name")]
         if len(names) > 1:
-            out.append(f"{pad}(names: {', '.join(map(str, names))[:400]})")
+            out.append(f"{pad}(names: {', '.join(map(str, names))[:1500]})")
         skeleton(v[0], depth, out)
     return out
 for url in sys.argv[1:]:
