@@ -26,6 +26,12 @@ def skeleton(v, depth=0, out=None):
             else:
                 out.append(f"{pad}{k}: {json.dumps(x)[:70]}")
     elif isinstance(v, list) and v:
+        if not isinstance(v[0], (dict, list)):
+            out.append(f"{pad}= {json.dumps(v[:24])[:400]}")
+            return out
+        names = [x.get("name") for x in v if isinstance(x, dict) and x.get("name")]
+        if len(names) > 1:
+            out.append(f"{pad}(names: {', '.join(map(str, names))[:400]})")
         skeleton(v[0], depth, out)
     return out
 for url in sys.argv[1:]:
