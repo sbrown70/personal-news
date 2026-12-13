@@ -1,0 +1,43 @@
+# The Dashboard tab: weather, markets and sports. Read by dashboard.py at build time.
+# Everything comes from public, keyless sources (see dashboard.py). Weather and market
+# quotes also refresh live in the browser; sports update with each hourly build.
+
+weather:
+  place: West Bloomfield          # shown on the page
+  latitude: 42.57                 # ZIP 48323
+  longitude: -83.38
+  timezone: America/Detroit
+
+markets:
+  # CNBC symbols. `yahoo` is the same symbol on Yahoo Finance, used only for the year-start
+  # price behind the YTD figure.
+  main: {symbol: VOO, yahoo: VOO, name: VOO}
+  others:
+    - {symbol: .DJI, yahoo: ^DJI, name: Dow}
+    - {symbol: .IXIC, yahoo: ^IXIC, name: Nasdaq}
+
+sports:
+  # Leagues in the order shown on the page (the reader's priority).
+  leagues:
+    - {id: mlb, name: MLB, path: baseball/mlb}
+    - {id: nfl, name: NFL, path: football/nfl}
+    - {id: cfb, name: College football, path: football/college-football}
+    - {id: nba, name: NBA, path: basketball/nba}
+    - {id: nhl, name: NHL, path: hockey/nhl}
+    - {id: mls, name: MLS, path: soccer/usa.1}
+  # espn: the team's ESPN id or abbreviation. detail: true gets a bigger card with games
+  # back and playoff odds; the rest get one line. Teams with no game in the last or next
+  # three weeks are folded into one off-season row at the bottom. Tapping a team opens `site`.
+  teams:
+    - {league: mlb, espn: atl, detail: true, site: "https://www.mlb.com/braves"}
+    - {league: mlb, espn: det, detail: true, site: "https://www.mlb.com/tigers"}
+    - {league: nfl, espn: atl, detail: true, site: "https://www.atlantafalcons.com"}
+    - {league: nfl, espn: det, detail: true, site: "https://www.detroitlions.com"}
+    - {league: cfb, espn: 61, site: "https://georgiadogs.com/sports/football"}
+    - {league: cfb, espn: 59, site: "https://ramblinwreck.com/sports/m-footbl/"}
+    - {league: cfb, espn: 130, site: "https://mgoblue.com/sports/football"}
+    - {league: cfb, espn: 127, site: "https://msuspartans.com/sports/football"}
+    - {league: nba, espn: atl, site: "https://www.nba.com/hawks"}
+    - {league: nba, espn: det, site: "https://www.nba.com/pistons"}
+    - {league: nhl, espn: det, site: "https://www.nhl.com/redwings"}
+    - {league: mls, espn: 18418, site: "https://www.atlutd.com"}

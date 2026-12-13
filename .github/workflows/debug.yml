@@ -15,6 +15,10 @@ on:
         description: "Extra embedding models to dump (comma-separated)"
         required: false
         default: ""
+      dashboard:
+        description: "Fetch the Dashboard tab's data (sports, weather, markets) and print it"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,6 +39,9 @@ jobs:
         env:
           URLS: ${{ inputs.urls }}
         run: python -u tools/probe.py $URLS
+      - name: Dashboard data
+        if: inputs.dashboard
+        run: python -u dashboard.py
       - uses: actions/cache@v4
         if: inputs.dump
         with:
