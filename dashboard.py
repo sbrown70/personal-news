@@ -37,10 +37,16 @@ def log(*args):
     print("[dash]", *args, file=sys.stderr, flush=True)
 
 
-def fetch_json(url: str):
-    r = requests.get(url, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=20)
-    r.raise_for_status()
-    return r.json()
+def fetch_json(url: str, tries: int = 2):
+    for n in range(tries):
+        try:
+            r = requests.get(url, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=20)
+            r.raise_for_status()
+            return r.json()
+        except (requests.Timeout, requests.ConnectionError):
+            if n == tries - 1:
+                raise
+            time.sleep(2)
 
 
 def _try(what: str, fn, *args):
@@ -126,7 +132,8 @@ def markets(cfg: dict) -> dict:
         meta = (((got["ytd" + s["symbol"]] or {}).get("chart") or {}).get("result") or [{}])[0].get("meta") or {}
         if meta.get("chartPreviousClose"):
             ytd[s["symbol"]] = meta["chartPreviousClose"]
-    charts = {r: bars(got["chart" + r], r) for r in RANGES if got["chart" + r]}
+    # 5D stays fine-grained: on weekends the page draws Friday's session from it.
+    charts = {r: bars(got["chart" + r], r, 1500 if r == "5D" else 400) for r in RANGES if got["chart" + r]}
     return {
         "symbols": [{"symbol": s["symbol"], "name": s["name"]} for s in syms],
         "quote_url": qurl,
