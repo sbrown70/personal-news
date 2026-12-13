@@ -206,12 +206,17 @@ def _team(league: dict, t: dict, now: float) -> dict | None:
     base = f"{ESPN}/site/v2/sports/{league['path']}/teams/{t['espn']}/schedule"
     first = fetch_json(base)
     events = list(first.get("events") or [])
-    # Regular season and postseason come separately; fetch the other half too (not soccer).
-    if not league["path"].startswith("soccer"):
-        other = 3 if ((first.get("requestedSeason") or {}).get("type") or 2) == 2 else 2
-        more = _try(f"{league['id']} {t['espn']} seasontype {other}", fetch_json, f"{base}?seasontype={other}")
-        events += (more or {}).get("events") or []
     team = first.get("team") or {}
+    # The default reply can be just the postseason, or next season's schedule (MLB in winter),
+    # so also ask for the season the record belongs to: regular season and postseason apart.
+    year = str(team.get("seasonSummary") or "")[:4]
+    season = f"season={year}&" if year.isdigit() else ""
+    extra = [f"?{season}seasontype=2", f"?{season}seasontype=3"]
+    if league["path"].startswith("soccer"):
+        extra = [f"?{season}"] if season else []
+    with ThreadPoolExecutor(2) as ex:
+        for more in ex.map(lambda q: _try(f"{league['id']} {t['espn']} {q}", fetch_json, base + q), extra):
+            events += (more or {}).get("events") or []
     tid = str(team.get("id"))
     seen, games = set(), []
     for ev in events:
@@ -235,7 +240,7 @@ def _team(league: dict, t: dict, now: float) -> dict | None:
         "abbr": team.get("abbreviation", ""), "color": "#" + color, "alt": "#" + alt if alt else "",
         "site": t.get("site") or team.get("clubhouse", ""), "detail": bool(t.get("detail")),
         "record": team.get("recordSummary", ""), "season": team.get("seasonSummary", ""),
-        "standing": team.get("standingSummary", ""),
+        "standing": (team.get("standingSummary") or "").replace(" Division", ""),
         "rank": rank if rank and rank <= 25 else None,
         "in_season": in_season, "last": last, "next": nxt,
     }
