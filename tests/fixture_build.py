@@ -68,6 +68,10 @@ class R:
     def raise_for_status(s):
         if s.status_code!=200: raise Exception(f"HTTP {s.status_code}")
 build.http_get = lambda url, timeout=25: R(FEEDS[url]) if url in FEEDS else R(b"", 404)
+# The Dashboard's sports, weather and markets: a saved real reply (refresh it with the
+# debug workflow's "dashboard" switch: the DASHJSON line in its log).
+import dashboard  # noqa: E402
+dashboard.build_dashboard = lambda *a, **k: json.loads((ROOT / "tests" / "dash_sample.json").read_text())
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp())
 build.build(ROOT / "sources.yaml", out, None)
 d = json.loads(re.search(r"const DATA = (.*?);\n", (out/"index.html").read_text()).group(1))

@@ -669,6 +669,12 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
         "status": status,
         "filtered": filtered_log,
     }
+    # The Dashboard tab's sports, weather and markets (dashboard.py). Never fatal to the news.
+    try:
+        import dashboard
+        page_data["dash"] = dashboard.build_dashboard(ROOT / "dashboard.yaml", now)
+    except Exception as ex:  # noqa: BLE001
+        log(f"dashboard failed: {ex!r}")
     template = (ROOT / "templates" / "index.html").read_text()
     payload = json.dumps(page_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     (out_dir / "index.html").write_text(template.replace("/*__DATA__*/null", payload))

@@ -88,7 +88,7 @@ CNBC_CHART = "https://ts-api.cnbc.com/harmony/app/charts/{}.json?symbol={}"
 YAHOO_YTD = "https://query1.finance.yahoo.com/v8/finance/chart/{}?range=ytd&interval=1d"
 QUOTE_KEYS = ("symbol", "name", "last", "change", "change_pct", "previous_day_closing",
               "curmktstatus", "last_timedate", "last_time")
-RANGES = ("1D", "1M", "1Y", "5Y")
+RANGES = ("1D", "5D", "1M", "1Y", "5Y")  # the page cuts its 1D view (latest session) from 1D or 5D
 
 
 def bars(raw: dict, limit: int = 400) -> list:

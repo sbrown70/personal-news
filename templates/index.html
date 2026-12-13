@@ -104,6 +104,103 @@ nav.tabs::-webkit-scrollbar { display: none; }
 .small { font-size: 12px; color: var(--muted); word-break: break-all; }
 h3 { margin: 28px 0 4px; font-size: 16px; }
 footer { margin-top: 40px; color: var(--muted); font-size: 12px; text-align: center; }
+/* ---- Dashboard */
+body.dash .wrap { max-width: 1360px; }
+.dhero { position: relative; overflow: hidden; border-radius: 20px; height: clamp(190px, 24vw, 260px); margin: 14px 0 16px; color: #fff; }
+.dhero > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dhero .clock { position: absolute; right: clamp(18px, 4vw, 56px); top: 50%; transform: translateY(-54%);
+  font-weight: 200; font-size: clamp(68px, 13vw, 140px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 18px rgba(0,0,0,.18); }
+.dhero .lede { position: absolute; left: clamp(16px, 3vw, 30px); bottom: clamp(14px, 2.4vw, 24px); max-width: min(62%, 520px);
+  text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+@media (max-width: 600px) {
+  .dhero { height: 210px; }
+  .dhero .clock { top: 14px; transform: none; font-size: 64px; }
+  .dhero .lede { max-width: none; right: 16px; }
+}
+.dhero .date { font-size: 15px; font-weight: 600; opacity: .95; }
+.dhero .now { font-size: clamp(15px, 1.8vw, 18px); line-height: 1.35; margin-top: 2px; }
+.dgrid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "news" "right" "left"; align-items: start; }
+.dcol { display: grid; gap: 16px; min-width: 0; }
+.dcol.left { grid-area: left; } .dcol.news { grid-area: news; } .dcol.right { grid-area: right; }
+@media (min-width: 760px) {
+  .dgrid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "news left" "news right"; }
+  .dcol.news { position: sticky; top: 60px; max-height: calc(100dvh - 72px); overflow-y: auto; grid-row: span 2; }
+}
+@media (min-width: 1140px) {
+  .dgrid { grid-template-columns: 350px minmax(0, 1fr) 350px; grid-template-areas: "left news right"; }
+  .dcol { position: sticky; top: 60px; max-height: calc(100dvh - 72px); overflow-y: auto; scrollbar-width: thin; }
+  .dcol.news { grid-row: auto; }
+}
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; min-width: 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.04); }
+.panel > header, .dnews > header { padding: 0; margin: 0 0 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.panel h2, .dnews h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.panel .asof { font-size: 12px; color: var(--muted); }
+.dnews { min-width: 0; }
+.dnews .card { margin: 0 0 8px; }
+.seg { display: inline-flex; background: var(--chip); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 650; padding: 6px 12px; border-radius: 999px; cursor: pointer; min-height: 32px; }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.seg .n { font-weight: 500; opacity: .7; margin-left: 3px; font-size: 12px; }
+.more { width: 100%; margin-top: 4px; padding: 11px; font-size: 14px; }
+/* weather */
+.wnow { display: flex; align-items: center; gap: 10px; }
+.wnow .big { font-size: 44px; font-weight: 300; line-height: 1; letter-spacing: -.02em; }
+.wnow .side { margin-left: auto; text-align: right; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+.wnow .desc { font-weight: 650; color: var(--text); }
+.wsay { margin: 10px 0 6px; font-size: 15px; }
+.hours { overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: thin; }
+.hours svg { display: block; }
+.hours text { font-size: 12px; fill: var(--muted); }
+.hours .tl { fill: var(--text); font-weight: 600; }
+.hours .rp { fill: #3d7fc4; font-weight: 600; }
+.days { margin-top: 8px; font-size: 14px; }
+.drow { display: grid; grid-template-columns: 44px 22px 40px 42px 52px 28px minmax(28px, 1fr) 30px; gap: 4px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.drow.h { border-top: 0; padding: 0 0 2px; font-size: 11.5px; color: var(--muted); }
+.drow .r { color: #3d7fc4; font-weight: 600; } .drow .m { color: var(--muted); }
+.drow .lo { color: var(--muted); text-align: right; } .drow .hi { font-weight: 650; }
+.trk { position: relative; height: 5px; border-radius: 3px; background: var(--chip); }
+.trk i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, #7fb2e5, #f2b33d); }
+@media (max-width: 380px) { .drow { grid-template-columns: 42px 22px 38px 38px 46px 28px 0 28px; } .drow .trk { display: none; } }
+/* markets */
+.qhead { display: flex; align-items: baseline; gap: 8px; }
+.qprice { font-size: 34px; font-weight: 600; letter-spacing: -.01em; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+.up { color: #188038; } .down { color: #d93025; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .up { color: #5bb974; } :root:not([data-theme="light"]) .down { color: #f28b82; } }
+:root[data-theme="dark"] .up { color: #5bb974; } :root[data-theme="dark"] .down { color: #f28b82; }
+.qchg { font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.chart { position: relative; margin: 8px 0 2px; touch-action: pan-y; }
+.chart svg { display: block; width: 100%; height: 150px; }
+.chart .ax { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+.rng { display: flex; gap: 4px; margin-top: 8px; }
+.rng button { flex: 1; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 650; padding: 6px 0; border-radius: 8px; cursor: pointer; min-height: 34px; }
+.rng button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.idx { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; font-variant-numeric: tabular-nums; }
+.idx .nm { font-weight: 650; } .idx .nm span { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.idx .y { color: var(--muted); text-align: right; } .idx .c { text-align: right; font-weight: 600; }
+/* sports */
+.lg { font-size: 12px; font-weight: 700; color: var(--muted); margin: 12px 0 4px; }
+.lg:first-of-type { margin-top: 0; }
+.team { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; text-decoration: none; padding: 7px 6px; margin: 0 -6px; border-radius: 10px; }
+.team:hover { background: var(--chip); }
+.tb { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 9.5px; font-weight: 800; letter-spacing: -.02em; }
+.team .nm { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team .rk { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+.team .rec { font-weight: 650; font-variant-numeric: tabular-nums; font-size: 15px; text-align: right; }
+.team .sub { grid-column: 2 / 4; font-size: 13px; color: var(--muted); }
+.team .res b { font-weight: 700; } .res .W { color: #188038; } .res .L { color: #d93025; }
+.team.big { padding: 10px 6px; }
+.team.big .tb { width: 38px; height: 38px; font-size: 11px; grid-row: span 3; }
+.team.big { grid-template-columns: 38px minmax(0, 1fr) auto; }
+.team.big .nm { font-size: 16.5px; } .team.big .rec { font-size: 18px; }
+.team.big .sub { color: var(--text); font-size: 13.5px; }
+.team.big .sub.m { color: var(--muted); }
+.odds { font-weight: 650; } .nw { white-space: nowrap; }
+.off { font-size: 13px; color: var(--muted); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); line-height: 1.7; }
+.off a { color: var(--text); text-decoration: none; white-space: nowrap; }
+.off a:hover { text-decoration: underline; }
+.dempty { color: var(--muted); font-size: 14px; margin: 4px 0; }
 @media (max-width: 520px) {
   h1 { font-size: 24px; }
   .card { padding: 12px 13px; }
@@ -113,6 +210,17 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12px; text-align: cen
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wx-sun" viewBox="0 0 24 24"><g stroke="#f2a93b" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><circle cx="12" cy="12" r="4.6" fill="#f6b845"/></symbol>
+  <symbol id="wx-moon" viewBox="0 0 24 24"><path d="M15.5 3.2a8.6 8.6 0 1 0 5.3 13.4A7.2 7.2 0 0 1 15.5 3.2z" fill="#b9c6d6"/></symbol>
+  <symbol id="wx-cloud" viewBox="0 0 24 24"><path d="M7.2 19h10.3a4.3 4.3 0 0 0 .5-8.6 6 6 0 0 0-11.4 1.4A3.6 3.6 0 0 0 7.2 19z" fill="#aab6c2"/></symbol>
+  <symbol id="wx-psun" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="4.2" fill="#f6b845"/><path d="M9.2 20.5h9.3a3.9 3.9 0 0 0 .4-7.8 5.4 5.4 0 0 0-10.3 1.3 3.3 3.3 0 0 0 .6 6.5z" fill="#aab6c2"/></symbol>
+  <symbol id="wx-pmoon" viewBox="0 0 24 24"><path d="M10.5 2.8a6 6 0 1 0 3.9 9.6 5 5 0 0 1-3.9-9.6z" fill="#b9c6d6"/><path d="M9.2 20.5h9.3a3.9 3.9 0 0 0 .4-7.8 5.4 5.4 0 0 0-10.3 1.3 3.3 3.3 0 0 0 .6 6.5z" fill="#aab6c2"/></symbol>
+  <symbol id="wx-rain" viewBox="0 0 24 24"><path d="M7.2 15h10.3a4.1 4.1 0 0 0 .5-8.2A5.8 5.8 0 0 0 7 8.1 3.5 3.5 0 0 0 7.2 15z" fill="#aab6c2"/><path d="M8 17.5l-1 3M12.5 17.5l-1 3M17 17.5l-1 3" stroke="#3d7fc4" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="wx-snow" viewBox="0 0 24 24"><path d="M7.2 15h10.3a4.1 4.1 0 0 0 .5-8.2A5.8 5.8 0 0 0 7 8.1 3.5 3.5 0 0 0 7.2 15z" fill="#aab6c2"/><g fill="#7fa9d6"><circle cx="7.5" cy="18.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="16.5" cy="18.5" r="1.3"/></g></symbol>
+  <symbol id="wx-storm" viewBox="0 0 24 24"><path d="M7.2 15h10.3a4.1 4.1 0 0 0 .5-8.2A5.8 5.8 0 0 0 7 8.1 3.5 3.5 0 0 0 7.2 15z" fill="#8e9aa6"/><path d="M12.6 13.5l-2.8 4.4h2.6l-1.4 4 4-5.4h-2.7l1.6-3z" fill="#f2a93b"/></symbol>
+  <symbol id="wx-fog" viewBox="0 0 24 24"><path d="M4 9h16M3 13h18M5 17h14" stroke="#aab6c2" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
 <div class="wrap">
   <header>
     <h1>Daily Brief</h1>
@@ -299,7 +407,7 @@ const visits = store.get("visits", { prev: 0, cur: 0 });
 if (now - visits.cur > 1800) { visits.prev = visits.cur; visits.cur = now; store.set("visits", visits); }
 
 let state = {
-  tab: store.get("tab", "top"),
+  tab: "dash",  // the Dashboard opens first on every visit
   hideRead: store.get("hideRead", false),
   q: "",
 };
@@ -338,6 +446,7 @@ function topClusters() {
     .sort((a, b) => (b.outlets - a.outlets) || (b.time - a.time));
 }
 function clustersFor(tab) {
+  if (tab === "dash") return unreadClusters();
   if (tab === "top") return topClusters();
   if (tab === "later") return laterClusters();
   if (tab === "held") return DATA.held;
@@ -348,7 +457,7 @@ function clustersFor(tab) {
 }
 
 function renderTabs() {
-  const tabs = [{ id: "top", label: "Top Stories" }, { id: "later", label: "Read later" }, { id: "all", label: "Everything" }, ...DATA.sections,
+  const tabs = [{ id: "dash", label: "Dashboard" }, { id: "top", label: "Top Stories" }, { id: "later", label: "Read later" }, { id: "all", label: "Everything" }, ...DATA.sections,
     { id: "promoted", label: "Promoted" }, { id: "demoted", label: "Demoted" },
     { id: "held", label: "Held back" }, { id: "status", label: "Feeds" }];
   const el = document.getElementById("tabs");
@@ -357,10 +466,10 @@ function renderTabs() {
     if (t.id === "later") {
       const k = Object.keys(later).length;
       if (k) n = `<span class="n">${k}</span>`;
-    } else if (t.id !== "status") {
+    } else if (t.id !== "status" && t.id !== "dash") {
       const unread = clustersFor(t.id).filter(c => !isRead(c)).length;
       n = `<span class="n">${unread}</span>`;
-    } else {
+    } else if (t.id === "status") {
       const bad = DATA.status.filter(s => !s.ok).length;
       if (bad) n = `<span class="n">${bad} down</span>`;
     }
@@ -456,11 +565,398 @@ function renderStatus() {
     <table class="status-table"><tbody>${filtered || '<tr><td class="small">None</td></tr>'}</tbody></table>`;
 }
 
+// ---------------------------------------------------------------- Dashboard
+// Sports come with each hourly build (DATA.dash, see dashboard.py). Weather and market quotes
+// also refresh live from this browser; the build's copy is the fallback.
+const DASH = DATA.dash || {};
+const live = {
+  wx: DASH.weather?.data || null, wxAt: 0,
+  quotes: { ...(DASH.markets?.quotes || {}) }, qAt: 0,
+  charts: { ...(DASH.markets?.charts || {}) }, chartAt: {},
+  range: store.get("dashRange", "1D"),
+};
+const fmtTime = t => new Date(t * 1000).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+const fmtHour = t => new Date(t * 1000).toLocaleTimeString(undefined, { hour: "numeric" }).replace(":00", "").replace(/\s?([AP])M/i, (m, a) => " " + a.toLowerCase() + "m");
+const sameDay = (a, b) => new Date(a * 1000).toDateString() === new Date(b * 1000).toDateString();
+const num = s => s == null ? NaN : typeof s === "number" ? s : parseFloat(String(s).replace(/[,+%$]/g, ""));
+const money = v => v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const signed = (v, d = 2) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+const safeColor = c => /^#[0-9a-f]{6}$/i.test(c || "") ? c : "";
+
+function unreadClusters() {
+  // Most important first: Top Stories in their order, then everything else, newest first.
+  const top = topClusters(), ids = new Set(top.map(c => c.id));
+  return [...top, ...DATA.clusters.filter(c => !ids.has(c.id))].filter(c => !isRead(c));
+}
+
+// -- weather helpers (Open-Meteo, WMO weather codes)
+const WX = { 0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Cloudy", 45: "Fog", 48: "Fog", 51: "Drizzle", 53: "Drizzle", 55: "Drizzle",
+  56: "Freezing drizzle", 57: "Freezing drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain", 66: "Freezing rain", 67: "Freezing rain",
+  71: "Light snow", 73: "Snow", 75: "Heavy snow", 77: "Snow", 80: "Showers", 81: "Showers", 82: "Heavy showers", 85: "Snow showers", 86: "Snow showers",
+  95: "Thunderstorms", 96: "Thunderstorms", 99: "Thunderstorms" };
+const wxKind = c => c >= 95 ? "storms" : (c >= 71 && c <= 77) || c === 85 || c === 86 ? "snow" : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? "rain" : "";
+function wxIcon(c, day) {
+  const k = wxKind(c);
+  if (k) return k === "storms" ? "storm" : k;
+  if (c === 45 || c === 48) return "fog";
+  if (c === 3) return "cloud";
+  if (c === 2) return day ? "psun" : "pmoon";
+  return day ? "sun" : "moon";
+}
+const icon = (name, size = 24) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#wx-${name}"/></svg>`;
+function wxDayIndex(w, t) { const d = w.daily.time; for (let i = d.length - 1; i >= 0; i--) if (t >= d[i]) return i; return 0; }
+function isDayAt(w, t) { const i = wxDayIndex(w, t); return t >= w.daily.sunrise[i] && t < w.daily.sunset[i]; }
+function wxDesc(w) {
+  const c = w.current.weather_code, d = WX[c] || "";
+  return c <= 1 && w.current.is_day ? (c === 0 ? "Sunny" : "Mostly sunny") : d;
+}
+// When rain or snow is likely in the next 24 hours, in a sentence.
+function rainSay(w) {
+  const h = w.hourly, t0 = Date.now() / 1000;
+  const i0 = h.time.findIndex(t => t + 3600 > t0);
+  if (i0 < 0) return "";
+  const idx = [...Array(24).keys()].map(k => i0 + k).filter(i => i < h.time.length);
+  const p = i => h.precipitation_probability[i] ?? 0, wet = i => p(i) >= 50;
+  const s = idx.find(wet);
+  if (s === undefined) {
+    const mx = Math.max(...idx.map(p));
+    const at = idx.find(i => p(i) === mx);
+    const k = wxKind(h.weather_code[at]) || "rain";
+    return mx >= 25 ? `Slight chance of ${k} around ${fmtHour(h.time[at])} (${mx}%).` : "No rain or snow in the next 24 hours.";
+  }
+  let e = s; while (e + 1 <= idx[idx.length - 1] && wet(e + 1)) e++;
+  const kinds = idx.filter(i => i >= s && i <= e).map(i => wxKind(h.weather_code[i]));
+  const k = kinds.includes("snow") ? (kinds.includes("rain") ? "Rain and snow" : "Snow") : kinds.includes("storms") ? "Storms" : "Rain";
+  const end = h.time[e] + 3600, tail = e === idx[idx.length - 1];
+  const at = t => fmtHour(t) + (sameDay(t, t0) ? "" : sameDay(t, t0 + 86400) && new Date(t * 1000).getHours() >= 5 ? " tomorrow" : "");
+  if (s === i0) return tail ? `${k} through tomorrow.` : `${k} until about ${at(end)}.`;
+  return tail ? `${k} likely after ${at(h.time[s])}.` : `${k} likely ${fmtHour(h.time[s])} to ${at(end)}.`;
+}
+
+// -- hero: a landscape that follows the time of day and the clouds, with a big clock
+function skyPhase() {
+  const w = live.wx, t = Date.now() / 1000;
+  let rise, set;
+  if (w?.daily) { const i = wxDayIndex(w, t); rise = w.daily.sunrise[i]; set = w.daily.sunset[i]; }
+  else { const d = new Date(); d.setHours(7, 30, 0, 0); rise = d / 1000; set = rise + 9.5 * 3600; }
+  if (t < rise - 2400 || t > set + 2400) return "night";
+  if (Math.abs(t - rise) < 3000 || Math.abs(t - set) < 3000) return "dusk";
+  return (w?.current?.cloud_cover ?? 0) > 75 ? "grey" : "day";
+}
+const SKY = {
+  day:   ["#7fb0ab", "#d3e5dc", "#fff4cf", "#9cc2b8", "#6f9f96", "#4b7c74", "#2d5752"],
+  grey:  ["#9eabae", "#dde2e0", "#f4f4ef", "#aab7b5", "#859693", "#5f716d", "#3f504c"],
+  dusk:  ["#e9a98d", "#f5dcc0", "#ffe3b0", "#b99aa5", "#8c7290", "#5c4e6e", "#352f4b"],
+  night: ["#0f1a27", "#2a4052", "#e6ecf1", "#33495a", "#253848", "#192a36", "#0e1b24"],
+};
+let seedN = 7; const rnd = () => (seedN = (seedN * 16807) % 2147483647) / 2147483647;
+function heroSVG() {
+  const ph = skyPhase(), [s1, s2, orb, l1, l2, l3, l4] = SKY[ph];
+  seedN = 7;
+  const pine = (x, base, h) => {
+    const w = h * 0.32;
+    return `M${x} ${base - h}L${x + w * 0.55} ${base - h * 0.62}H${x + w * 0.3}L${x + w * 0.8} ${base - h * 0.3}H${x + w * 0.45}L${x + w} ${base}H${x - w}L${x - w * 0.45} ${base - h * 0.3}H${x - w * 0.8}L${x - w * 0.3} ${base - h * 0.62}H${x - w * 0.55}Z`;
+  };
+  let trees = "", trees2 = "";
+  for (let i = 0; i < 16; i++) { const x = 20 + i * 26 + rnd() * 14; trees += pine(x, 292 - rnd() * 6, 70 + rnd() * 55); }
+  for (let i = 0; i < 9; i++) { const x = 1200 - i * 30 - rnd() * 12; trees += pine(x, 292 - rnd() * 6, 60 + rnd() * 60); }
+  for (let i = 0; i < 12; i++) { const x = 380 + i * 44 + rnd() * 20; trees2 += pine(x, 262 + rnd() * 6, 26 + rnd() * 22); }
+  const clouds = ph === "grey" || (live.wx?.current?.cloud_cover ?? 0) > 45 ? `<g fill="#fff" opacity="${ph === "night" ? .08 : .35}">
+    <ellipse cx="300" cy="70" rx="120" ry="22"/><ellipse cx="380" cy="58" rx="70" ry="20"/><ellipse cx="760" cy="96" rx="140" ry="18"/><ellipse cx="840" cy="86" rx="60" ry="16"/></g>` : "";
+  const k = wxKind(live.wx?.current?.weather_code);
+  let fall = "";
+  if (k === "snow") for (let i = 0; i < 70; i++) fall += `<circle cx="${rnd() * 1200}" cy="${rnd() * 300}" r="${1.2 + rnd() * 1.8}"/>`;
+  if (k === "rain" || k === "storms") for (let i = 0; i < 80; i++) { const x = rnd() * 1240, y = rnd() * 300; fall += `<path d="M${x} ${y}l-6 16"/>`; }
+  const stars = ph === "night" ? Array.from({ length: 40 }, () => `<circle cx="${rnd() * 1200}" cy="${rnd() * 140}" r="${0.6 + rnd()}"/>`).join("") : "";
+  return `<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs>
+    <rect width="1200" height="300" fill="url(#sk)"/>
+    <g fill="#fff" opacity=".7">${stars}</g>
+    <circle cx="1010" cy="78" r="40" fill="${orb}" opacity="${ph === "grey" ? .55 : .95}"/>
+    ${clouds}
+    <path d="M0 196L110 148L200 172L330 104L440 160L560 118L690 172L820 112L950 154L1070 116L1200 158V300H0Z" fill="${l1}"/>
+    <path d="M0 226C150 186 270 206 390 192S650 172 770 204S1030 180 1200 200V300H0Z" fill="${l2}"/>
+    <path d="${trees2}" fill="${l3}"/>
+    <path d="M0 262C210 238 340 254 490 244S820 234 960 254S1130 244 1200 248V300H0Z" fill="${l3}"/>
+    <path d="${trees}" fill="${l4}"/>
+    <path d="M0 286C300 272 900 296 1200 276V300H0Z" fill="${l4}"/>
+    <g fill="#fff" stroke="#fff" stroke-width="1.3" opacity=".75">${fall}</g>
+  </svg>`;
+}
+const clockText = () => { const d = new Date(); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")}`; };
+function heroHTML() {
+  const w = live.wx, d = new Date();
+  let now = "";
+  if (w?.current) {
+    const i = wxDayIndex(w, Date.now() / 1000);
+    now = `${Math.round(w.current.temperature_2m)}° and ${wxDesc(w).toLowerCase()}. High ${Math.round(w.daily.temperature_2m_max[i])}°, low ${Math.round(w.daily.temperature_2m_min[i])}°. ${rainSay(w)}`;
+  }
+  return `<section class="dhero" id="dHero">${heroSVG()}
+    <div class="clock" id="dClock">${clockText()}</div>
+    <div class="lede"><div class="date">${esc(d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }))}</div>
+    ${now ? `<div class="now">${esc(now)}</div>` : ""}</div></section>`;
+}
+
+function weatherHTML() {
+  const w = live.wx, place = DASH.weather?.place || "Weather";
+  if (!w?.current) return `<section class="panel" id="dWeather"><header><h2>${esc(place)}</h2></header><p class="dempty">The forecast didn't load. It'll try again shortly.</p></section>`;
+  const t0 = Date.now() / 1000, di = wxDayIndex(w, t0), dl = w.daily, h = w.hourly;
+  const asof = live.wxAt ? `Updated ${fmtTime(live.wxAt / 1000)}` : `As of ${fmtTime(w.current.time)}`;
+  // Next 24 hours: time, icon, temperature line, chance of rain.
+  const i0 = Math.max(0, h.time.findIndex(t => t + 3600 > t0)), hrs = [...Array(24).keys()].map(k => i0 + k).filter(i => i < h.time.length);
+  const cw = 50, W = hrs.length * cw, temps = hrs.map(i => h.temperature_2m[i]);
+  const tmax = Math.max(...temps), tmin = Math.min(...temps), span = Math.max(tmax - tmin, 6);
+  const ty = v => 88 - (v - tmin) / span * 28;
+  const pts = hrs.map((i, k) => `${k * cw + cw / 2},${ty(h.temperature_2m[i]).toFixed(1)}`).join(" ");
+  const cols = hrs.map((i, k) => {
+    const x = k * cw + cw / 2, t = h.time[i], hr = new Date(t * 1000).getHours(), pr = h.precipitation_probability[i] ?? 0;
+    const lab = k === 0 ? "Now" : hr === 0 ? new Date(t * 1000).toLocaleDateString(undefined, { weekday: "short" }) : fmtHour(t);
+    return `<text x="${x}" y="14" text-anchor="middle" class="${hr === 0 ? "tl" : ""}">${esc(lab)}</text>
+      <use href="#wx-${wxIcon(h.weather_code[i], isDayAt(w, t + 1800))}" x="${x - 11}" y="22" width="22" height="22"/>
+      <text x="${x}" y="${ty(h.temperature_2m[i]) - 8}" text-anchor="middle" class="tl">${Math.round(h.temperature_2m[i])}°</text>
+      <rect x="${x - 12}" y="${118 - pr / 100 * 18}" width="24" height="${Math.max(1, pr / 100 * 18)}" rx="2" fill="#3d7fc4" opacity="${pr ? .18 + pr / 200 : .12}"/>
+      <text x="${x}" y="133" text-anchor="middle" class="${pr >= 30 ? "rp" : ""}">${pr}%</text>`;
+  }).join("");
+  // Seven days: rain chance, cloud cover (average of the day's hours), wind, low/high.
+  const days = [...Array(Math.min(7, dl.time.length - di)).keys()].map(k => di + k);
+  const lo = Math.min(...days.map(i => dl.temperature_2m_min[i])), hi = Math.max(...days.map(i => dl.temperature_2m_max[i]));
+  const rows = days.map((i, k) => {
+    const hs = h.time.map((t, j) => [t, j]).filter(([t]) => t >= dl.time[i] && t < dl.time[i] + 86400).map(([, j]) => h.cloud_cover[j]);
+    const cloud = hs.length ? Math.round(hs.reduce((a, b) => a + b, 0) / hs.length) : null;
+    const a = (dl.temperature_2m_min[i] - lo) / Math.max(hi - lo, 1) * 100, b = (dl.temperature_2m_max[i] - lo) / Math.max(hi - lo, 1) * 100;
+    const name = k === 0 ? "Today" : new Date(dl.time[i] * 1000 + 43200000).toLocaleDateString(undefined, { weekday: "short" });
+    return `<div class="drow"><span>${esc(name)}</span>${icon(wxIcon(dl.weather_code[i], true), 22)}
+      <span class="r">${dl.precipitation_probability_max[i] ?? 0}%</span><span class="m">${cloud ?? "–"}%</span>
+      <span class="m">${Math.round(dl.wind_speed_10m_max[i])} mph</span>
+      <span class="lo">${Math.round(dl.temperature_2m_min[i])}°</span><span class="trk"><i style="left:${a.toFixed(0)}%;right:${(100 - b).toFixed(0)}%"></i></span>
+      <span class="hi">${Math.round(dl.temperature_2m_max[i])}°</span></div>`;
+  }).join("");
+  return `<section class="panel" id="dWeather">
+    <header><h2>${esc(place)}</h2><span class="asof">${esc(asof)}</span></header>
+    <div class="wnow">${icon(wxIcon(w.current.weather_code, w.current.is_day), 44)}<span class="big">${Math.round(w.current.temperature_2m)}°</span>
+      <div class="side"><div class="desc">${esc(wxDesc(w))}</div>Feels like ${Math.round(w.current.apparent_temperature)}°<br>H ${Math.round(dl.temperature_2m_max[di])}° · L ${Math.round(dl.temperature_2m_min[di])}°</div></div>
+    <p class="wsay">${esc(rainSay(w))}</p>
+    <div class="hours" id="dHours" data-keep><svg width="${W}" height="140" role="img" aria-label="Next 24 hours: temperature and chance of rain">
+      <polyline points="${pts}" fill="none" stroke="#f2a93b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${cols}</svg></div>
+    <div class="days"><div class="drow h"><span></span><span></span><span>Rain</span><span>Clouds</span><span>Wind</span><span></span><span></span><span></span></div>${rows}</div>
+  </section>`;
+}
+
+// -- markets (CNBC quotes and charts)
+const chartBars = j => ((j?.barData?.priceBars) || []).filter(b => b.close).map(b => [+b.tradeTimeinMills, +(+b.close).toFixed(2)]);
+const ET = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const etParts = ms => Object.fromEntries(ET.formatToParts(new Date(ms)).map(p => [p.type, p.value]));
+function session(pts) {
+  // The most recent regular trading session (9:30 to 4:00 Eastern) out of a multi-day series.
+  if (!pts.length) return pts;
+  const day = p => { const e = etParts(p[0]); return `${e.year}-${e.month}-${e.day}`; };
+  const mins = p => { const e = etParts(p[0]); return +e.hour * 60 + +e.minute; };
+  const last = day(pts[pts.length - 1]);
+  return pts.filter(p => day(p) === last && mins(p) >= 570 && mins(p) <= 960);
+}
+// 1D: CNBC's 1-day series is fine-grained but only reaches back 48 hours (on a weekend, part of
+// Friday), so fall back to the 5-day series when it holds more of the latest session.
+const chartKeys = r => r === "1D" ? ["1D", "5D"] : [r];
+function seriesFor(r) {
+  if (r !== "1D") return live.charts[r] || [];
+  const c = ["1D", "5D"].map(k => session(live.charts[k] || [])).filter(x => x.length > 1);
+  const day = x => { const e = etParts(x[x.length - 1][0]); return `${e.year}${e.month}${e.day}`; };
+  c.sort((a, b) => day(b).localeCompare(day(a)) || a[0][0] - b[0][0] || b.length - a.length);
+  return c[0] || [];
+}
+function quoteOf(sym) {
+  const q = live.quotes[sym];
+  if (!q) return null;
+  const last = num(q.last), chg = num(q.change), pct = num(q.change_pct), prev = num(q.previous_day_closing);
+  return { last, chg, pct, prev, status: q.curmktstatus || "", date: q.last_timedate || "" };
+}
+function marketsHTML() {
+  const M = DASH.markets;
+  if (!M) return "";
+  const main = M.symbols[0], q = quoteOf(main.symbol), r = live.range;
+  const pts = seriesFor(r);
+  let chg = "", cls = "", axis = ["", ""], svg = "";
+  if (q && !isNaN(q.last)) {
+    if (r === "1D") { cls = q.chg >= 0 ? "up" : "down"; chg = `${signed(q.chg)} (${signed(q.pct)}%) today`; }
+  }
+  if (pts.length > 1) {
+    const first = r === "1D" && q && !isNaN(q.prev) ? q.prev : pts[0][1], last = r === "1D" && q && !isNaN(q.last) ? q.last : pts[pts.length - 1][1];
+    if (r !== "1D") { const d = last - first; cls = d >= 0 ? "up" : "down"; chg = `${signed(d)} (${signed(d / first * 100)}%) past ${{ "1M": "month", "1Y": "year", "5Y": "5 years" }[r]}`; }
+    const vals = pts.map(p => p[1]).concat(r === "1D" && !isNaN(first) ? [first] : []);
+    const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.08 || 1;
+    const x = i => i / (pts.length - 1) * 600, y = v => 150 - (v - lo + pad) / (hi - lo + 2 * pad) * 150;
+    const line = pts.map((p, i) => `${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
+    const col = cls === "down" ? "#d93025" : "#188038";
+    svg = `<svg id="dChart" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="${esc(main.name)} price chart">
+      <defs><linearGradient id="qg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".18"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+      <polygon points="0,150 ${line} 600,150" fill="url(#qg)"/>
+      ${r === "1D" ? `<line x1="0" x2="600" y1="${y(first).toFixed(1)}" y2="${y(first).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="3 4" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".7"/>` : ""}
+      <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+      <line id="dScrub" x1="-10" x2="-10" y1="0" y2="150" stroke="var(--muted)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>`;
+    const f = ms => r === "1D" ? new Date(ms).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
+      : new Date(ms).toLocaleDateString(undefined, r === "1M" ? { month: "short", day: "numeric" } : { month: "short", year: "numeric" });
+    axis = [f(pts[0][0]), f(pts[pts.length - 1][0])];
+  }
+  const e = etParts(Date.now()), today = `${e.year}-${e.month}-${e.day}`;
+  const st = !q ? "" : q.status === "REG_MKT" ? "Market open" : q.status === "PRE_MKT" ? "Pre-market"
+    : q.status === "POST_MKT" && (q.date || "").startsWith(today.slice(5).replace("-", "/")) ? "After hours" : "Market closed";
+  const asof = live.qAt ? `${st} · ${fmtTime(live.qAt / 1000)}` : st;
+  const idx = M.symbols.slice(1).map(s => {
+    const o = quoteOf(s.symbol); if (!o || isNaN(o.last)) return "";
+    const base = M.ytd_base?.[s.symbol], ytd = base ? (o.last / base - 1) * 100 : null;
+    return `<span class="nm">${esc(s.name)}<span>${esc(money(o.last))}</span></span>
+      <span class="c ${o.chg >= 0 ? "up" : "down"}">${esc(signed(o.pct))}%</span>
+      <span class="y">${ytd == null ? "" : `${esc(signed(ytd, 1))}% YTD`}</span>`;
+  }).join("");
+  return `<section class="panel" id="dMarkets">
+    <header><h2>${esc(main.name)}</h2><span class="asof">${esc(asof)}</span></header>
+    <div class="qprice">${q && !isNaN(q.last) ? "$" + esc(money(q.last)) : "–"}</div>
+    <div class="qchg ${cls}" id="dChg" data-default="${esc(chg)}">${esc(chg)}</div>
+    <div class="chart" data-range="${r}">${svg || '<p class="dempty">Chart unavailable.</p>'}<div class="ax"><span>${esc(axis[0])}</span><span>${esc(axis[1])}</span></div></div>
+    <div class="rng">${["1D", "1M", "1Y", "5Y"].map(k => `<button data-rng="${k}" aria-pressed="${k === r}">${k}</button>`).join("")}</div>
+    ${idx ? `<div class="idx">${idx}</div>` : ""}
+  </section>`;
+}
+
+// -- sports (ESPN, refreshed with each build)
+function badge(t) {
+  const c = safeColor(t.color), a = safeColor(t.alt);
+  const light = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 190; };
+  const bg = c && !light(c) ? c : a && !light(a) ? a : "#555";
+  return `<span class="tb" style="background:${bg}">${esc(t.abbr)}</span>`;
+}
+function result(g) {
+  if (!g || !g.res) return "";
+  const when = Date.now() / 1000 - g.t < 6 * 86400 ? new Date(g.t * 1000).toLocaleDateString(undefined, { weekday: "short" })
+    : new Date(g.t * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  return `<span class="res"><b class="${g.res}">${g.res}</b> ${esc(g.us)}–${esc(g.them)}${g.extra ? " " + esc(g.extra) : ""} ${g.home ? "vs" : "@"} ${esc(g.opp)}, ${esc(when)}</span>`;
+}
+function teamHTML(t) {
+  t = { ...t, record: (t.record || "").replace(/-/g, "–"), name: t.league === "cfb" ? (t.full || "").replace(" " + t.name, "") || t.name : t.name };
+  const rk = t.rank ? `<span class="rk">#${t.rank} </span>` : "";
+  if (t.detail) {
+    const bits = [esc(t.standing), t.gb ? `${esc(t.gb)} GB` : ""];
+    if (t.clinch === "clinched") bits.push('<span class="odds">Clinched a playoff spot</span>');
+    else if (t.clinch === "eliminated") bits.push("Out of the playoffs");
+    else if (t.odds != null) bits.push(`<span class="nw">Playoff odds</span> <span class="odds">${t.odds < 1 && t.odds > 0 ? "<1" : Math.round(t.odds)}%</span>`);
+    return `<a class="team big" href="${esc(t.site)}" target="_blank" rel="noopener">${badge(t)}
+      <span class="nm">${rk}${esc(t.full)}</span><span class="rec">${esc(t.record)}</span>
+      <span class="sub">${bits.filter(Boolean).join(" · ")}</span>
+      <span class="sub m">${result(t.last) ? "Last: " + result(t.last) : ""}</span></a>`;
+  }
+  return `<a class="team" href="${esc(t.site)}" target="_blank" rel="noopener">${badge(t)}
+    <span class="nm">${rk}${esc(t.name)}</span><span class="rec">${esc(t.record)}</span>
+    <span class="sub">${[esc(t.standing), result(t.last)].filter(Boolean).join(" · ")}</span></a>`;
+}
+function sportsHTML() {
+  const S = DASH.sports;
+  if (!S) return "";
+  const on = S.teams.filter(t => t.in_season), off = S.teams.filter(t => !t.in_season);
+  const groups = S.leagues.map(lg => {
+    const ts = on.filter(t => t.league === lg.id).sort((a, b) => b.detail - a.detail);
+    return ts.length ? `<div class="lg">${esc(lg.name)}</div>${ts.map(teamHTML).join("")}` : "";
+  }).join("");
+  const offRow = off.length ? `<div class="off">Off-season: ${off.map(t => `<a href="${esc(t.site)}" target="_blank" rel="noopener">${esc(t.name)} ${esc((t.record || t.standing).replace(/-/g, "–"))}</a>`).join(" · ")}</div>` : "";
+  return `<section class="panel" id="dSports"><header><h2>Sports</h2><span class="asof">Updated ${esc(fmtTime(DASH.generated || DATA.generated))}</span></header>
+    ${groups || '<p class="dempty">No games right now.</p>'}${offRow}</section>`;
+}
+
+// -- news: unread (most important first) and saved
+const phone = () => matchMedia("(max-width: 759px)").matches;
+function newsHTML() {
+  const view = state.dnews || "unread";
+  const unread = unreadClusters(), saved = laterClusters();
+  let list = view === "saved" ? saved : unread, more = "";
+  if (view === "unread" && phone() && !state.dmore && list.length > 8) {
+    more = `<button class="btn more" id="dMore">Show all ${list.length} unread</button>`;
+    list = list.slice(0, 8);
+  }
+  const empty = view === "saved" ? "Nothing saved yet. Tap the bookmark on any story." : "All caught up.";
+  return `<header><div class="seg">
+      <button data-dnews="unread" aria-pressed="${view === "unread"}">Unread<span class="n">${unread.length}</span></button>
+      <button data-dnews="saved" aria-pressed="${view === "saved"}">Saved<span class="n">${saved.length}</span></button></div></header>
+    ${list.length ? list.map(card).join("") : `<p class="empty">${empty}</p>`}${more}`;
+}
+
+function renderDash() {
+  return `${heroHTML()}<div class="dgrid">
+    <div class="dcol news dnews" id="dNews" data-keep>${newsHTML()}</div>
+    <div class="dcol left" id="dLeft" data-keep>${weatherHTML()}${marketsHTML()}</div>
+    <div class="dcol right" id="dRight" data-keep>${sportsHTML()}</div></div>`;
+}
+// Swap one panel in place, so a live update doesn't reset scrolling.
+function swap(id, html) {
+  const el = document.getElementById(id);
+  if (!el || state.tab !== "dash") return;
+  const keep = [...el.querySelectorAll("[data-keep]")].map(e => [e.id, e.scrollLeft]);
+  el.outerHTML = html;
+  for (const [k, v] of keep) { const e = document.getElementById(k); if (e) e.scrollLeft = v; }
+}
+
+// -- live refresh while the page is open
+async function refreshWeather() {
+  const url = DASH.weather?.url;
+  if (!url) return;
+  try {
+    const j = await (await fetch(url, { cache: "no-store" })).json();
+    if (!j.current) return;
+    live.wx = j; live.wxAt = Date.now();
+    swap("dWeather", weatherHTML()); swap("dHero", heroHTML());
+  } catch {}
+}
+async function refreshQuotes() {
+  const url = DASH.markets?.quote_url;
+  if (!url) return;
+  try {
+    const j = await (await fetch(url, { cache: "no-store" })).json();
+    for (const q of j?.FormattedQuoteResult?.FormattedQuote || []) live.quotes[q.symbol] = q;
+    live.qAt = Date.now();
+    swap("dMarkets", marketsHTML());
+  } catch {}
+}
+async function refreshChart(r, force) {
+  const tpl = DASH.markets?.chart_url;
+  for (const k of chartKeys(r)) {
+    if (!tpl || (!force && live.chartAt[k] && Date.now() - live.chartAt[k] < (k === "1D" ? 120000 : 3600000))) continue;
+    try {
+      const pts = chartBars(await (await fetch(tpl.replace("{range}", k), { cache: "no-store" })).json());
+      if (pts.length > 1) { live.charts[k] = pts; live.chartAt[k] = Date.now(); if (chartKeys(live.range).includes(k)) swap("dMarkets", marketsHTML()); }
+    } catch {}
+  }
+}
+function liveTick() {
+  if (document.visibilityState !== "visible" || state.tab !== "dash") return;
+  const c = document.getElementById("dClock");
+  if (c) c.textContent = clockText();
+  const t = Date.now();
+  if (t - (live.qTry || 0) > 60000) { live.qTry = t; refreshQuotes(); refreshChart(live.range); }
+  if (t - (live.wxTry || 0) > 20 * 60000) { live.wxTry = t; refreshWeather(); }
+}
+// Price and time under your finger or pointer on the VOO chart.
+function scrub(e) {
+  const svg = e.target.closest?.("#dChart");
+  const lbl = document.getElementById("dChg");
+  if (!lbl) return;
+  if (!svg) { if (lbl.dataset.scrub) { lbl.textContent = lbl.dataset.default; delete lbl.dataset.scrub; document.getElementById("dScrub")?.setAttribute("x1", -10); } return; }
+  const pts = seriesFor(live.range), b = svg.getBoundingClientRect();
+  if (pts.length < 2) return;
+  const i = Math.max(0, Math.min(pts.length - 1, Math.round((e.clientX - b.left) / b.width * (pts.length - 1))));
+  const x = i / (pts.length - 1) * 600, ln = document.getElementById("dScrub");
+  ln.setAttribute("x1", x); ln.setAttribute("x2", x);
+  const when = live.range === "1D" ? new Date(pts[i][0]).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
+    : new Date(pts[i][0]).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  lbl.textContent = `$${money(pts[i][1])} · ${when}`; lbl.dataset.scrub = "1";
+}
+document.addEventListener("pointermove", scrub);
+document.addEventListener("pointerdown", scrub);
+
 function render() {
   if (typeof renderUpdated === "function" && document.getElementById("updated").textContent) renderUpdated();
   renderTabs();
-  const status = state.tab === "status";
-  document.getElementById("toolbar").style.display = status ? "none" : "";
+  const status = state.tab === "status", dash = state.tab === "dash";
+  document.body.classList.toggle("dash", dash);
+  document.getElementById("toolbar").style.display = status || (dash && !ghOn()) ? "none" : "";
+  for (const id of ["q", "hideRead", "markAll"]) document.getElementById(id).style.display = dash ? "none" : "";
   document.getElementById("hideRead").setAttribute("aria-pressed", state.hideRead);
   const fb = document.getElementById("fetchNow");
   fb.style.display = ghOn() && state.tab !== "status" ? "" : "none";
@@ -468,7 +964,11 @@ function render() {
   const sb = document.getElementById("syncBtn");
   sb.style.display = state.tab === "later" ? "" : "none";
   sb.setAttribute("aria-pressed", !!state.syncOpen);
-  document.getElementById("main").innerHTML = status ? renderStatus() : renderList();
+  // Keep the dashboard's scrolling columns where they were when the page redraws.
+  const main = document.getElementById("main");
+  const keep = [...main.querySelectorAll("[data-keep]")].map(el => [el.id, el.scrollTop, el.scrollLeft]);
+  main.innerHTML = status ? renderStatus() : dash ? renderDash() : renderList();
+  for (const [id, top, left] of keep) { const el = document.getElementById(id); if (el) { el.scrollTop = top; el.scrollLeft = left; } }
 }
 
 function markRead(ids, value) {
@@ -518,7 +1018,12 @@ const byId = id => DATA.clusters.find(c => c.id === id) || DATA.held.find(c => c
 
 document.addEventListener("click", e => {
   const tab = e.target.closest("[data-tab]");
-  if (tab) { state.tab = tab.dataset.tab; store.set("tab", state.tab); render(); window.scrollTo({ top: 0 }); return; }
+  if (tab) { state.tab = tab.dataset.tab; store.set("tab", state.tab); render(); window.scrollTo({ top: 0 }); if (state.tab === "dash") liveTick(); return; }
+  const rg = e.target.closest("[data-rng]");
+  if (rg) { live.range = rg.dataset.rng; store.set("dashRange", live.range); swap("dMarkets", marketsHTML()); refreshChart(live.range); return; }
+  const nv = e.target.closest("[data-dnews]");
+  if (nv) { state.dnews = nv.dataset.dnews; state.dmore = false; render(); return; }
+  if (e.target.closest("#dMore")) { state.dmore = true; render(); return; }
   if (e.target.closest("#syncBtn")) { state.syncOpen = !state.syncOpen; state.syncMsg = ""; render(); return; }
   if (e.target.closest("#syncCopy")) {
     makeSyncCode().then(code => navigator.clipboard.writeText(code))
@@ -580,12 +1085,14 @@ function renderUpdated() {
   document.getElementById("updated").innerHTML = parts.map(esc).join("<br>");
 }
 renderUpdated();
-if (!["top", "later", "all", "promoted", "demoted", "held", "status", ...DATA.sections.map(s => s.id)].includes(state.tab)) state.tab = "top";
+if (!["dash", "top", "later", "all", "promoted", "demoted", "held", "status", ...DATA.sections.map(s => s.id)].includes(state.tab)) state.tab = "top";
 if (state.tab === "top" && !topClusters().length) state.tab = "all";
 render();
+liveTick();
+setInterval(liveTick, 15000);
 // Pull other devices' changes on open and when you come back to the page; save pending changes when you leave.
 ghSync();
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" || gh.timer) ghSync(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" || gh.timer) ghSync(); if (document.visibilityState === "visible") liveTick(); });
 </script>
 </body>
 </html>
