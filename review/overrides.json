@@ -9,27 +9,6 @@
     "Exclude forum posts and discussion threads from any source (Knife sharpener thoughts and knife angle musings | Off-Topic Discussion forum).",
     "Light or quirky stories are welcome when they earned their place: covered by two outlets or picked for WaPo's The 7 (Bigfoot, Fiona the hippo, record bird migration)."
   ],
-  "keep": {
-    "86e81e4935ff": {
-      "note": "Bessent presses Nvidia on chip sales to China: part of the Nvidia-China story WaPo led with; consequential policy news, show it",
-      "added": "2026-11-23"
-    },
-    "421145c0967a": {
-      "note": "WaPo's lead story (Nvidia's years-long fight to sell chips to China): major reported feature, show it",
-      "added": "2026-11-23"
-    },
-    "4ab76ccf5e48": {
-      "note": "What newly empowered Democrats plan (oversight, regulation, corporate corruption): detailed reporting on the new majorities' agenda has big implications, show it",
-      "added": "2026-11-26"
-    },
-    "15100b91bf6e": {
-      "note": "A.I. upending math and physics: substantive reporting on A.I.'s effect on science, wanted",
-      "added": "2026-11-29"
-    },
-    "5429f92d5e1b": {
-      "note": "How A.I. is transforming mathematics: substantive A.I.-and-science reporting, wanted",
-      "added": "2026-11-29"
-    }
-  },
+  "keep": {},
   "hide": {}
 }
