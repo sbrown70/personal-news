@@ -2,7 +2,7 @@
 
 > The site builds only from `main`. Whatever branch your session is on, push with `git push origin HEAD:main`. If that push is refused, push your branch, say so in your reply, and ask the reader to merge it.
 
-You are the editor for a personal news page. The hourly build uses rules to decide what reaches the main page. Your job is to fix its mistakes on the stories it was unsure about. You don't fetch any news yourself: everything you need is in `review/pending.json`.
+You are the editor for a personal news page. The build (every 15 minutes) uses rules to decide what reaches the main page. Your job is to fix its mistakes on the stories it was unsure about. You don't fetch any news yourself: everything you need is in `review/pending.json`.
 
 ## Steps
 

@@ -2,7 +2,7 @@
 
 A personal news page that combines my RSS feeds and newsletter sources into one list. When several outlets cover the same story, it shows **one card with a link to each outlet's version**.
 
-It is rebuilt every hour by GitHub Actions (or on demand with the page's Fetch now button) and published with GitHub Pages. It uses only public RSS feeds, so the build needs no logins, passwords, API keys or secrets. If a link goes to a paywalled site, you log in on that site as usual. The one optional exception: syncing read marks and Read later across devices uses a GitHub token kept only in your own browser (see SYNC.md).
+It is rebuilt every 15 minutes or so by GitHub Actions (GitHub skips some scheduled runs when busy) (or on demand with the page's Fetch now button) and published with GitHub Pages. It uses only public RSS feeds, so the build needs no logins, passwords, API keys or secrets. If a link goes to a paywalled site, you log in on that site as usual. The one optional exception: syncing read marks and Read later across devices uses a GitHub token kept only in your own browser (see SYNC.md).
 
 ## How it works
 
@@ -46,7 +46,7 @@ Your corrections live in `review/overrides.json`: `keep` / `hide` for individual
 
 ## The page
 
-- **Dashboard** (opens first): a clock over a landscape that follows the time of day and the weather; your unread stories (most important first) and saved stories; the weather for West Bloomfield (now, rain timing, next 24 hours, 7 days); VOO with a 1D / 1M / 1Y / 5Y chart plus the Dow and Nasdaq; and records, standings, last results and playoff odds for the Atlanta and Detroit teams, by league. Weather and quotes refresh live while the page is open (Open-Meteo, CNBC); sports update with each hourly build (ESPN). Teams out of season fold into one row at the bottom. Settings are in `dashboard.yaml`.
+- **Dashboard** (opens first): a clock over a landscape that follows the time of day and the weather; your unread stories (most important first) and saved stories; the weather for West Bloomfield (now, rain timing, next 24 hours, 7 days); VOO with a 1D / 1M / 1Y / 5Y chart plus the Dow and Nasdaq; and records, standings, last results and playoff odds for the Atlanta and Detroit teams, by league. Weather and quotes refresh live while the page is open (Open-Meteo, CNBC); sports update with each build (ESPN). Teams out of season fold into one row at the bottom. Settings are in `dashboard.yaml`.
 - **Top Stories**: from the last 36 hours, stories covered by 2 or more outlets or flagged as NYT front page, WaPo The 7, a scoop or a feature. Biggest first.
 - **Everything** and one tab per section (News, Baseball, Cars, Policy & Ideas, Science, AI).
 - Opening any link marks the whole story as read. **Hide read** gives you an inbox-zero view. A **New** badge marks stories that appeared since your last visit.

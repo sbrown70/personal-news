@@ -8,7 +8,7 @@ A personal news page for one reader. It combines their RSS feeds (formerly in Fe
 
 | Piece | What it does |
 |---|---|
-| `.github/workflows/build.yml` | Hourly (and on every push to `main`): runs `build.py`, publishes `site/` to GitHub Pages. |
+| `.github/workflows/build.yml` | Every 15 minutes (GitHub skips many scheduled runs), on every push to `main`, and from Fetch now: runs `build.py`, publishes `site/` to GitHub Pages. |
 | `build.py` | Fetches feeds → filters (opinion, cooking, wellness) → holds back rumors and clickbait → merges duplicates (sentence embeddings + TF-IDF) → gates single-outlet stories → applies the Claude review → writes `site/index.html` + `site/items.json`. |
 | `sources.yaml` | All feeds and all rules: sections, `gate`, `rumor_rules`, `drop_titles`, `only_authors`, `exclude_titles`, `standalone` (analysis keeps its own card), `pass_authors`, `pass_keywords`, shared `selection` patterns, merge threshold. Comments explain each field. |
 | `dashboard.py` + `dashboard.yaml` | The Dashboard tab's data, fetched each build: sports from ESPN's `site.web.api.espn.com` (the plain `site.api.espn.com` refuses GitHub), weather from Open-Meteo, VOO/Dow/Nasdaq from CNBC (and Yahoo for YTD bases). All keyless. Weather and quotes also refresh live in the browser (both send CORS headers); the build's copy is the fallback. A failed source only empties its panel. |

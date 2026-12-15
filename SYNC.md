@@ -19,7 +19,7 @@ With it, the page saves both to a file (`state.json`) in a private repo of yours
 
 ## Fetch now button (optional)
 
-Once a device is connected, a **Fetch now** button appears at the top right, beside the fetched and reviewed times. It starts the page's build on GitHub right away instead of waiting for the hourly run, then reloads the page when it's done (about 2–3 minutes).
+Once a device is connected, a **Fetch now** button appears at the top right, beside the fetched and reviewed times. It starts the page's build on GitHub right away instead of waiting for the next scheduled run, then reloads the page when it's done (about a minute).
 
 It uses the same token, which needs one more permission. Open github.com/settings/personal-access-tokens, click the **Daily Brief sync** token, then **Edit**:
 - Repository access: add `personal-news` (keep `daily-brief-state`).

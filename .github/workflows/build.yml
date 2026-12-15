@@ -2,7 +2,9 @@ name: Build news page
 
 on:
   schedule:
-    - cron: "17 * * * *"   # every hour at :17 (UTC)
+    # Every 15 minutes, off the hour. GitHub skips many scheduled runs when busy (hourly ran ~2x a day),
+    # so asking often keeps the page reasonably fresh.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -11,7 +13,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
-  actions: write   # only used to keep the hourly schedule from being auto-disabled
+  actions: write   # only used to keep the schedule from being auto-disabled
 
 concurrency:
   group: pages
@@ -66,7 +68,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
       # GitHub pauses scheduled workflows after 60 days without repo activity.
-      # Re-enabling this workflow on each run keeps the hourly schedule alive.
+      # Re-enabling this workflow on each run keeps the schedule alive.
       - name: Keep schedule alive
         if: github.event_name == 'schedule'
         continue-on-error: true
