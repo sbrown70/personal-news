@@ -44,6 +44,8 @@ for url in sys.argv[1:]:
         continue
     body, ctype = r.text, r.headers.get("content-type") or ""
     print(f"=== {url} -> {r.status_code} {ctype} final={r.url} len={len(body)}")
+    hops = " ".join(f"{h.status_code}:{h.url}" for h in r.history)
+    print(f"    took {r.elapsed.total_seconds():.1f}s to headers" + (f"; redirects {hops}" if hops else ""))
     print(f"    cors: access-control-allow-origin={r.headers.get('access-control-allow-origin')!r}")
     if "json" in ctype or body.lstrip()[:1] in "{[":
         try:
