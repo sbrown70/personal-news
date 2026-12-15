@@ -126,7 +126,14 @@ def entry_time(e) -> float | None:
 
 
 def fetch_source(src: dict) -> dict:
-    """Return {'status':..., 'url':..., 'entries':[...]} for one source."""
+    """Return {'status':..., 'url':..., 'entries':[...]} for one source, plus how long it took."""
+    t0 = time.monotonic()
+    res = _fetch_source(src)
+    res["secs"] = time.monotonic() - t0
+    return res
+
+
+def _fetch_source(src: dict) -> dict:
     errors = []
     candidates = list(src.get("urls", []))
     feed = used = None
@@ -311,8 +318,11 @@ def embed(texts: list[str]) -> np.ndarray:
         from fastembed import TextEmbedding
 
         cache = os.environ.get("FASTEMBED_CACHE_PATH", str(ROOT / ".cache" / "fastembed"))
+        t0 = time.monotonic()
         model = TextEmbedding(EMBED_MODEL, cache_dir=cache)
+        t1 = time.monotonic()
         vecs = np.array(list(model.embed(texts, batch_size=64)), dtype=np.float32)
+        log(f"   embedding: model load {t1 - t0:.1f}s, {len(texts)} texts {time.monotonic() - t1:.1f}s")
         method = "embeddings"
     except Exception as ex:  # noqa: BLE001
         log(f"!! embedding model unavailable ({ex}); falling back to TF-IDF")
@@ -507,8 +517,14 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
         return now - t > limit
 
     log(f"Fetching {len(sources)} feeds…")
+    t0 = time.monotonic()
+    # The Dashboard tab's sports, weather and markets (dashboard.py) download alongside the feeds.
+    side = ThreadPoolExecutor(max_workers=1)
+    dash_job = side.submit(_dashboard, now)
     with ThreadPoolExecutor(max_workers=12) as pool:
         results = list(pool.map(fetch_source, sources))
+    log(f"   feeds took {time.monotonic() - t0:.1f}s; slowest: " + ", ".join(
+        f"{s['name']} {r['secs']:.1f}s" for s, r in sorted(zip(sources, results), key=lambda x: -x[1]["secs"])[:4]))
 
     status = []
     filtered_log = []
@@ -572,7 +588,7 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
             "errors": res["errors"] if not res["ok"] else [],
         })
         flag = "ok " if res["ok"] else "ERR"
-        log(f"  [{flag}] {src['name']}: {kept} kept, {dropped} filtered" + ("" if res["ok"] else f"  {res['errors']}"))
+        log(f"  [{flag}] {src['name']}: {kept} kept, {dropped} filtered ({res['secs']:.1f}s)" + ("" if res["ok"] else f"  {res['errors']}"))
 
     # Merge with the previous build so stories persist after they fall out of a feed.
     merged: dict[str, dict] = {}
@@ -669,18 +685,31 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
         "status": status,
         "filtered": filtered_log,
     }
-    # The Dashboard tab's sports, weather and markets (dashboard.py). Never fatal to the news.
-    try:
-        import dashboard
-        page_data["dash"] = dashboard.build_dashboard(ROOT / "dashboard.yaml", now)
-    except Exception as ex:  # noqa: BLE001
-        log(f"dashboard failed: {ex!r}")
+    dash = dash_job.result()
+    side.shutdown()
+    if dash is not None:
+        page_data["dash"] = dash
     template = (ROOT / "templates" / "index.html").read_text()
     payload = json.dumps(page_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     (out_dir / "index.html").write_text(template.replace("/*__DATA__*/null", payload))
     (out_dir / "items.json").write_text(json.dumps({"generated": now, "items": all_items}, ensure_ascii=False))
     (out_dir / ".nojekyll").write_text("")
+    # Tiny file the page's Fetch now button polls to know the new build is live.
+    (out_dir / "version.json").write_text(json.dumps({"generated": now}))
     log(f"Wrote {out_dir / 'index.html'}")
+
+
+def _dashboard(now: float) -> dict | None:
+    """The Dashboard tab's sports, weather and markets. Never fatal to the news."""
+    try:
+        import dashboard
+        t0 = time.monotonic()
+        dash = dashboard.build_dashboard(ROOT / "dashboard.yaml", now)
+        log(f"   dashboard took {time.monotonic() - t0:.1f}s")
+        return dash
+    except Exception as ex:  # noqa: BLE001
+        log(f"dashboard failed: {ex!r}")
+        return None
 
 
 # ---------------------------------------------------------------- Claude review

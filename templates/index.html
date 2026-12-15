@@ -1017,7 +1017,7 @@ async function fetchNow() {
     if (!r.ok) throw new Error(`GitHub said ${r.status}`);
     let run = null;
     while (Date.now() - started < 10 * 60 * 1000) {
-      await new Promise(res => setTimeout(res, 10000));
+      await new Promise(res => setTimeout(res, 3000));
       const secs = Math.round((Date.now() - started) / 1000);
       say(`Fetching… ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`);
       const j = await (await fetch(`${api}/workflows/build.yml/runs?event=workflow_dispatch&per_page=1`, { headers: hdr, cache: "no-store" })).json();
@@ -1026,9 +1026,19 @@ async function fetchNow() {
     }
     if (!run || run.status !== "completed") throw new Error("Still running; reload in a minute");
     if (run.conclusion !== "success") throw new Error("The build failed; try again later");
-    say("Done, reloading…");
+    say("Publishing…");
     await ghSync();
-    setTimeout(() => location.reload(), 15000);  // give GitHub Pages a moment to publish
+    // Reload as soon as GitHub Pages serves the new build (version.json changes), or after 30s regardless.
+    const until = Date.now() + 30000;
+    while (Date.now() < until) {
+      try {
+        const v = await (await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" })).json();
+        if (v.generated > DATA.generated) break;
+      } catch (e) { /* not published yet */ }
+      await new Promise(res => setTimeout(res, 2000));
+    }
+    say("Done, reloading…");
+    location.reload();
   } catch (e) {
     fetchJob.running = false; fetchJob.msg = e.message; say(e.message);
   }
