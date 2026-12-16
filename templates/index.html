@@ -135,6 +135,12 @@ body.dash .wrap { max-width: 1360px; }
 .dgrid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "news" "right" "left"; align-items: start; }
 .dcol { display: grid; gap: 16px; min-width: 0; }
 .dcol.left { grid-area: left; } .dcol.news { grid-area: news; } .dcol.right { grid-area: right; }
+/* Phone: news, then stocks, then sports, then weather (the phone has its own weather widget). */
+@media (max-width: 759px) {
+  .dgrid { grid-template-areas: "news" "markets" "right" "weather"; }
+  .dcol.left { display: contents; }
+  #dMarkets { grid-area: markets; } #dWeather { grid-area: weather; }
+}
 @media (min-width: 760px) {
   .dgrid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "news left" "news right"; }
   .dcol.news { position: sticky; top: 60px; max-height: calc(100dvh - 72px); overflow-y: auto; grid-row: span 2; }
@@ -168,6 +174,11 @@ body.dash .wrap { max-width: 1360px; }
 .hours .tl { fill: var(--text); font-weight: 600; }
 .hours .rp { fill: #3d7fc4; font-weight: 600; }
 .days { margin-top: 8px; font-size: 14px; }
+.wweek > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 0;
+  font-size: 14px; font-weight: 650; color: var(--muted); min-height: 32px; }
+.wweek > summary::-webkit-details-marker { display: none; }
+.wweek > summary::before { content: "▸"; font-size: 12px; transition: transform .15s; }
+.wweek[open] > summary::before { transform: rotate(90deg); }
 .drow { display: grid; grid-template-columns: 44px 22px 40px 42px 52px 28px minmax(28px, 1fr) 30px; gap: 4px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
 .drow.h { border-top: 0; padding: 0 0 2px; font-size: 11.5px; color: var(--muted); }
 .drow .r { color: #3d7fc4; font-weight: 600; } .drow .m { color: var(--muted); }
@@ -752,7 +763,8 @@ function weatherHTML() {
     <p class="wsay">${esc(rainSay(w))}</p>
     <div class="hours" id="dHours" data-keep><svg width="${W}" height="140" role="img" aria-label="Next 24 hours: temperature and chance of rain">
       <polyline points="${pts}" fill="none" stroke="#f2a93b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${cols}</svg></div>
-    <div class="days"><div class="drow h"><span></span><span></span><span>Rain</span><span>Clouds</span><span>Wind</span><span></span><span></span><span></span></div>${rows}</div>
+    <details class="wweek" id="dWeek"${store.get("wxWeek", false) ? " open" : ""}><summary>Next 7 days</summary>
+    <div class="days"><div class="drow h"><span></span><span></span><span>Rain</span><span>Clouds</span><span>Wind</span><span></span><span></span><span></span></div>${rows}</div></details>
   </section>`;
 }
 
@@ -905,6 +917,8 @@ function renderDash() {
     <div class="dcol left" id="dLeft" data-keep>${weatherHTML()}${marketsHTML()}</div>
     <div class="dcol right" id="dRight" data-keep>${sportsHTML()}</div></div>`;
 }
+// The 7-day forecast starts folded; remember if it's opened, so live updates keep it that way.
+document.addEventListener("toggle", e => { if (e.target.id === "dWeek") store.set("wxWeek", e.target.open); }, true);
 // Swap one panel in place, so a live update doesn't reset scrolling.
 function swap(id, html) {
   const el = document.getElementById(id);
