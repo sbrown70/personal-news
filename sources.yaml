@@ -14,6 +14,9 @@
 #   retention_hours  (optional) overrides the section's retention for this source.
 #   priority  (optional) lower = preferred as the headline when stories merge.
 #             Defaults to the order in this file.
+#   companion_of  [outlets] = a brief-format outlet (Axios, Semafor). Its link is added,
+#             first, to a story one of these outlets covered; stories it covers alone
+#             (or only with other outlets) are skipped. It never helps a story pass the gate.
 #   min_title_words  (optional, default 4) shorter headlines are skipped as
 #             section pages and teasers. Lower it for blogs with short titles.
 #   google_news  true = the urls are Google News searches, used for sites that
@@ -59,6 +62,23 @@ sections:
   - {id: ai,       label: "AI",             retention_hours: 336}
 
 sources:
+  # ---------- Short, structured versions of NYT/WaPo stories ----------
+  # Listed first so their link leads the card (priority: Axios, Semafor, NYT, WaPo).
+  # The reader wants brevity, not more news: these never add a story by themselves.
+  - name: Axios
+    outlet: Axios
+    section: news
+    filter: true
+    companion_of: [NYT, WaPo]
+    urls: [https://api.axios.com/feed/]
+
+  - name: Semafor
+    outlet: Semafor
+    section: news
+    filter: true
+    companion_of: [NYT, WaPo]
+    urls: [https://www.semafor.com/rss.xml]
+
   # ---------- Replacements for the morning emails ----------
   - name: NYT Top Stories (replaces the Morning Briefing)
     outlet: NYT

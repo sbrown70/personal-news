@@ -6,7 +6,9 @@
 No network needed. Feeds not listed below simply "fail" (expected). Without
 network the similarity model can't download, so merging falls back to TF-IDF
 and a few merges look odd; that's expected here, not a bug. It prints which
-stories were shown and which were held back, and why. Expected: Tamagotchi,
+stories were shown and which were held back, and why. Expected: the Fed card
+leads with Axios (Axios, NYT, WaPo); the Axios-only mower story and Semafor's
+Skubal link (no NYT/WaPo on that card) are skipped entirely. Also expected: Tamagotchi,
 the puppy story, MLB rumors, the Padres analysis and the GM Authority
 clickbait are held; the Petriello piece, the "Inside the Skubal deal"
 feature, WaPo's The 7 story, NYT front-page stories and the GM stock story
@@ -36,6 +38,13 @@ FEEDS = {
    ("Fed Holds Interest Rates Steady, Signals Cuts Later This Year","https://www.nytimes.com/2026/11/21/business/fed-rates.html","The Federal Reserve kept interest rates unchanged and signaled cuts.","x",2),
  ] + [(f"Filler front story number {k} about city budget votes","https://www.nytimes.com/2026/11/21/nyregion/f%d.html"%k,"Council voted.","x",4) for k in range(5)] + [
    ("Why Nostalgia for Tamagotchis, the Virtual Pets, Won't Die","https://www.nytimes.com/2026/11/21/style/tamagotchi.html","Millennials are answering the beeping call.","x",1),
+ ]),
+ "https://api.axios.com/feed/": rss([
+   ("Fed holds interest rates steady, signals cuts later this year","https://www.axios.com/2026/11/21/fed-rates","The Federal Reserve kept interest rates unchanged and signaled cuts.","x",1.8),
+   ("Exclusive: Startup raises $40 million for robot lawn mowers","https://www.axios.com/2026/11/21/mowers","A robotics startup raised money.","x",2),
+ ]),
+ "https://www.semafor.com/rss.xml": rss([
+   ("Tigers sign ace Tarik Skubal to record contract extension","https://www.semafor.com/article/11/21/2026/skubal","Detroit and ace Tarik Skubal agreed to a record contract extension.","x",7.5),
  ]),
  "https://feeds.washingtonpost.com/rss/business": rss([
    ("Federal Reserve leaves interest rates unchanged, signals cuts ahead","https://www.washingtonpost.com/business/2026/11/21/fed-rates/","The Fed held interest rates steady and signaled cuts later this year.","x",1.5),

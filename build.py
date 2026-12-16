@@ -619,6 +619,8 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
     items = []
     for it in all_items:
         why = selector.held_reason(it, src_by_name[it["source"]])
+        if why and src_by_name[it["source"]].get("companion_of"):
+            continue  # a companion story never stands on its own, not even in Held back
         if why:
             held.append(_card([it], it["section"], now) | {"reason": why, "gated": True})
         else:
@@ -635,21 +637,33 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
     section_order = [s["id"] for s in cfg["sections"]]
     clusters = []
     single_outlet_held = 0
+    comp_attached = comp_skipped = 0
     for g in groups:
         members = sorted((items[i] for i in g), key=lambda x: (x["priority"], x["time"]))
+        # Companion sources (Axios, Semafor: `companion_of`) only add their link to a story one of
+        # the named outlets covered, and never make a story more likely to show.
+        core = [m for m in members if not src_by_name[m["source"]].get("companion_of")]
+        comps = [m for m in members if src_by_name[m["source"]].get("companion_of")]
+        keep_comps = [c for c in comps if any(m["outlet"] in src_by_name[c["source"]]["companion_of"] for m in core)]
+        comp_attached += len(keep_comps)
+        comp_skipped += len(comps) - len(keep_comps)
+        if not core:
+            continue
+        members = sorted(core + keep_comps, key=lambda x: (x["priority"], x["time"]))
         # The card goes in the section most of its links come from (ties: config order).
-        sec_counts = Counter(m["section"] for m in members)
+        sec_counts = Counter(m["section"] for m in core)
         section = min(sec_counts, key=lambda s: (-sec_counts[s], section_order.index(s) if s in section_order else 99))
         card = _card(members, section, now)
-        signals = [selector.pass_signal(m, src_by_name[m["source"]]) for m in members]
+        signals = [selector.pass_signal(m, src_by_name[m["source"]]) for m in core]
         # "gated" = only rule-gated sources, none by an allowed byline: open to Claude review.
-        card["gated"] = all(src_by_name[m["source"]].get("gate") for m in members) and "byline" not in signals
-        if card["outlets"] >= 2 or any(signals):
+        card["gated"] = all(src_by_name[m["source"]].get("gate") for m in core) and "byline" not in signals
+        if len({m["outlet"] for m in core}) >= 2 or any(signals):
             card["signal"] = next((s for s in signals if s in VISIBLE_SIGNALS), "")
             clusters.append(card)
         else:
             held.append(card | {"reason": "one outlet, no importance signal"})
             single_outlet_held += 1
+    log(f"   companion links (Axios, Semafor): {comp_attached} added to NYT/WaPo stories, {comp_skipped} skipped")
     clusters, held = apply_review(clusters, held, review)
     clusters.sort(key=lambda c: -c["time"])
     held.sort(key=lambda c: -c["time"])
@@ -684,6 +698,8 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
         "held": held,
         "status": status,
         "filtered": filtered_log,
+        # Brief-format outlets: their link arriving later doesn't make a read story unread.
+        "companions": sorted({s["outlet"] for s in sources if s.get("companion_of")}),
     }
     dash = dash_job.result()
     side.shutdown()
