@@ -412,6 +412,15 @@ def cluster(items: list[dict], threshold: float, window_h: float, lex_weight: fl
         sim[:, alone] = 0.0
         decided[alone, :] = True
         decided[:, alone] = True
+    # Companion stories (Axios, Semafor) don't take part in merging, so they can't glue two
+    # stories together; afterwards each joins the one card it matches best (see below).
+    comp = np.array([bool(it.get("_comp")) for it in items])
+    sim_att = sim.copy()
+    if comp.any():
+        sim[comp, :] = 0.0
+        sim[:, comp] = 0.0
+        decided[comp, :] = True
+        decided[:, comp] = True
     iu = np.triu_indices(n, 1)
     band = ((np.abs(sim[iu] - threshold) < 0.1) & (outlets[iu[0]] != outlets[iu[1]]) & ~decided[iu])
     borderline = [(int(i), int(j), float(v)) for i, j, v in zip(iu[0][band], iu[1][band], sim[iu][band])]
@@ -430,7 +439,24 @@ def cluster(items: list[dict], threshold: float, window_h: float, lex_weight: fl
     groups: dict[int, list[int]] = {}
     for i, lab in enumerate(labels):
         groups.setdefault(int(lab), []).append(i)
-    return list(groups.values()), borderline
+    out = [g for g in groups.values() if not comp[g[0]]]
+    if comp.any():
+        # Each companion story joins the card it matches best on average (at least the merge
+        # threshold), and a card takes at most one link per companion outlet.
+        best: dict[tuple[int, str], tuple[float, int]] = {}
+        for c in np.where(comp)[0]:
+            if not out:
+                break
+            score, k = max((float(sim_att[c, g].mean()), k) for k, g in enumerate(out))
+            key = (k, str(outlets[c]))
+            if score >= threshold and score > best.get(key, (0.0, -1))[0]:
+                best[key] = (score, int(c))
+        taken = set()
+        for (k, _), (_, c) in best.items():
+            out[k].append(c)
+            taken.add(c)
+        out += [[int(c)] for c in np.where(comp)[0] if c not in taken]  # skipped later
+    return out, borderline
 
 
 def _dump(items, vecs):
@@ -629,6 +655,7 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
 
     for it in items:
         it["_alone"] = standalone(it, src_by_name[it["source"]])
+        it["_comp"] = bool(src_by_name[it["source"]].get("companion_of"))
     log(f"{sum(it['_alone'] for it in items)} analysis stories kept on their own cards")
     threshold = cfg.get("similarity_threshold", 0.70)
     forced = {tuple(sorted(k.split("|"))): v["verdict"] for k, v in review["pairs"].items()}
@@ -646,6 +673,8 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
         comps = [m for m in members if src_by_name[m["source"]].get("companion_of")]
         keep_comps = [c for c in comps if any(m["outlet"] in src_by_name[c["source"]]["companion_of"] for m in core)]
         comp_attached += len(keep_comps)
+        for c in keep_comps:
+            log(f"   + [{c['outlet']}] {c['title'][:70]}  ->  [{core[0]['outlet']}] {core[0]['title'][:70]}")
         comp_skipped += len(comps) - len(keep_comps)
         if not core:
             continue
