@@ -270,15 +270,17 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
 
-// Read state: link id -> time read. Pruned after 8 days.
+// Read state: link id -> time read. A mark is dropped once it's over 8 days old AND its story has
+// left the page (AI, Science and Policy keep stories 14 days, so age alone isn't enough).
 const now = Date.now() / 1000;
+const liveIds = new Set([...(DATA.clusters || []), ...(DATA.held || [])].flatMap(c => c.links.map(l => l.id)));
 let read = store.get("read", {});
 const savedIds = new Set(Object.values(store.get("later", {})).flatMap(v => v.c.links.map(l => l.id)));
-for (const k in read) if (now - read[k] > 8 * 86400 && !savedIds.has(k)) delete read[k];
+for (const k in read) if (now - read[k] > 8 * 86400 && !savedIds.has(k) && !liveIds.has(k)) delete read[k];
 store.set("read", read);
-// Stories marked unread again, remembered so GitHub sync doesn't bring the read mark back. Kept 8 days.
+// Stories marked unread again, remembered so GitHub sync doesn't bring the read mark back. Same rule.
 let readGone = store.get("readGone", {});
-for (const k in readGone) if (now - readGone[k] > 8 * 86400) delete readGone[k];
+for (const k in readGone) if (now - readGone[k] > 8 * 86400 && !liveIds.has(k)) delete readGone[k];
 
 // Read later: lead link id -> a copy of the story, so it stays after it ages off the page.
 // Kept until you remove it. Lives only in this browser.
@@ -383,8 +385,8 @@ function mergeMap(mine, gone, theirs, theirsGone, time) {
 }
 function prune() {
   const t = Date.now() / 1000, keep = new Set(Object.values(later).flatMap(v => v.c.links.map(l => l.id)));
-  for (const k in read) if (t - read[k] > 8 * 86400 && !keep.has(k)) delete read[k];
-  for (const k in readGone) if (t - readGone[k] > 8 * 86400) delete readGone[k];
+  for (const k in read) if (t - read[k] > 8 * 86400 && !keep.has(k) && !liveIds.has(k)) delete read[k];
+  for (const k in readGone) if (t - readGone[k] > 8 * 86400 && !liveIds.has(k)) delete readGone[k];
   for (const k in laterGone) if (t - laterGone[k] > 90 * 86400) delete laterGone[k];
 }
 function saveLocal() { store.set("read", read); store.set("readGone", readGone); store.set("later", later); store.set("laterGone", laterGone); }
