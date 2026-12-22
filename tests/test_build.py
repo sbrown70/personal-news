@@ -44,6 +44,11 @@ assert build.load_previous(None)["items"] == []
 assert build.strip_html("<b>U.S.</b>’s plan<br>Next") == "U.S.’s plan Next"
 assert build.normalize_url("https://x.com/a?refid=7&ref=rss&utm_source=q") == "https://x.com/a?refid=7"
 
+# A price chart that fails keeps the last build's.
+dash = {"markets": {"charts": {"1M": [[1, 2.0]], "1Y": []}}}
+assert build.keep_charts(dash, {"1Y": [[0, 1.0]], "1M": [[0, 9.0]]}) == {"1Y": [[0, 1.0]], "1M": [[1, 2.0]]}
+assert dash["markets"]["charts"]["1Y"] == [[0, 1.0]] and build.keep_charts(None, {"1D": [[0, 1.0]]}) == {"1D": [[0, 1.0]]}
+
 # A quiet or failing source says so.
 src = {"name": "x"}
 old_post = {"ok": True, "entries": [{"published": now - 47 * 86400}], "backup": False}
@@ -57,14 +62,14 @@ tmp = Path(tempfile.mkdtemp())
 (tmp / "tools").mkdir()
 (tmp / "tools" / "apply_review.py").write_text((ROOT / "tools" / "apply_review.py").read_text())
 card = lambda i: {"ids": [i], "title": f"Story {i}"}  # noqa: E731
-(tmp / "review" / "pending.json").write_text(json.dumps({"held": [card("h1"), card("h2")], "shown": [card("s1"), card("s2")], "chosen": [card("c1")], "pairs": []}))
+(tmp / "review" / "pending.json").write_text(json.dumps({"held": [card("h1"), card("h2")], "shown": [card("s1"), card("s2")], "chosen": [card("c1"), card("c2") | {"needs_score": True}], "pairs": []}))
 new = {"promote": [{"id": "h1", "why": "x"}], "demote": [{"id": "s2", "why": "y"}], "scores": {"h1": 3},
        "lines": {"s1": "mlb-lockout"}, "storylines": {"mlb-lockout": {"name": "MLB lockout", "about": "Owners and players."}}}
 run = lambda: subprocess.run([sys.executable, str(tmp / "tools" / "apply_review.py")], capture_output=True, text=True)  # noqa: E731
 (tmp / "review" / "new.json").write_text(json.dumps(new))
 out = run()
-assert out.returncode == 1 and "missing for s1" in out.stdout and "s2" not in out.stdout, out.stdout
-new["scores"]["s1"] = 4
+assert out.returncode == 1 and "missing for s1" in out.stdout and "missing for c2" in out.stdout and "c1" not in out.stdout and "s2" not in out.stdout, out.stdout
+new["scores"] |= {"s1": 4, "c2": 2}
 (tmp / "review" / "new.json").write_text(json.dumps(new))
 out = run()
 assert out.returncode == 0, out.stdout + out.stderr

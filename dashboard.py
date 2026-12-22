@@ -114,12 +114,23 @@ def bars(raw: dict, rng: str, limit: int = 400) -> list:
     return pts[::-1][::step][::-1]  # thin from the newest end so the last point survives
 
 
+def chart(url: str) -> dict:
+    """CNBC's chart reply. It sometimes says 200 with status ERROR (its backend's 503), so try three times."""
+    for wait in (1, 3, None):
+        raw = fetch_json(url)
+        if (raw.get("barData") or {}).get("priceBars"):
+            return raw
+        if wait is None:
+            raise ValueError(raw.get("statusMessage") or "no prices in the reply")
+        time.sleep(wait)
+
+
 def markets(cfg: dict) -> dict:
     syms = [cfg["main"], *cfg.get("others", [])]
     qurl = CNBC_QUOTE.format(quote("|".join(s["symbol"] for s in syms), safe=""))
     jobs = {"quote": (fetch_json, qurl)}
     for r in RANGES:
-        jobs["chart" + r] = (fetch_json, CNBC_CHART.format(r, quote(cfg["main"]["symbol"], safe="")))
+        jobs["chart" + r] = (chart, CNBC_CHART.format(r, quote(cfg["main"]["symbol"], safe="")))
     for s in syms:
         jobs["ytd" + s["symbol"]] = (fetch_json, YAHOO_YTD.format(quote(s["yahoo"], safe="")))
     with ThreadPoolExecutor(6) as ex:

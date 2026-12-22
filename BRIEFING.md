@@ -8,14 +8,14 @@ Every morning a fresh Claude session does three things: refreshes the page, does
 
 The reader leaves around 8 AM, so aim to finish within 25 minutes. If a step fails, say so at the end and carry on with the next; a brief built on a slightly older page beats no brief.
 
-1. **Set up.** You start in a clone of `personal-news`. Load `add_repo` with ToolSearch, attach `sbrown70/daily-brief-state` with access `push`, and clone it to `../daily-brief-state`. Then `git fetch origin main && git checkout -B main origin/main`, `export TZ=America/Detroit`, and read `REVIEW.md` in full.
+1. **Set up.** You start in a clone of `personal-news`. Load `add_repo` with ToolSearch, attach `sbrown70/daily-brief-state` with access `push`, and clone it to `../daily-brief-state` with the clone command add_repo gives you. Then `git fetch origin main && git checkout -B main origin/main`, and read `REVIEW.md` in full.
 2. **Fresh stories.** Start a build and wait for it:
    `gh workflow run build.yml -R sbrown70/personal-news --ref main`, find the run with `gh run list -R sbrown70/personal-news --workflow build.yml --limit 1 --json databaseId,status`, then `gh run watch <id> -R sbrown70/personal-news --exit-status`.
 3. **Review.** Follow REVIEW.md, "Steps", from step 2 to step 7. The push starts another build; wait for it the same way, so the page carries your scores and running stories.
-4. **Gather.** `python3 tools/brief_data.py`, then read `brief/input.json`. (It needs PyYAML: `pip install pyyaml` if it's missing.) It has the recent stories biggest first, what the reader follows and each timeline so far, and for each story the free articles about it (`readable`).
+4. **Gather.** `TZ=America/Detroit python3 tools/brief_data.py` (each command starts a new shell, so set TZ each time or the date can be wrong), then read `brief/input.json`. (It needs PyYAML: `pip install pyyaml` if it's missing.) It has the recent stories biggest first, what the reader follows and each timeline so far, and for each story the free articles about it (`readable`).
 5. **Read.** See "What to read". Keep notes as you go in `brief/notes.md`.
-6. **Write** `brief/draft.json` (format below), then `python3 tools/save_brief.py`. If it reports PROBLEMS, fix the draft and run it again.
-7. **Tell the reader.** Send one PushNotification: "Your morning brief is ready", plus the lead story in a few words. Then finish with the whole brief as your closing message, in plain spoken sentences, ready to be read aloud: no links, tables or markdown beyond short headings. End with one line saying they can ask about anything in it. Mention anything that went wrong in one plain sentence.
+6. **Write** `brief/draft.json` (format below), then `TZ=America/Detroit python3 tools/save_brief.py`. If it reports PROBLEMS, fix the draft and run it again.
+7. **Tell the reader.** Send one PushNotification: "Your morning brief is ready", plus the lead story in a few words. (Skip it on a trial run or when the reader asked for the brief in this conversation.) Then finish with the whole brief as your closing message, in plain spoken sentences, ready to be read aloud: no links, tables or markdown beyond short headings. End with one line saying they can ask about anything in it. Mention anything that went wrong in one plain sentence.
 
 On **Sundays**, also do "Sunday: taste check" after step 6.
 

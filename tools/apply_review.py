@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Merge the reviewer's verdicts (review/new.json) into review/decisions.json.
 
-new.json format (every list optional, except that every story in `shown` needs a score):
+new.json format (every list optional, except that every story in `shown`, or marked needs_score, needs a score):
   {
-    "scores":    {"<id>": 3},              # 1-4, see REVIEW.md. Required for every `shown` story and promotion
+    "scores":    {"<id>": 3},              # 1-4, see REVIEW.md. Required for `shown`, `needs_score` and promoted stories
     "promote":   [{"id": "<any id of a held story>", "why": "short reason"}],
     "demote":    [{"id": "<any id of a shown story>", "why": "short reason"}],
     "same":      [["<id a>", "<id b>"]],   # pairs that ARE the same story
@@ -68,10 +68,10 @@ def main() -> None:
             problems.append(f"scores: {i} has {n!r}; use 1, 2, 3 or 4")
         else:
             dec["scores"][i] = {"score": n, "at": now}
-    for c in groups["held"] + groups["shown"]:
+    for c in groups["held"] + groups["shown"] + groups["chosen"]:
         shown = (c in groups["shown"] and not any(moved.get(i) == "held" for i in c["ids"])) \
             or any(moved.get(i) == "shown" for i in c["ids"])
-        if shown and not any(i in scores for i in c["ids"]):
+        if (shown or c.get("needs_score")) and not any(i in scores for i in c["ids"]):
             problems.append(f"scores: missing for {c['ids'][0]} ({c['title'][:60]})")
 
     fresh_lines = new.get("storylines", {})

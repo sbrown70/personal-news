@@ -543,7 +543,7 @@ def load_previous(path: str | None) -> dict:
             items = [it for it in data.get("items", []) if it.get("id") and it.get("title") and it.get("url")
                      and isinstance(it.get("time"), (int, float))]
             log(f"   loaded {len(items)} items from previous build")
-            return {"items": items, "health": data.get("health") or {}}
+            return {"items": items, "health": data.get("health") or {}, "charts": data.get("charts") or {}}
         except Exception as ex:  # noqa: BLE001
             problem = str(ex)
             log(f"   could not load previous state: {ex} (try {attempt + 1})")
@@ -814,16 +814,30 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
     }
     dash = dash_job.result()
     side.shutdown()
+    charts = keep_charts(dash, previous_state.get("charts") or {})
     if dash is not None:
         page_data["dash"] = dash
     template = (ROOT / "templates" / "index.html").read_text()
     payload = json.dumps(page_data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     (out_dir / "index.html").write_text(template.replace("/*__DATA__*/null", payload))
-    (out_dir / "items.json").write_text(json.dumps({"generated": now, "items": all_items, "health": health}, ensure_ascii=False))
+    (out_dir / "items.json").write_text(json.dumps({"generated": now, "items": all_items, "health": health, "charts": charts}, ensure_ascii=False))
     (out_dir / ".nojekyll").write_text("")
     # Tiny file the page's Fetch now button polls to know the new build is live.
     (out_dir / "version.json").write_text(json.dumps({"generated": now}))
     log(f"Wrote {out_dir / 'index.html'}")
+
+
+def keep_charts(dash: dict | None, before: dict) -> dict:
+    """Fill any price chart that failed this time from the last build; returns what to carry forward."""
+    markets = (dash or {}).get("markets")
+    if not markets:
+        return before
+    charts = before | {r: pts for r, pts in (markets.get("charts") or {}).items() if pts}
+    kept = sorted(r for r in charts if not (markets.get("charts") or {}).get(r))
+    if kept:
+        log(f"   kept the last build's price chart for {', '.join(kept)}")
+    markets["charts"] = charts
+    return charts
 
 
 def _dashboard(now: float) -> dict | None:
@@ -957,6 +971,10 @@ def emit_review_data(clusters, held, borderline, items, review, threshold, now) 
     def fresh(c, status):
         return not known(c["id"], status) or not all(l["id"] in seen for l in c["links"])
 
+    def due(c):
+        # Holding a Top Stories place on outlet count or a signal alone, never scored: ask for one.
+        return not c.get("score") and now - c["time"] < 36 * 3600 and (c["outlets"] > 1 or c.get("signal"))
+
     def brief(c):
         out = {
             "ids": [l["id"] for l in c["links"]],
@@ -988,9 +1006,10 @@ def emit_review_data(clusters, held, borderline, items, review, threshold, now) 
                                    key=lambda c: (-c["score"], -c["time"]))[:12]],
         },
         "held": [brief(c) | {"reason": c.get("reason", "")} for c in held if c.get("gated") and fresh(c, "held")],
-        "shown": [brief(c) | {"signal": c.get("signal", "")} for c in clusters if c.get("gated") and fresh(c, "shown")],
+        "shown": [brief(c) | {"signal": c.get("signal", "")} for c in clusters if c.get("gated") and (fresh(c, "shown") or due(c))],
         # Sources the reader chose in full: never demoted, but a score and a storyline still help.
-        "chosen": [brief(c) for c in clusters if not c.get("gated") and fresh(c, "shown") and now - c["time"] < 3 * 86400],
+        "chosen": [brief(c) | ({"needs_score": True} if due(c) else {}) for c in clusters
+                   if not c.get("gated") and (due(c) or fresh(c, "shown") and now - c["time"] < 3 * 86400)],
         "pairs": [
             {
                 "a": items[i]["id"], "a_outlet": items[i]["outlet"], "a_title": items[i]["title"],
@@ -1000,7 +1019,8 @@ def emit_review_data(clusters, held, borderline, items, review, threshold, now) 
             for i, j, v in borderline
         ],
     }
-    log(f"   for review: {len(data['held'])} held, {len(data['shown'])} shown, {len(data['chosen'])} from chosen sources, "
+    log(f"   for review: {len(data['held'])} held, {len(data['shown'])} shown, {len(data['chosen'])} from chosen sources "
+        f"({sum('needs_score' in c for c in data['chosen'])} need a score), "
         f"{len(data['pairs'])} borderline pairs; page: {data['page']['news_stories_new_in_24h']} news stories in 24h")
     blob = base64.b64encode(gzip.compress(json.dumps(data, ensure_ascii=False).encode())).decode()
     print("REVIEWDATA:" + blob, flush=True)
