@@ -567,7 +567,7 @@ def source_health(src: dict, res: dict, kept: int, dropped: int, old: dict, now:
             note = f"Failed {h['fails']} builds in a row" + (f"; last worked {_ago(now - h['last_ok']).replace(" old", " ago")}" if h["last_ok"] else "")
     elif not res["entries"]:
         note = "The feed loads but is empty"
-    elif newest and now - newest > max(14 * 86400, 1.5 * retention):
+    elif newest and now - newest > max(14 * 86400, retention):
         note = f"Quiet: newest post is {_ago(now - newest)}"
     elif not kept and dropped and dropped >= len(res["entries"]):
         note = f"All {dropped} posts filtered out by the rules"
