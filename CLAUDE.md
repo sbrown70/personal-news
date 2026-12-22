@@ -58,8 +58,8 @@ The site builds only from `main`. Your session may start on its own `claude/...`
 ## Scheduled work
 
 - **Daily Brief morning**: about 7:30 AM Eastern. A small "Daily Brief starter" session wakes up and starts a fresh session on Opus 5.5 at medium effort (the reader's choice), which follows BRIEFING.md. A fresh one each day keeps its context to that day's news, and it stays open for the reader's questions.
-- **Daily Brief review**: 10:43 AM and 6:43 PM Eastern (the morning session does the first review of the day). A scheduled task wakes the dedicated "Daily Brief reviewer (Sonnet)" session, which follows REVIEW.md. Keep that session on Sonnet and use a fresh session for feature work, so the reviewer's context stays small.
-- **Daily Brief weekly overrides tidy**: Sundays at 8:21 PM Eastern, same session. It folds `keep` / `hide` notes into `themes` and removes entries older than 14 days.
+- **Daily Brief review**: 10:43 AM and 6:43 PM Eastern (the morning session does the first review of the day). The same starter session starts a fresh session on Sonnet 5.6 at high effort (the reader's choice), which follows REVIEW.md, and archives the previous review session. Fresh each time on purpose: one long-lived reviewer grew to 480,000 tokens, all re-read at every step.
+- **Daily Brief weekly overrides tidy**: Sundays at 8:21 PM Eastern, started the same way (Sonnet 5.6, high). It folds `keep` / `hide` notes into `themes` and removes entries older than 14 days.
 - All run on the reader's Claude plan, not an API key. The reader can pause them under scheduled tasks in claude.ai. **Run now doesn't work for these**: it opens a new, empty session instead of waking the right one. To redo a brief or a review, ask in any session on this repo ("run the briefing", "update").
 
 ## Reader's preferences, in brief

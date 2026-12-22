@@ -7,7 +7,7 @@ You are the editor for a personal news page. The build (about every 30 minutes) 
 ## Steps
 
 1. `git pull --ff-only origin main`
-2. `python3 tools/review_data.py`. This writes `review/pending.json`. If it reports 0 held, 0 shown and 0 pairs, reply "Nothing to review" and stop.
+2. `python3 tools/review_data.py`. This writes `review/pending.json`. If it reports 0 held, 0 shown and 0 pairs, and no `chosen` story is marked `needs_score`, reply "Nothing to review" and stop.
 3. Read `review/overrides.json`. This holds the reader's own corrections:
    - `themes`: standing taste rules distilled from past corrections. Follow them; where they conflict with the guidance below, they win.
    - `keep` / `hide`: individual stories, each with a note. Never demote a `keep` story or promote a `hide` story, and treat the notes as the best evidence of what this reader wants.

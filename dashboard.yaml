@@ -3,8 +3,8 @@
 # quotes also refresh live in the browser; sports update with each build.
 
 weather:
-  place: West Bloomfield          # shown on the page
-  # Rounded to about 10 km on purpose: this repo and the page are public.
+  # No place name, and rounded to about 10 km, on purpose: this repo and the page are public.
+  # (`place: <name>` would title the panel; without it the page says "Weather".)
   latitude: 42.6
   longitude: -83.4
   timezone: America/Detroit
