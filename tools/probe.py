@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Debug helper: show what a URL returns. Feeds: list entries. HTML: feed links and article links."""
+"""Debug helper: show what a URL returns. Feeds: list entries. robots.txt: the rules for Claude. HTML: feed links and article links."""
 import json
 import re
 import sys
@@ -47,6 +47,22 @@ for url in sys.argv[1:]:
     hops = " ".join(f"{h.status_code}:{h.url}" for h in r.history)
     print(f"    took {r.elapsed.total_seconds():.1f}s to headers" + (f"; redirects {hops}" if hops else ""))
     print(f"    cors: access-control-allow-origin={r.headers.get('access-control-allow-origin')!r}")
+    if r.url.endswith("/robots.txt"):  # may Claude read this site? (used to pick BRIEFING.md's outlets)
+        rules, agents, fresh = {}, [], True
+        for line in body.splitlines():
+            key, _, val = line.split("#")[0].partition(":")
+            key, val = key.strip().lower(), val.strip()
+            if key == "user-agent":
+                agents = ([] if fresh else agents) + [val.lower()]
+                fresh = False
+            elif key in ("allow", "disallow"):
+                fresh = True
+                for a in agents:
+                    rules.setdefault(a, []).append(f"{key} {val or '(nothing)'}")
+        for a in ("claude-user", "claudebot", "claude-searchbot", "claude-web", "anthropic-ai", "*"):
+            if a in rules:
+                print(f"    {a}: {len(rules[a])} rules: {'; '.join(rules[a][:8])[:300]}")
+        continue
     if "json" in ctype or body.lstrip()[:1] in "{[":
         try:
             data = r.json()
