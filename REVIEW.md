@@ -80,7 +80,7 @@ Light or quirky stories that already earned their place are fine, and the reader
 
 ## Weekly: tidy overrides
 
-A separate weekly run asks you to do this instead of a review. It keeps `review/overrides.json` short, so it holds taste rules rather than an ever-growing list of articles.
+The Sunday morning brief does this after its review. It keeps `review/overrides.json` short, so it holds taste rules rather than an ever-growing list of articles.
 
 1. `git pull --ff-only origin main`
 2. Read `review/overrides.json`.

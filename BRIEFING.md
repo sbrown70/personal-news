@@ -17,7 +17,9 @@ The reader leaves around 8 AM, so aim to finish within 25 minutes. If a step fai
 6. **Write** `brief/draft.json` (format below), then `TZ=America/Detroit python3 tools/save_brief.py`. If it reports PROBLEMS, fix the draft and run it again.
 7. **Tell the reader.** Send one PushNotification: "Your morning brief is ready", plus the lead story in a few words. (Skip it on a trial run or when the reader asked for the brief in this conversation.) Then finish with the whole brief as your closing message, in plain spoken sentences, ready to be read aloud: no links, tables or markdown beyond short headings. End with one line saying they can ask about anything in it. Mention anything that went wrong in one plain sentence.
 
-On **Sundays**, also do "Sunday: taste check" after step 6.
+This is the day's only scheduled review, so do step 3 with care: it covers everything since yesterday morning.
+
+On **Sundays**, also do "Sunday: tidy and taste check" after step 6.
 
 ## What to read
 
@@ -99,7 +101,9 @@ They'll open this session on their phone, often by voice, on the way to work.
 - **"Don't show me stories like that" / "Put that back"**: use the `/override` skill.
 - For an earlier day, look in `../daily-brief-state/notes/`.
 
-## Sunday: taste check
+## Sunday: tidy and taste check
+
+First do REVIEW.md, "Weekly: tidy overrides". Then:
 
 1. **Apply what they agreed to.** For each of `accepted_proposals` in `brief/input.json`, add its `theme` to `themes` in `review/overrides.json` (merge with one that's close), commit "Weekly: taste rules", push to `main`, and list its id under `applied` in the draft.
 2. **Look at habits.** `python3 tools/habits.py`. If it says it's too early, stop here.

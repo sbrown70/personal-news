@@ -34,7 +34,7 @@ Nothing is thrown away: held stories are listed on the **Held back** tab with th
 
 ## Claude review
 
-Three times a day (with the morning briefing around 7:30 AM, then 10:43 AM and 6:43 PM Eastern, and on request), a scheduled Claude session acts as editor for the stories the rules were unsure about. It runs on the Claude plan, with no API key. It:
+Once a day, as part of the morning brief (and on request), a scheduled Claude session acts as editor for the stories the rules were unsure about. It runs on the Claude plan, with no API key. It:
 
 - **scores** each story from 1 to 4, which sets the order of the page,
 - **names running stories** that go on for weeks (`review/storylines.json`), so they can be followed,
@@ -44,7 +44,7 @@ Three times a day (with the morning briefing around 7:30 AM, then 10:43 AM and 6
 
 It reads what to review from the build log (`tools/review_data.py`), records verdicts in `review/decisions.json` (`tools/apply_review.py`) and pushes, which rebuilds the page. Promoted cards carry a "Claude pick" label; demoted ones show on Held back with Claude's reason. It never touches ungated sources or allowed bylines. Its instructions, including what counts as important, are in `REVIEW.md`: edit that file to change its judgment.
 
-Your corrections live in `review/overrides.json`: `keep` / `hide` for individual stories (`python3 tools/override.py keep|hide <id> "note"`), and `themes`, the standing taste rules the reviewer follows. Every Sunday evening, a scheduled session folds new notes into themes and removes story entries older than 14 days, so the file stays short. The schedule and the reviewer session are in claude.ai under scheduled tasks and sessions.
+Your corrections live in `review/overrides.json`: `keep` / `hide` for individual stories (`python3 tools/override.py keep|hide <id> "note"`), and `themes`, the standing taste rules the reviewer follows. Every Sunday, the morning session folds new notes into themes and removes story entries older than 14 days, so the file stays short. The schedule and the reviewer session are in claude.ai under scheduled tasks and sessions.
 
 ## The morning brief
 
