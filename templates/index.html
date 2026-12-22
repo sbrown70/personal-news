@@ -349,13 +349,6 @@ let follows = store.get("follows", {}), followsGone = store.get("followsGone", {
 let opens = store.get("opens", {}), clears = store.get("clears", {}), answers = store.get("answers", {});
 const device = store.get("device", "") || (d => (store.set("device", d), d))(Math.random().toString(36).slice(2, 8));
 let extra = {};  // anything a newer version of the page keeps in the synced file, passed through untouched
-// Stories you opened on this visit keep their place on the page (faded) for 30 minutes, reloads included.
-const stay = (() => { try { return JSON.parse(sessionStorage.getItem("stay")) || {}; } catch { return {}; } })();
-const staying = c => c.links.some(l => now - (stay[l.id] || 0) < 1800);
-function setStay(c, on) {
-  for (const l of c.links) { if (on) stay[l.id] = Date.now() / 1000; else delete stay[l.id]; }
-  try { sessionStorage.setItem("stay", JSON.stringify(stay)); } catch {}
-}
 const laterKey = c => c.links[0].id;
 const isLater = c => c.links.some(l => later[l.id]);
 function liveFor(key) { return [...DATA.clusters, ...DATA.held].find(c => c.links.some(l => l.id === key)); }
@@ -673,7 +666,7 @@ function card(c) {
 // The stories a tab is showing right now: its list, minus read ones if they're hidden, and only matches while searching.
 function shownList() {
   let list = clustersFor(state.tab);
-  if (state.hideRead && state.tab !== "later") list = list.filter(c => !isRead(c) || staying(c));
+  if (state.hideRead && state.tab !== "later") list = list.filter(c => !isRead(c));
   if (state.q) {
     const q = state.q.toLowerCase();
     list = list.filter(c => c.links.some(l => l.title.toLowerCase().includes(q) || l.outlet.toLowerCase().includes(q)) || c.summary.toLowerCase().includes(q));
@@ -884,7 +877,7 @@ const safeColor = c => /^#[0-9a-f]{6}$/i.test(c || "") ? c : "";
 function unreadClusters() {
   // Most important first: Top Stories in their order, then everything else, newest first.
   const top = topClusters(), ids = new Set(top.map(c => c.id));
-  return [...top, ...DATA.clusters.filter(c => !ids.has(c.id))].filter(c => !isRead(c) || staying(c));
+  return [...top, ...DATA.clusters.filter(c => !ids.has(c.id))].filter(c => !isRead(c));
 }
 
 // -- weather helpers (Open-Meteo, WMO weather codes)
@@ -1305,12 +1298,11 @@ function markRead(ids, value) {
   store.set("read", read); store.set("readGone", readGone);
   ghSoon();
 }
-// Opening a story: read, kept in place (faded) so you can still open its other links, and logged privately.
+// Opening a story: read (so it leaves the unread lists right away) and logged privately.
 function openStory(c, href) {
   const l = c.links.find(l => l.url === href) || c.links[0];
   opens[c.id] = { t: Math.round(Date.now() / 1000), o: l.outlet, s: c.section || "", h: c.title.slice(0, 120), sc: c.score || 0 };
   store.set("opens", opens);
-  setStay(c, true);
   markRead(c.links.map(l => l.id), true);
   setTimeout(render, 300);  // after the new tab opens
 }
@@ -1447,7 +1439,7 @@ document.addEventListener("click", e => {
   const tog = e.target.closest("[data-toggle]");
   if (tog) {
     const c = byId(tog.dataset.toggle), on = !isRead(c);
-    setStay(c, false); logClear(c, "one", on ? 1 : -1); markRead(c.links.map(l => l.id), on); render(); return;
+    logClear(c, "one", on ? 1 : -1); markRead(c.links.map(l => l.id), on); render(); return;
   }
   const link = e.target.closest("a[data-c]");
   if (link) openStory(byId(link.dataset.c), link.getAttribute("href"));  // any link marks the whole story read

@@ -56,7 +56,7 @@ Every morning around 7:30 Eastern, a fresh Claude session rebuilds the page, doe
 - **Top Stories**: from the last 36 hours, the stories Claude scored 3 or 4. Until a story is reviewed, being covered by 2 or more outlets or flagged as NYT front page, WaPo The 7, a scoop or a feature stands in. Biggest first.
 - **Following**: stories bigger than one headline, such as a war or a labor fight. Tap **+ Follow** on any card, or name a topic. Each has where things stand, a dated timeline, and its stories on the page now.
 - **Everything** and one tab per section (News, Baseball, Cars, Policy & Ideas, Science, AI).
-- Opening any link marks the whole story as read; it stays in place, faded, for the rest of the visit. **Hide read** gives you an inbox-zero view. A **New** badge marks stories that appeared since your last visit.
+- Opening any link marks the whole story as read, so it leaves the unread lists right away. To keep a story, tap its bookmark first. **Hide read** gives you an inbox-zero view. A **New** badge marks stories that appeared since your last visit.
 - **Held back** tab: stories kept off the main page and why.
 - **Feeds** tab: which feeds worked on the last run, which have gone quiet, and every story that was filtered out, so you can check the filters aren't too aggressive.
 
