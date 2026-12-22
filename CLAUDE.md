@@ -57,7 +57,7 @@ The site builds only from `main`. Your session may start on its own `claude/...`
 
 ## Scheduled work
 
-- **Daily Brief morning**: starts at 7:12 AM Eastern, ready about 7:30. A small "Daily Brief starter" session wakes up and starts a fresh session on Sonnet 5.6 at high effort (the reader's choice; the model is set in the starter session), which follows BRIEFING.md. A fresh one each day keeps its context to that day's news, and it stays open for the reader's questions.
+- **Daily Brief morning**: starts at 7:12 AM Eastern, ready about 7:30. A small "Daily Brief starter" session wakes up and starts a fresh session on Sonnet 5.6 at high effort (the reader's choice; the model is set in the scheduled task's prompt. Only the conversation that created the task can edit it; elsewhere, make a new task and delete the old one when the reader asks), which follows BRIEFING.md. A fresh one each day keeps its context to that day's news, and it stays open for the reader's questions.
 - **No separate reviews** (the reader's choice). The morning session does the day's only review, and on Sundays it also tidies the overrides. Later stories go by the rules alone until the next morning, or until the reader asks for an update.
 - It runs on the reader's Claude plan, not an API key. The reader can pause it under scheduled tasks in claude.ai. **Run now doesn't work for it**: it opens a new, empty session instead of waking the right one. To redo a brief or a review, ask in any session on this repo ("run the briefing", "update").
 
