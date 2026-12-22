@@ -100,7 +100,9 @@ def main() -> None:
             p["done"] = True
     for n, p in enumerate(draft.get("proposals") or []):
         w = f"proposals[{n}]"
-        props.append({"id": sr.slug(p.get("text", "")) + "-" + today, "at": now, "text": text(p.get("text"), w + ".text", 200),
+        pid = sr.slug(p.get("text", "")) + "-" + today
+        props = [x for x in props if x["id"] != pid]  # saving again replaces it
+        props.append({"id": pid, "at": now, "text": text(p.get("text"), w + ".text", 200),
                       "why": text(p.get("why"), w + ".why", 260), "theme": text(p.get("theme"), w + ".theme", 300)})
     need(len(draft.get("proposals") or []) <= 3, "proposals: 3 at most")
 
