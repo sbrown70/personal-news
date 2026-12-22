@@ -1,9 +1,27 @@
 {
+ "china-chip-exports": {
+  "about": "The fight over selling advanced American A.I. chips to China.",
+  "last": 1797941707.2519214,
+  "name": "China chip exports",
+  "started": 1797941707.2519214
+ },
  "college-sports-overhaul": {
   "about": "Federal legislation to overhaul college athletics, now passed by Congress.",
   "last": 1797909035.545077,
   "name": "College sports bill",
   "started": 1797909035.545077
+ },
+ "iran-war": {
+  "about": "The unresolved U.S.-Israeli war with Iran.",
+  "last": 1797941707.2519214,
+  "name": "Iran war",
+  "started": 1797941707.2519214
+ },
+ "israel-new-government": {
+  "about": "Gadi Eisenkot's coalition takes power and Netanyahu's side pushes back.",
+  "last": 1797941707.2519214,
+  "name": "Israel's new government",
+  "started": 1797941707.2519214
  },
  "michigan-data-centers": {
   "about": "Proposals and fights over large data center projects across Michigan.",
@@ -13,14 +31,32 @@
  },
  "mlb-lockout": {
   "about": "Owners locked out players when the labor deal expired December 1, 2026.",
-  "last": 1797909035.545077,
+  "last": 1797941707.2519214,
   "name": "MLB lockout",
   "started": 1797909035.545077
+ },
+ "un-leadership": {
+  "about": "The Security Council failed to agree on a new secretary general and named a caretaker.",
+  "last": 1797941707.2519214,
+  "name": "U.N. leadership fight",
+  "started": 1797941707.2519214
  },
  "us-boat-strikes": {
   "about": "The U.S. military's strikes on boats it says carry drugs in the Caribbean and Pacific.",
   "last": 1797909035.545077,
   "name": "U.S. boat strikes",
   "started": 1797909035.545077
+ },
+ "us-cuba": {
+  "about": "The Trump administration's pressure on Cuba.",
+  "last": 1797941707.2519214,
+  "name": "U.S. and Cuba",
+  "started": 1797941707.2519214
+ },
+ "war-in-ukraine": {
+  "about": "Russia's war against Ukraine.",
+  "last": 1797941707.2519214,
+  "name": "War in Ukraine",
+  "started": 1797941707.2519214
  }
 }
