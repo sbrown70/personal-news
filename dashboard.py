@@ -168,6 +168,7 @@ def _event(ev: dict, team_id: str) -> dict | None:
         "home": us.get("homeAway") == "home",
         "opp": (them.get("team") or {}).get("abbreviation") or (them.get("team") or {}).get("shortDisplayName", ""),
         "rank": ((us.get("curatedRank") or {}).get("current")),
+        "post": (ev.get("seasonType") or {}).get("type") in (3, "3") or (ev.get("season") or {}).get("type") == 3,
     }
     if out["done"]:
         a, b = _score(us), _score(them)
@@ -284,11 +285,13 @@ def sports(cfg: dict, now: float) -> dict:
             gb = (st.get("gamesBehind") or (None, None))[0]
             t["gb"] = (st.get("gamesBehind") or (None, ""))[1] if gb and gb > 0 else ""
             clinch = (st.get("clincher") or (None, ""))[1] or ""
-            t["clinch"] = "eliminated" if clinch.lower() == "e" else "clinched" if clinch.lower() in ("x", "y", "z", "*") else ""
+            t["clinch"] = "eliminated" if clinch.lower() == "e" else "clinched" if clinch.lower() in ("x", "y", "z", "w", "*") else ""
             p = odds.get(t["league"], {}).get(t["id"])
             if p is None and st.get("playoffPercent") and st["playoffPercent"][0] is not None:
                 p = float(st["playoffPercent"][0])
-                p = p * 100 if p <= 1 else p
+                # Some seasons ESPN sends 0-1, others 0-100: the league's best team tells which.
+                top = max((s["playoffPercent"][0] or 0 for s in stand[t["league"]].values() if s.get("playoffPercent")), default=0)
+                p = p * 100 if top <= 1 else p
             t["odds"] = round(p, 1) if p is not None else None
         out.append(t)
     return {"leagues": [{"id": lg["id"], "name": lg["name"]} for lg in cfg["leagues"]], "teams": out}

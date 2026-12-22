@@ -2,10 +2,15 @@ name: Build news page
 
 on:
   schedule:
-    # Every 15 minutes, off the hour. GitHub skips many scheduled runs when busy (hourly ran ~2x a day),
-    # so asking often keeps the page reasonably fresh.
+    # GitHub skips most scheduled runs when busy, so pacer.yml also starts a build about every
+    # 30 minutes. These are the backup.
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+    inputs:
+      start_fresh:
+        description: "Rebuild from nothing: forget older stories (only if the build says it lost its history)"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -26,7 +31,7 @@ jobs:
     # Build and deploy in one job: a second job means waiting for a second runner.
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
 
@@ -53,18 +58,35 @@ jobs:
           path: .cache/fastembed
           key: fastembed-all-MiniLM-L6-v2-v1
 
+      # After a change to the code or rules, check the build still does what it should before publishing.
+      - name: Test
+        if: github.event_name == 'push'
+        run: python tests/fixture_build.py && python tests/test_build.py
+
       - name: Build
         env:
           # The last published build, so stories stay on the page after they leave a feed.
           PREVIOUS_STATE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/items.json
           NEWS_DEBUG: "1"
+          START_FRESH: ${{ inputs.start_fresh && '1' || '' }}
         run: python build.py
+
+      # Open the finished page in a real browser. If it comes up blank, stop: the page already online stays.
+      - name: Check the page opens
+        run: python tests/page_check.py site/index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
+      # GitHub Pages now and then fails a deploy for no reason; one more try usually works.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - id: deployment2
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # GitHub pauses scheduled workflows after 60 days without repo activity.

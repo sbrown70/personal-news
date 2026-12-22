@@ -17,6 +17,7 @@
 #   companion_of  [outlets] = a brief-format outlet (Axios, Semafor). Its link is added,
 #             first, to a story one of these outlets covered; stories it covers alone
 #             (or only with other outlets) are skipped. It never helps a story pass the gate.
+#   timeout   (optional, default 25) seconds to wait for this source before giving up.
 #   min_title_words  (optional, default 4) shorter headlines are skipped as
 #             section pages and teasers. Lower it for blogs with short titles.
 #   google_news  true = the urls are Google News searches, used for sites that
@@ -164,6 +165,8 @@ sources:
       - "\\b(joins|joining)\\b"
       - "\\b(to hire|hires|hired|named)\\b"
       - "\\b(surgery|torn|fractured?)\\b"
+      # Labor: the contract fight between owners and players is big news even from one outlet.
+      - "\\b(MLBPA|CBA|collective bargaining|bargaining|salary cap|lockout|work stoppage|labor|union)\\b"
     urls: [https://www.mlb.com/feeds/news/rss.xml]
 
   # Listed before "The Athletic MLB" so these own any story that appears in both
@@ -247,6 +250,7 @@ sources:
     outlet: Tangotiger
     section: baseball
     standalone: true
+    timeout: 8        # often slow or down; don't hold up the build
     urls:
       - https://tangotiger.com/index.php/site/atom
       - http://feeds.feedburner.com/tangotiger

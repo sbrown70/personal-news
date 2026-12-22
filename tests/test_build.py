@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Checks for the parts of the build that protect the page: python3 tests/test_build.py (no network)."""
+import json
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import build  # noqa: E402
+
+build.RETRY_WAIT = 0
+now = time.time()
+
+
+class R:
+    def __init__(self, code, data=None):
+        self.status_code, self._d = code, data
+
+    def json(self):
+        return self._d
+
+
+def lost(fn):
+    try:
+        fn()
+    except build.LostHistory:
+        return True
+    return False
+
+
+# Losing the last build's stories: retry, then stop rather than publish an empty page.
+good = {"items": [{"id": "a", "title": "t", "url": "https://x", "time": now}, {"id": "b", "title": "no time", "url": "https://x", "time": None}]}
+replies = [R(404), R(503), R(200, good)]
+build.http_get = lambda *a, **k: replies.pop(0)
+assert [i["id"] for i in build.load_previous("https://x/items.json")["items"]] == ["a"]
+build.http_get = lambda *a, **k: R(404)
+assert lost(lambda: build.load_previous("https://x/items.json"))
+assert build.load_previous(None)["items"] == []
+
+# Headlines with markup inside a word, tracking parameters, storyline and score plumbing.
+assert build.strip_html("<b>U.S.</b>’s plan<br>Next") == "U.S.’s plan Next"
+assert build.normalize_url("https://x.com/a?refid=7&ref=rss&utm_source=q") == "https://x.com/a?refid=7"
+
+# A quiet or failing source says so.
+src = {"name": "x"}
+old_post = {"ok": True, "entries": [{"published": now - 47 * 86400}], "backup": False}
+assert "47 days old" in build.source_health(src, old_post, 0, 0, {}, now, 72 * 3600)["note"]
+down = {"ok": False, "entries": []}
+assert "3 builds in a row" in build.source_health(src, down, 0, 0, {"fails": 2, "last_ok": now - 9000}, now, 72 * 3600)["note"]
+
+# The review tool: refuses a shown story without a score, then records everything.
+tmp = Path(tempfile.mkdtemp())
+(tmp / "review").mkdir()
+(tmp / "tools").mkdir()
+(tmp / "tools" / "apply_review.py").write_text((ROOT / "tools" / "apply_review.py").read_text())
+card = lambda i: {"ids": [i], "title": f"Story {i}"}  # noqa: E731
+(tmp / "review" / "pending.json").write_text(json.dumps({"held": [card("h1"), card("h2")], "shown": [card("s1"), card("s2")], "chosen": [card("c1")], "pairs": []}))
+new = {"promote": [{"id": "h1", "why": "x"}], "demote": [{"id": "s2", "why": "y"}], "scores": {"h1": 3},
+       "lines": {"s1": "mlb-lockout"}, "storylines": {"mlb-lockout": {"name": "MLB lockout", "about": "Owners and players."}}}
+run = lambda: subprocess.run([sys.executable, str(tmp / "tools" / "apply_review.py")], capture_output=True, text=True)  # noqa: E731
+(tmp / "review" / "new.json").write_text(json.dumps(new))
+out = run()
+assert out.returncode == 1 and "missing for s1" in out.stdout and "s2" not in out.stdout, out.stdout
+new["scores"]["s1"] = 4
+(tmp / "review" / "new.json").write_text(json.dumps(new))
+out = run()
+assert out.returncode == 0, out.stdout + out.stderr
+dec = json.loads((tmp / "review" / "decisions.json").read_text())
+assert dec["reviewed"]["h1"]["as"] == "shown" and dec["reviewed"]["s2"]["as"] == "held" and dec["reviewed"]["h2"]["as"] == "held"
+assert dec["scores"]["s1"]["score"] == 4 and dec["lines"]["s1"]["line"] == "mlb-lockout"
+
+# Scores and storylines reach the cards.
+review = {k: {} for k in ("promote", "demote", "keep", "hide", "pairs", "reviewed")} | {"scores": dec["scores"], "lines": dec["lines"]}
+cards, _ = build.apply_review([{"id": "s1", "title": "t", "links": [{"id": "s1"}]}], [], review)
+assert cards[0]["score"] == 4 and cards[0]["line"] == "mlb-lockout"
+assert build.storyline_names(cards, tmp / "review" / "storylines.json") == {"mlb-lockout": "MLB lockout"}
+print("All build checks passed.")

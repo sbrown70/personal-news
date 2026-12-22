@@ -1,11 +1,12 @@
 # The Dashboard tab: weather, markets and sports. Read by dashboard.py at build time.
 # Everything comes from public, keyless sources (see dashboard.py). Weather and market
-# quotes also refresh live in the browser; sports update with each hourly build.
+# quotes also refresh live in the browser; sports update with each build.
 
 weather:
   place: West Bloomfield          # shown on the page
-  latitude: 42.57                 # ZIP 48323
-  longitude: -83.38
+  # Rounded to about 10 km on purpose: this repo and the page are public.
+  latitude: 42.6
+  longitude: -83.4
   timezone: America/Detroit
 
 markets:

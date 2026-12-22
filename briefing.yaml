@@ -1,0 +1,23 @@
+# News outlets the morning briefing can read in full: free, and their robots.txt has no rule against
+# Claude (checked December 2026; tools/probe.py shows a site's rules). tools/brief_data.py matches
+# these feeds against the page's stories. Outlets that refuse automated readers (Axios, Times of
+# Israel's feed) or tell Claude to stay out (AP, BBC, Politico, ESPN, CNBC, NBC, ABC, Semafor and
+# others) are left out on purpose. NYT and WaPo are read only through the summaries in their feeds.
+# A new site must also be allowed in the "personal-news" cloud environment's network settings.
+feeds:
+  - {outlet: PBS NewsHour, url: https://www.pbs.org/newshour/feeds/rss/headlines}
+  - {outlet: CBS News, url: https://www.cbsnews.com/latest/rss/main}
+  - {outlet: CBS News, url: https://www.cbsnews.com/latest/rss/politics}
+  - {outlet: CBS News, url: https://www.cbsnews.com/latest/rss/world}
+  - {outlet: CBS News, url: https://www.cbsnews.com/latest/rss/moneywatch}
+  - {outlet: ProPublica, url: https://www.propublica.org/feeds/propublica/main}
+  - {outlet: Kyiv Independent, url: https://kyivindependent.com/news-archive/rss/}
+  - {outlet: Bridge Michigan, url: https://bridgemi.com/feed/}
+  - {outlet: MLB.com, url: https://www.mlb.com/feeds/news/rss.xml}
+  - {outlet: MLB Trade Rumors, url: https://www.mlbtraderumors.com/feed}
+  - {outlet: FanGraphs, url: https://blogs.fangraphs.com/feed/}
+  - {outlet: CBS Sports, url: https://www.cbssports.com/rss/headlines/mlb/}
+  - {outlet: Front Office Sports, url: https://frontofficesports.com/feed/}
+  - {outlet: Motor1, url: https://www.motor1.com/rss/news/all/}
+# Also readable, without a feed worth matching: www.timesofisrael.com (articles), www.nbcsports.com,
+# en.wikipedia.org (background: https://en.wikipedia.org/wiki/Portal:Current_events).

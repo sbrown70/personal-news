@@ -1,0 +1,57 @@
+name: Keep the page fresh
+
+# GitHub skips most scheduled runs, so this workflow keeps its own time: start a build, wait
+# 30 minutes, start itself again. The wait is the "pacer" environment's wait timer
+# (repo Settings > Environments > pacer > Wait timer: 30), which uses no computer time.
+# Without that timer the chain stops after one round instead of looping.
+# The daily schedule below restarts the chain if it ever breaks.
+
+on:
+  schedule:
+    - cron: "41 9,13,17,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: pacer
+  cancel-in-progress: true
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  REPO: ${{ github.repository }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      started: ${{ steps.go.outputs.started }}
+    steps:
+      - id: go
+        run: |
+          echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+          hour=$((10#$(TZ=America/Detroit date +%H)))
+          if [ "$hour" -ge 1 ] && [ "$hour" -lt 5 ]; then echo "Overnight: no build."; exit 0; fi
+          last=$(gh api "repos/$REPO/actions/workflows/build.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // "2000-01-01T00:00:00Z"')
+          age=$(( $(date +%s) - $(date -d "$last" +%s) ))
+          if [ "$age" -lt 1200 ]; then echo "A build started $((age / 60)) minutes ago; skipping this one."; exit 0; fi
+          gh api -X POST "repos/$REPO/actions/workflows/build.yml/dispatches" -f ref=main
+          echo "Started a build."
+
+  again:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: pacer   # its wait timer is the 30 minutes
+    steps:
+      - run: |
+          waited=$(( $(date +%s) - ${{ needs.build.outputs.started || 0 }} ))
+          if [ "$waited" -lt 600 ]; then
+            echo "::warning::The pacer environment has no wait timer, so the chain stops here. Set it to 30 under Settings > Environments > pacer."
+            exit 0
+          fi
+          gh api -X POST "repos/$REPO/actions/workflows/pacer.yml/dispatches" -f ref=main
+          echo "Next round started."

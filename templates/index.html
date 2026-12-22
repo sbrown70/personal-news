@@ -42,6 +42,7 @@ h1 { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 700; letter-spac
   .hside .btn { grid-column: 2; grid-row: 1; }
   .wrap > header .updated { grid-column: 1 / -1; text-align: left; font-size: 12px; }
   .updated span { display: inline; white-space: nowrap; }
+  .updated span.long { white-space: normal; }
   .updated span + span::before { content: " · "; }
 }
 .updated { color: var(--muted); font-size: 13px; text-align: right; line-height: 1.35; }
@@ -224,6 +225,56 @@ body.dash .wrap { max-width: 1360px; }
 .off a { color: var(--text); text-decoration: none; white-space: nowrap; }
 .off a:hover { text-decoration: underline; }
 .dempty { color: var(--muted); font-size: 14px; margin: 4px 0; }
+.warn { color: #a86400; font-weight: 600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .warn { color: #e5a84b; } }
+:root[data-theme="dark"] .warn { color: #e5a84b; }
+/* following a story */
+.fol { border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; padding: 3px 2px; position: relative; text-align: left; }
+.fol::after { content: ""; position: absolute; inset: -9px -5px; }
+.fol:hover, .fol.on { color: var(--accent); }
+.naming { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.naming input { flex: 1 1 180px; min-width: 0; font: inherit; font-size: 16px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+.naming .btn { min-height: 38px; }
+.sugg { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.sugg .btn { border-radius: 999px; }
+.thread { margin: 14px 0; padding: 16px 18px 10px; }
+.thread > header { margin-bottom: 6px; }
+.thread h2 { font-size: 19px; letter-spacing: -.015em; }
+.thread .stands { font-size: 15.5px; line-height: 1.5; margin: 0 0 8px; text-wrap: pretty; }
+.thread .next { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.thread h3, .mb h4 { margin: 14px 0 4px; font-size: 13px; font-weight: 650; color: var(--muted); }
+.tl { list-style: none; margin: 8px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); }
+.tl li { position: relative; padding: 0 0 12px; font-size: 14.5px; line-height: 1.45; }
+.tl li::before { content: ""; position: absolute; left: -21px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.tl li.new::before { background: var(--new); }
+.tl .d { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.srcs { font-size: 13px; color: var(--muted); }
+.srcs a { color: var(--accent); text-decoration: none; font-weight: 550; display: inline-block; padding: 3px 0; }
+.srcs a:hover { text-decoration: underline; }
+.rel { list-style: none; margin: 0; padding: 0; } .rel li { border-top: 1px solid var(--line); padding: 9px 0; font-size: 14.5px; line-height: 1.35; }
+.rel li a { text-decoration: none; font-weight: 550; } .rel li span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.rel li.read a { color: var(--muted); }
+.plain { border: 0; background: none; color: var(--accent); font: inherit; font-size: 14px; font-weight: 650; min-height: 44px; padding: 0 2px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.plain.q { color: var(--muted); font-weight: 550; font-size: 13px; min-height: 32px; }
+/* the morning brief */
+.mb { padding: 18px 20px 8px; }
+.mb h2 { font-size: 18px; letter-spacing: -.01em; }
+.mb .top { font-size: 16.5px; line-height: 1.5; margin: 0 0 6px; text-wrap: pretty; }
+.bi { border-top: 1px solid var(--line); padding: 13px 0 11px; }
+.bi h3 { margin: 0 0 3px; font-size: 16.5px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+.bi p, .mb .li p { margin: 0 0 3px; font-size: 15.5px; line-height: 1.5; text-wrap: pretty; }
+.bi.read h3, .bi.read p { color: var(--muted); }
+.mb .li { padding: 6px 0; }
+.mb .ft { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; border-top: 1px solid var(--line); margin-top: 8px; }
+.prop { background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; margin: 12px 0 8px; font-size: 14.5px; }
+.prop p { margin: 0 0 6px; } .prop .row { display: flex; gap: 8px; }
+/* small messages */
+#toast, #fresh { position: fixed; left: 50%; transform: translateX(-50%); z-index: 20; background: #23303a; color: #fff; border-radius: 999px; font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.28); white-space: nowrap; }
+#toast { bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: center; padding: 4px 8px 4px 18px; max-width: calc(100vw - 24px); }
+#toast span { overflow: hidden; text-overflow: ellipsis; min-height: 36px; display: flex; align-items: center; }
+#toast button { border: 0; background: none; color: #9fd0f5; font: inherit; font-weight: 700; min-height: 44px; padding: 0 12px; cursor: pointer; }
+#fresh { top: calc(64px + env(safe-area-inset-top)); border: 0; font: inherit; font-size: 14px; font-weight: 650; padding: 0 18px; min-height: 44px; cursor: pointer; }
+#toast[hidden], #fresh[hidden] { display: none; }
 @media (max-width: 520px) {
   h1 { font-size: 24px; }
   .card { padding: 12px 13px; }
@@ -260,19 +311,21 @@ body.dash .wrap { max-width: 1360px; }
     <button class="btn" id="syncBtn" aria-pressed="false" style="display:none">Sync…</button>
   </div>
   <main id="main"></main>
-  <footer>Built from public RSS feeds. Read state and Read later are stored in this browser, and synced through GitHub if you set that up (Read later → Sync).</footer>
+  <div id="toast" role="status" aria-live="polite" hidden><span></span><button></button></div>
+  <button id="fresh" hidden>New stories. Tap to load</button>
+  <footer>Built from public RSS feeds. Read marks, saved stories and what you follow are stored in this browser, and synced through your private GitHub repo if you set that up (Read later → Sync).</footer>
 </div>
 <script>
 const DATA = /*__DATA__*/null;
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); store.full = false; } catch { store.full = true; } },
 };
 
 // Read state: link id -> time read. A mark is dropped once it's over 8 days old AND its story has
 // left the page (AI, Science and Policy keep stories 14 days, so age alone isn't enough).
-const now = Date.now() / 1000;
+let now = Date.now() / 1000;  // moves forward on every redraw, so "2h ago" stays true on a page left open
 const liveIds = new Set([...(DATA.clusters || []), ...(DATA.held || [])].flatMap(c => c.links.map(l => l.id)));
 let read = store.get("read", {});
 const savedIds = new Set(Object.values(store.get("later", {})).flatMap(v => v.c.links.map(l => l.id)));
@@ -288,6 +341,21 @@ let later = store.get("later", {});
 // Removals, remembered so a sync from another device doesn't bring a story back. Kept 90 days.
 let laterGone = store.get("laterGone", {});
 for (const k in laterGone) if (now - laterGone[k] > 90 * 86400) delete laterGone[k];
+// Stories you follow: id -> { u: last change, t: started, name, line: the running story's slug (or ""), seeds, seen }.
+// Private: kept here and, with sync on, in your private repo. The morning briefing reads them there.
+let follows = store.get("follows", {}), followsGone = store.get("followsGone", {});
+// What you open, and how many stories you clear without opening, so the briefing can learn your taste.
+// Same place, same privacy. opens: story id -> what it was; clears: device -> day -> "outlet|section|score|one or bulk" -> count.
+let opens = store.get("opens", {}), clears = store.get("clears", {}), answers = store.get("answers", {});
+const device = store.get("device", "") || (d => (store.set("device", d), d))(Math.random().toString(36).slice(2, 8));
+let extra = {};  // anything a newer version of the page keeps in the synced file, passed through untouched
+// Stories you opened on this visit keep their place on the page (faded) for 30 minutes, reloads included.
+const stay = (() => { try { return JSON.parse(sessionStorage.getItem("stay")) || {}; } catch { return {}; } })();
+const staying = c => c.links.some(l => now - (stay[l.id] || 0) < 1800);
+function setStay(c, on) {
+  for (const l of c.links) { if (on) stay[l.id] = Date.now() / 1000; else delete stay[l.id]; }
+  try { sessionStorage.setItem("stay", JSON.stringify(stay)); } catch {}
+}
 const laterKey = c => c.links[0].id;
 const isLater = c => c.links.some(l => later[l.id]);
 function liveFor(key) { return [...DATA.clusters, ...DATA.held].find(c => c.links.some(l => l.id === key)); }
@@ -302,7 +370,7 @@ function toggleLater(c) {
   const hits = c.links.filter(l => later[l.id]);
   if (hits.length) for (const l of hits) { delete later[l.id]; laterGone[l.id] = t; }
   else {
-    later[laterKey(c)] = { saved: t, c: { id: c.id, title: c.title, summary: c.summary || "", links: c.links, outlets: c.outlets, time: c.time, section: c.section, signal: c.signal || "" } };
+    later[laterKey(c)] = { saved: t, c: { id: c.id, title: c.title, url: c.url || "", summary: c.summary || "", links: c.links, outlets: c.outlets, time: c.time, section: c.section, signal: c.signal || "" } };
     delete laterGone[laterKey(c)];
   }
   store.set("later", later); store.set("laterGone", laterGone);
@@ -346,12 +414,14 @@ function mergeLater(other) {
 const gh = { cfg: store.get("ghsync", {}), sha: null, timer: null, busy: false, again: false, last: store.get("ghsyncLast", 0), err: "" };
 if (!gh.cfg.owner && location.hostname.endsWith(".github.io")) gh.cfg.owner = location.hostname.split(".")[0];
 if (!gh.cfg.repo) gh.cfg.repo = "daily-brief-state";
+const fetchToken = store.get("fetchToken", { own: "" });
+const fetchKey = () => gh.cfg.owner ? fetchToken.own || gh.cfg.token || "" : "";
 const ghOn = () => !!(gh.cfg.token && gh.cfg.owner && gh.cfg.repo);
 const b64e = str => btoa(unescape(encodeURIComponent(str)));
 const b64d = str => decodeURIComponent(escape(atob(str.replace(/\n/g, ""))));
-async function ghReq(method, body) {
+async function ghReq(method, body, file = "state.json") {
   const c = gh.cfg;
-  const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/state.json`, {
+  const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${file}`, {
     method, cache: "no-store",
     headers: { Authorization: `Bearer ${c.token}`, Accept: "application/vnd.github+json" },
     body: body ? JSON.stringify(body) : undefined,
@@ -371,7 +441,22 @@ async function ghReq(method, body) {
   return r.json();
 }
 const sortObj = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
-const snapshot = () => ({ v: 1, read: sortObj(read), readGone: sortObj(readGone), later: sortObj(later), laterGone: sortObj(laterGone) });
+const snapshot = () => ({ ...extra, v: 1, read: sortObj(read), readGone: sortObj(readGone), later: sortObj(later), laterGone: sortObj(laterGone),
+  follows: sortObj(follows), followsGone: sortObj(followsGone), opens: sortObj(opens), clears: sortObj(clears), answers: sortObj(answers) });
+function mergeState(o) {
+  mergeMap(read, readGone, o.read, o.readGone, x => x);
+  mergeMap(later, laterGone, o.later, o.laterGone, x => x.saved);
+  mergeMap(follows, followsGone, o.follows, o.followsGone, x => x.u);
+  mergeMap(opens, {}, o.opens, {}, x => x.t);
+  mergeMap(answers, {}, o.answers, {}, x => x.u);
+  for (const [dev, days] of Object.entries(o.clears || {})) {
+    // Counts only grow, and only the device itself adds to its own.
+    const mine = clears[dev] ||= {};
+    for (const [day, counts] of Object.entries(days)) if (dev !== device || !mine[day]) for (const [k, n] of Object.entries(counts)) (mine[day] ||= {})[k] = Math.max(n, mine[day][k] || 0);
+  }
+  const { v, read: a, readGone: b, later: c, laterGone: d, follows: e, followsGone: f, opens: g, clears: h, answers: i, ...rest } = o;
+  extra = rest;
+}
 // Per story, the newer of "marked/saved" and "unmarked/removed" wins.
 function mergeMap(mine, gone, theirs, theirsGone, time) {
   for (const [k, v] of Object.entries(theirs || {})) {
@@ -388,12 +473,45 @@ function prune() {
   for (const k in read) if (t - read[k] > 8 * 86400 && !keep.has(k) && !liveIds.has(k)) delete read[k];
   for (const k in readGone) if (t - readGone[k] > 8 * 86400 && !liveIds.has(k)) delete readGone[k];
   for (const k in laterGone) if (t - laterGone[k] > 90 * 86400) delete laterGone[k];
+  for (const k in followsGone) if (t - followsGone[k] > 90 * 86400) delete followsGone[k];
+  for (const k in opens) if (t - opens[k].t > 60 * 86400) delete opens[k];
+  const old = dayKey(t - 60 * 86400);
+  for (const dev in clears) { for (const d in clears[dev]) if (d < old) delete clears[dev][d]; if (!Object.keys(clears[dev]).length) delete clears[dev]; }
 }
-function saveLocal() { store.set("read", read); store.set("readGone", readGone); store.set("later", later); store.set("laterGone", laterGone); }
-async function ghSync() {
+const dayKey = t => { const d = new Date(t * 1000); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+function saveLocal() {
+  store.set("follows", follows); store.set("followsGone", followsGone); store.set("opens", opens); store.set("clears", clears); store.set("answers", answers);
+  store.set("read", read); store.set("readGone", readGone); store.set("later", later); store.set("laterGone", laterGone);
+}
+// The files the morning briefing writes to the same private repo: the brief, the timelines of the
+// stories you follow, and suggestions for your taste rules. A copy stays in this browser.
+const mine = store.get("mine", {});
+async function fetchMine(force) {
+  if (!force && Date.now() - (mine.tried || 0) < 5 * 60000) return false;
+  mine.tried = Date.now();
+  const before = JSON.stringify([mine.brief, mine.following, mine.proposals]);
+  await Promise.all(["brief", "following", "proposals"].map(async k => {
+    const f = await ghReq("GET", null, k + ".json");
+    if (f) mine[k] = JSON.parse(b64d(f.content));
+  }));
+  store.set("mine", mine);
+  return before !== JSON.stringify([mine.brief, mine.following, mine.proposals]);
+}
+// Two tabs of the page in one browser: take in what the other one saved instead of writing over it.
+addEventListener("storage", e => {
+  if (!["read", "later", "follows", "opens", "answers"].includes(e.key)) return;
+  const was = JSON.stringify(snapshot()), keep = extra;
+  mergeState(Object.fromEntries(["read", "readGone", "later", "laterGone", "follows", "followsGone", "opens", "clears", "answers"].map(k => [k, store.get(k, {})])));
+  extra = keep;
+  if (was !== JSON.stringify(snapshot())) render();
+});
+async function ghSync(force) {
   if (!ghOn()) return;
   if (gh.busy) { gh.again = true; return; }
   gh.busy = true; clearTimeout(gh.timer); gh.timer = null;
+  const was = JSON.stringify(snapshot()), hadErr = gh.err;
+  let news = false;
+  renderUpdated();
   try {
     for (let attempt = 0; attempt < 3; attempt++) {
       const f = await ghReq("GET");
@@ -402,28 +520,32 @@ async function ghSync() {
       if (f) {
         remote = b64d(f.content);
         const o = JSON.parse(remote);
-        mergeMap(read, readGone, o.read, o.readGone, x => x);
-        mergeMap(later, laterGone, o.later, o.laterGone, x => x.saved);
+        mergeState(o);
         prune(); saveLocal();
       }
-      const mine = JSON.stringify(snapshot());
-      if (mine === remote) break;
+      const local = JSON.stringify(snapshot());
+      if (local === remote) break;
       try {
-        await ghReq("PUT", { message: "Sync reading state", content: b64e(mine), ...(gh.sha ? { sha: gh.sha } : {}) });
+        await ghReq("PUT", { message: "Sync reading state", content: b64e(local), ...(gh.sha ? { sha: gh.sha } : {}) });
         break;
       } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; }  // another device saved first: re-read and merge
     }
     gh.last = Date.now() / 1000; store.set("ghsyncLast", gh.last); gh.err = "";
+    try { news = await fetchMine(force === true); } catch {}  // the marks are synced; the brief can wait
   } catch (e) { gh.err = e.message || "Sync failed."; }
   gh.busy = false;
   const typing = ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
-  if (!typing) render(); else { const el = document.getElementById("ghStatus"); if (el) el.textContent = ghStatusText(); }
+  // Redraw only if something changed: a redraw under your finger can swallow a tap.
+  if (!typing && (news || hadErr !== gh.err || was !== JSON.stringify(snapshot()) || state.syncOpen)) render();
+  else if (!typing) renderUpdated();
+  else { const el = document.getElementById("ghStatus"); if (el) el.textContent = ghStatusText(); }
   if (gh.again) { gh.again = false; ghSync(); }
 }
 function ghSoon() { if (!ghOn()) return; clearTimeout(gh.timer); gh.timer = setTimeout(ghSync, 4000); }
 function ghStatusText() {
   if (gh.busy) return "Syncing…";
   if (gh.err) return gh.err;
+  if (store.full) return "This browser's storage is full, so new marks may not be kept.";
   if (!gh.last) return "Not synced yet.";
   const m = Math.round((Date.now() / 1000 - gh.last) / 60);
   return `Synced ${m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.round(m / 60) + " h ago"}.`;
@@ -434,7 +556,8 @@ const visits = store.get("visits", { prev: 0, cur: 0 });
 if (now - visits.cur > 1800) { visits.prev = visits.cur; visits.cur = now; store.set("visits", visits); }
 
 let state = {
-  tab: "dash",  // the Dashboard opens first on every visit
+  // The Dashboard opens first on every visit (a reload for new stories returns to where you were).
+  tab: (() => { try { const t = sessionStorage.getItem("backTo"); sessionStorage.removeItem("backTo"); return t || "dash"; } catch { return "dash"; } })(),
   hideRead: store.get("hideRead", false),
   q: "",
 };
@@ -467,12 +590,14 @@ function dayLabel(t) {
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// Top stories, last 36 hours: covered by 2+ outlets, or flagged by an importance
-// signal (NYT front page, WaPo's The 7, scoop, feature). Biggest first.
+// Top stories, last 36 hours, biggest first: the ones the Claude review scored 3 or 4. Until a story
+// is reviewed, coverage by 2+ outlets or an importance signal (NYT front page, WaPo's The 7,
+// scoop, feature) stands in for a score.
+const weight = c => c.score || (c.outlets >= 2 || c.signal ? 2.9 : 2);
 function topClusters() {
   return DATA.clusters
-    .filter(c => (c.outlets >= 2 || c.signal) && now - c.time < 36 * 3600)
-    .sort((a, b) => (b.outlets - a.outlets) || (b.time - a.time));
+    .filter(c => weight(c) > 2 && now - c.time < 36 * 3600)
+    .sort((a, b) => (weight(b) - weight(a)) || (b.outlets - a.outlets) || (b.time - a.time));
 }
 function clustersFor(tab) {
   if (tab === "dash") return unreadClusters();
@@ -486,7 +611,7 @@ function clustersFor(tab) {
 }
 
 function renderTabs() {
-  const tabs = [{ id: "dash", label: "Dashboard" }, { id: "top", label: "Top Stories" }, { id: "later", label: "Read later" }, { id: "all", label: "Everything" }, ...DATA.sections,
+  const tabs = [{ id: "dash", label: "Dashboard" }, { id: "top", label: "Top Stories" }, { id: "following", label: "Following" }, { id: "later", label: "Read later" }, { id: "all", label: "Everything" }, ...DATA.sections,
     { id: "promoted", label: "Promoted" }, { id: "demoted", label: "Demoted" },
     { id: "held", label: "Held back" }, { id: "status", label: "Feeds" }];
   const el = document.getElementById("tabs");
@@ -495,12 +620,15 @@ function renderTabs() {
     if (t.id === "later") {
       const k = Object.keys(later).length;
       if (k) n = `<span class="n">${k}</span>`;
+    } else if (t.id === "following") {
+      const k = Object.keys(follows).filter(followNews).length;
+      if (k) n = `<span class="n">${k} new</span>`;
     } else if (t.id !== "status" && t.id !== "dash") {
       const unread = clustersFor(t.id).filter(c => !isRead(c)).length;
       n = `<span class="n">${unread}</span>`;
     } else if (t.id === "status") {
-      const bad = DATA.status.filter(s => !s.ok).length;
-      if (bad) n = `<span class="n">${bad} down</span>`;
+      const bad = DATA.status.filter(s => !s.ok || /^Quiet|empty/.test(s.note || "")).length;
+      if (bad) n = `<span class="n">${bad} to check</span>`;
     }
     return `<button class="tab" role="tab" data-tab="${t.id}" aria-selected="${state.tab === t.id}">${esc(t.label)}${n}</button>`;
   }).join("");
@@ -525,7 +653,7 @@ function card(c) {
   const r = isRead(c), sv = isLater(c);
   return `<article class="card${r ? " read" : ""}" data-id="${c.id}">
     <div class="head">
-      <h2><a href="${esc(c.links[0].url)}" target="_blank" rel="noopener" data-c="${c.id}">${esc(c.title)}</a></h2>
+      <h2><a href="${esc(c.url || c.links[0].url)}" target="_blank" rel="noopener" data-c="${c.id}">${esc(c.title)}</a></h2>
       <button class="check later${sv ? " on" : ""}" data-later="${c.id}" aria-label="${sv ? "Remove from Read later" : "Read later"}" title="${sv ? "Remove from Read later" : "Read later"}">
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 2.5h8v11l-4-3-4 3z"/></svg>
       </button>
@@ -537,18 +665,23 @@ function card(c) {
     <div class="meta">${isNew(c) ? '<span class="badge">New</span>' : ""}${c.signal ? `<span class="sig">${esc(c.signal)}</span>` : ""}${chips}
       ${c.links.length > 1 ? `<span class="multi">${c.outlets} outlet${c.outlets > 1 ? "s" : ""}</span>` : ""}
       ${reasonText(c) ? `<span class="reason">${esc(reasonText(c))}</span>` : ""}
-      <span class="when">${rel(c.time)}</span>
-    </div>
+      ${followHTML(c)}<span class="when">${rel(c.time)}</span>
+    </div>${state.naming === c.id ? namingHTML(c) : ""}
   </article>`;
 }
 
-function renderList() {
+// The stories a tab is showing right now: its list, minus read ones if they're hidden, and only matches while searching.
+function shownList() {
   let list = clustersFor(state.tab);
-  if (state.hideRead && state.tab !== "later") list = list.filter(c => !isRead(c));
+  if (state.hideRead && state.tab !== "later") list = list.filter(c => !isRead(c) || staying(c));
   if (state.q) {
     const q = state.q.toLowerCase();
     list = list.filter(c => c.links.some(l => l.title.toLowerCase().includes(q) || l.outlet.toLowerCase().includes(q)) || c.summary.toLowerCase().includes(q));
   }
+  return list;
+}
+function renderList() {
+  const list = shownList();
   const notes = {
     later: "Stories you saved with the bookmark button, read or not. They stay here, even after they leave the rest of the page, until you tap the bookmark again. Saved in this browser; use Sync to copy them to another device.",
     held: "Stories kept off the main page: rumors and clickbait, and stories only one outlet covered that showed no sign of being important (not on NYT's front page or in WaPo's The 7, no scoop or feature language). Nothing here is counted in the other tabs.",
@@ -557,9 +690,11 @@ function renderList() {
   };
   let note = notes[state.tab] ? `<p class="note">${notes[state.tab]}</p>` : "";
   if (state.tab === "later" && state.syncOpen) note += `<div class="sync">
-    <p><b>Automatic sync (GitHub).</b> Keeps read marks and Read later the same on every device, through a private repo of yours.</p>
+    <p><b>Automatic sync (GitHub).</b> Keeps read marks, Read later and the stories you follow the same on every device, through a private repo of yours. The morning brief arrives the same way.</p>
     ${ghOn() ? `<p>Connected to ${esc(gh.cfg.owner)}/${esc(gh.cfg.repo)}. <span id="ghStatus">${esc(ghStatusText())}</span></p>
-    <div class="row"><button class="btn" id="ghNow">Sync now</button><button class="btn" id="ghOff">Disconnect this device</button></div>`
+    <div class="row"><button class="btn" id="ghNow">Sync now</button><button class="btn" id="ghOff">Disconnect this device</button></div>
+    <p style="margin-top:14px"><b>Fetch now button.</b> ${fetchToken.own ? "Uses its own token." : "Give it its own token, so the sync token can't touch the site itself (steps in SYNC.md)."}</p>
+    <div class="row"><input class="btn" id="fnToken" type="password" placeholder="${fetchToken.own ? "Saved. Paste a new one to replace it" : "Paste the Fetch now token"}" autocomplete="off" style="flex:1;min-width:0"><button class="btn" id="fnSave">Save</button></div>`
     : `<div class="row"><input class="btn" id="ghOwner" placeholder="GitHub username" value="${esc(gh.cfg.owner || "")}" autocapitalize="off" spellcheck="false">
       <input class="btn" id="ghRepo" placeholder="Repository" value="${esc(gh.cfg.repo || "")}" autocapitalize="off" spellcheck="false"></div>
     <div class="row"><input class="btn" id="ghToken" type="password" placeholder="Paste token (github_pat_…)" autocomplete="off" style="flex:1;min-width:0"></div>
@@ -570,7 +705,7 @@ function renderList() {
     <textarea id="syncIn" placeholder="Paste a sync code from your other device" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
     <div class="row"><button class="btn" id="syncMerge">Merge into this device</button></div>
     <p class="msg" id="syncMsg">${esc(state.syncMsg || "")}</p></div>`;
-  if (!list.length) return note + `<p class="empty">${state.tab === "later" ? "Nothing saved yet. Tap the bookmark on any story." : state.hideRead ? "All caught up." : "Nothing here yet."}</p>`;
+  if (!list.length) return note + `<p class="empty">${state.tab === "later" ? "Nothing saved yet. Tap the bookmark on any story." : state.q ? `Nothing here matches “${esc(state.q)}”.` : state.hideRead ? "All caught up." : "Nothing here yet."}</p>`;
   if (state.tab === "top") return list.map(card).join("");
   if (state.tab === "later") return note + list.map(card).join("");
   let out = note, last = "";
@@ -582,10 +717,144 @@ function renderList() {
   return out;
 }
 
+// ---------------------------------------------------------------- Following
+const threads = () => mine.following?.threads || {};
+// Does this story belong to a story you follow? By its running-story tag, by being the one you
+// followed from, or because the morning briefing matched it.
+function followOf(c) {
+  return Object.keys(follows).find(fid => {
+    const f = follows[fid], ids = threads()[fid]?.ids || [];
+    return (f.line && f.line === c.line) || c.links.some(l => ids.includes(l.id) || f.seeds.some(x => x.id === l.id));
+  });
+}
+const followCards = fid => [...DATA.clusters, ...DATA.held].filter(c => followOf(c) === fid).sort((a, b) => b.time - a.time);
+const followNews = fid => (threads()[fid]?.events || []).some(e => e.at > (follows[fid].seen || 0))
+  || followCards(fid).some(c => c.first_seen > (follows[fid].seen || 0) && !isRead(c));
+const SHORT = 40;
+function followHTML(c) {
+  const fid = followOf(c), line = DATA.lines?.[c.line];
+  if (fid) return `<button class="fol on" data-thread="${esc(fid)}">Following: ${esc(follows[fid].name)}</button>`;
+  return line ? `<button class="fol" data-follow="${esc(c.id)}">+ Follow ${esc(line)}</button>` : `<button class="fol" data-naming="${esc(c.id)}" aria-expanded="${state.naming === c.id}">+ Follow</button>`;
+}
+function namingHTML(c) {
+  let guess = c.title.split(/[:;,?]| [-–—] /)[0];
+  if (guess.length > SHORT) guess = guess.slice(0, SHORT + 1).replace(/\s+\S*$/, "");
+  return `<form class="naming" data-from="${esc(c.id)}"><input name="t" maxlength="60" value="${esc(guess)}" aria-label="What to call the story you're following" enterkeyhint="done">
+    <button class="btn">Follow</button><button class="btn" type="button" data-naming="${esc(c.id)}">Cancel</button></form>`;
+}
+function follow(name, c) {
+  name = name.trim().slice(0, 60);
+  if (!name) return;
+  const slug = name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9\s-]/g, "").split(/[\s-]+/).filter(Boolean).slice(0, 6).join("-") || "story";
+  const line = c?.line && DATA.lines?.[c.line] ? c.line : Object.keys(DATA.lines || {}).find(k => k === slug || DATA.lines[k].toLowerCase() === name.toLowerCase()) || "";
+  const fid = line || slug, t = Date.now() / 1000, l = c && (c.links.find(x => x.url === c.url) || c.links[0]);
+  const seeds = [...(follows[fid]?.seeds || []), ...(l ? [{ id: l.id, title: c.title, url: l.url, outlet: l.outlet, time: c.time }] : [])].slice(-5);
+  follows[fid] = { u: t, t: follows[fid]?.t || t, name, line, seeds, seen: t };
+  delete followsGone[fid];
+  state.naming = null; saveLocal(); ghSoon(); render();
+  toast(`Following ${name}`, state.tab === "following" ? "" : "Open", () => openThread(fid));
+}
+function unfollow(fid) {
+  const f = follows[fid];
+  delete follows[fid]; followsGone[fid] = Date.now() / 1000;
+  saveLocal(); ghSoon(); render();
+  toast(`Stopped following ${f.name}`, "Undo", () => { follows[fid] = { ...f, u: Date.now() / 1000 }; delete followsGone[fid]; saveLocal(); ghSoon(); render(); });
+}
+function openThread(fid) {
+  state.tab = "following"; render();
+  (document.getElementById("th-" + fid) || document.body).scrollIntoView({ block: "start" });
+  window.scrollBy(0, -64);
+}
+const okUrl = u => /^https?:\/\//.test(u || "") ? u : "#";
+// Links under a line of the brief or a timeline. One that's on the page marks its story read, like anywhere else.
+const srcHTML = src => `<div class="srcs">${(src || []).map(x => {
+  const c = [...DATA.clusters, ...DATA.held].find(c => c.links.some(l => l.url === x.url));
+  return `<a href="${esc(okUrl(x.url))}" target="_blank" rel="noopener"${c ? ` data-c="${c.id}"` : ""}>${esc(x.outlet)}</a>`;
+}).join(" · ")}</div>`;
+const niceDate = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "long", day: "numeric", ...(d.slice(0, 4) === String(new Date().getFullYear()) ? {} : { year: "numeric" }) });
+function renderFollowing() {
+  // "New" is measured from your last look, and stays marked until you leave this tab.
+  state.seen ||= Object.fromEntries(Object.entries(follows).map(([k, f]) => [k, f.seen || 0]));
+  const list = Object.entries(follows).map(([fid, f]) => {
+    const th = threads()[fid], ev = [...(th?.events || [])].reverse(), cards = followCards(fid), since = state.seen[fid] ?? f.seen;
+    const fresh = ev.filter(e => e.at > since).length + cards.filter(c => c.first_seen > since && !isRead(c)).length;
+    return { fid, f, th, ev, cards, since, fresh, last: Math.max(f.t, th?.at || 0, ...cards.map(c => c.time)) };
+  }).sort((a, b) => (b.fresh > 0) - (a.fresh > 0) || b.last - a.last);
+  const known = Object.entries(DATA.lines || {}).filter(([k]) => !follows[k])
+    .map(([k, name]) => ({ k, name, n: DATA.clusters.filter(c => c.line === k).length })).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 8);
+  const later = ghOn() ? "Its timeline starts with the next morning brief." : "Timelines are written with the morning brief, which needs sync on this device: Read later → Sync….";
+  return `<p class="note">Stories bigger than one headline. Tap “+ Follow” on any card, or name a topic here. Each morning Claude adds what changed to its timeline.</p>
+    <form class="naming" data-from=""><input name="t" maxlength="60" placeholder="FCA bankruptcy, AI regulation…" aria-label="Topic to follow" enterkeyhint="done"><button class="btn">Follow</button></form>
+    ${known.length ? `<div class="sugg" aria-label="Running stories in the news now">${known.map(x => `<button class="btn" data-line="${esc(x.k)}">+ ${esc(x.name)}</button>`).join("")}</div>` : ""}
+    ${list.map(({ fid, f, th, ev, cards, since, fresh }) => {
+      const all = state.allEvents === fid, shown = all ? ev : ev.slice(0, 5);
+      return `<section class="panel thread" id="th-${esc(fid)}"><header><h2>${esc(f.name)}</h2><span class="asof">${fresh ? `<span class="badge">${fresh} new</span>` : th?.at ? `Checked ${esc(rel(th.at))}` : `Since ${esc(niceDate(dayKey(f.t)))}`}</span></header>
+        ${th?.stands ? `<p class="stands">${esc(th.stands)}</p>` : `<p class="next">${later}</p>`}
+        ${th?.next ? `<p class="next">Next: ${esc(th.next)}</p>` : ""}
+        ${ev.length ? `<ul class="tl">${shown.map(e => `<li${e.at > since ? ' class="new"' : ""}><span class="d">${esc(niceDate(e.date))}${e.at > since ? " · new" : ""}</span>${esc(e.text)}${srcHTML(e.src)}</li>`).join("")}</ul>${ev.length > shown.length ? `<button class="plain" data-all="${esc(fid)}">Show all ${ev.length} developments</button>` : ""}` : ""}
+        ${cards.length ? `<h3>On the page now</h3><ul class="rel">${cards.slice(0, 6).map(c => `<li${isRead(c) ? ' class="read"' : ""}><a href="${esc(c.url || c.links[0].url)}" target="_blank" rel="noopener" data-c="${c.id}">${esc(c.title)}</a><span>${esc([...new Set(c.links.map(l => l.outlet))].join(", "))} · ${rel(c.time)}</span></li>`).join("")}</ul>` : ""}
+        <button class="plain q" data-unfollow="${esc(fid)}">Stop following</button></section>`;
+    }).join("") || `<p class="empty">You're not following anything yet.</p>`}`;
+}
+// Leaving the tab (or the page) is what counts as having looked.
+function markSeen() {
+  if (!state.seen) return;
+  const t = Date.now() / 1000;
+  let any = false;
+  for (const fid in follows) if (fid in state.seen && followNews(fid)) { follows[fid].seen = follows[fid].u = t; any = true; }
+  state.seen = null;
+  if (any) { saveLocal(); ghSoon(); }
+}
+
+// ---------------------------------------------------------------- the morning brief (written by Claude, see BRIEFING.md)
+const theBrief = () => { const b = mine.brief; return b && Date.now() / 1000 - b.at < 40 * 3600 ? b : null; };
+// The dashboard opens on today's brief until you move on to Unread or it's afternoon.
+const dnews = () => state.dnews || (theBrief()?.date === dayKey(Date.now() / 1000) && new Date().getHours() < 14 && store.get("briefDone", 0) !== theBrief().at ? "brief" : "unread");
+const briefCards = b => [...new Set([...b.items, ...b.also].flatMap(e => e.ids || []).map(liveFor).filter(Boolean))];
+function briefHTML() {
+  const b = theBrief(), today = b.date === dayKey(Date.now() / 1000), done = !briefCards(b).some(c => !isRead(c));
+  const when = `${today ? "" : niceDate(b.date) + ", "}written by Claude at ${fmtTime(b.at)}`;
+  const line = e => `<div class="li"><p>${esc(e.text)}</p>${srcHTML(e.src)}</div>`;
+  const p = (mine.proposals?.items || []).find(p => !p.done && !answers[p.id]);
+  return `<section class="panel mb" id="mb"><header><h2>${today ? "This morning" : "The last brief"}</h2><span class="asof">${esc(when)}</span></header>
+    <p class="top">${esc(b.top)}</p>
+    ${b.items.map(e => { const cs = (e.ids || []).map(liveFor).filter(Boolean); return `<article class="bi${cs.length && cs.every(isRead) ? " read" : ""}"><h3>${esc(e.head)}</h3><p>${esc(e.text)}</p>${srcHTML(e.src)}${e.basis === "summary" ? '<div class="srcs">From headlines and summaries; Claude couldn’t read a full article.</div>' : ""}</article>`; }).join("")}
+    ${b.following.length ? `<h4>Stories you follow</h4>${b.following.map(e => `<div class="li"><p>${follows[e.fid] ? `<button class="plain" style="min-height:0" data-thread="${esc(e.fid)}">${esc(e.name)}</button>` : `<b>${esc(e.name)}</b>`} ${esc(e.text)}</p>${srcHTML(e.src)}</div>`).join("")}` : ""}
+    ${b.also.length ? `<h4>Also</h4>${b.also.map(line).join("")}` : ""}
+    ${b.watch.length ? `<h4>Coming up</h4>${b.watch.map(line).join("")}` : ""}
+    ${p ? `<div class="prop"><p><b>A suggestion from what you open:</b> ${esc(p.text)}</p><p class="srcs">${esc(p.why)}</p><div class="row"><button class="btn" data-answer="${esc(p.id)}" data-yes="1">Yes, do that</button><button class="btn" data-answer="${esc(p.id)}">No</button></div></div>` : ""}
+    <div class="ft">${window.speechSynthesis ? `<button class="plain" id="mbSay">${talking ? "Stop" : "Listen"}</button>` : ""}
+      ${/^https:\/\/claude\.ai\/code\/session_\w+$/.test(b.session || "") ? `<a class="plain" href="${esc(b.session)}" target="_blank" rel="noopener">Ask Claude about it</a>` : ""}
+      ${done ? "" : `<button class="plain" id="mbDone">Mark these read</button>`}</div></section>`;
+}
+let talking = false;
+function listen() {
+  const S = window.speechSynthesis, b = theBrief(), btn = () => document.getElementById("mbSay");
+  if (talking) { talking = false; S.cancel(); btn().textContent = "Listen"; return; }
+  // One stretch per story: some browsers cut a long reading off part-way.
+  const parts = [b.top, ...b.items.map(e => `${e.head}. ${e.text}`), ...b.following.map(e => `${e.name}. ${e.text}`), ...b.also.map(e => e.text), ...b.watch.map(e => e.text)];
+  talking = true; btn().textContent = "Stop"; S.cancel();
+  parts.forEach((t, i) => {
+    const u = new SpeechSynthesisUtterance(t);
+    if (i === parts.length - 1) u.onend = () => { talking = false; if (btn()) btn().textContent = "Listen"; };
+    u.onerror = () => { talking = false; if (btn()) btn().textContent = "Listen"; };
+    S.speak(u);
+  });
+}
+
+// A short message at the bottom, with an optional button.
+let toastT;
+function toast(text, label, fn) {
+  const el = document.getElementById("toast"), b = el.querySelector("button");
+  el.querySelector("span").textContent = text; b.textContent = label || ""; b.hidden = !label; el.hidden = false;
+  b.onclick = () => { el.hidden = true; fn(); };
+  clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 7000);
+}
+
 function renderStatus() {
   const rows = DATA.status.map(s => `<tr>
-    <td>${s.ok ? '<span class="ok">✓</span>' : '<span class="err">✗</span>'}</td>
-    <td>${esc(s.name)}${s.url ? `<div class="small">${esc(s.url)}</div>` : ""}${s.errors.length ? `<div class="small">${s.errors.map(esc).join("<br>")}</div>` : ""}</td>
+    <td>${s.ok ? (/^Quiet|empty/.test(s.note || "") ? '<span class="warn">!</span>' : '<span class="ok">✓</span>') : '<span class="err">✗</span>'}</td>
+    <td>${esc(s.name)}${s.url ? `<div class="small">${esc(s.url)}</div>` : ""}${s.note ? `<div class="small warn">${esc(s.note)}</div>` : ""}${s.errors.length ? `<div class="small">${s.errors.map(esc).join("<br>")}</div>` : ""}</td>
     <td>${s.kept}</td><td>${s.filtered}</td></tr>`).join("");
   const filtered = DATA.filtered.slice(0, 200).map(f => `<tr><td><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a><div class="small">${esc(f.source)}</div></td><td class="small">${esc(f.why)}</td></tr>`).join("");
   return `<table class="status-table"><thead><tr><th></th><th>Feed</th><th>Stories</th><th>Filtered</th></tr></thead><tbody>${rows}</tbody></table>
@@ -615,7 +884,7 @@ const safeColor = c => /^#[0-9a-f]{6}$/i.test(c || "") ? c : "";
 function unreadClusters() {
   // Most important first: Top Stories in their order, then everything else, newest first.
   const top = topClusters(), ids = new Set(top.map(c => c.id));
-  return [...top, ...DATA.clusters.filter(c => !ids.has(c.id))].filter(c => !isRead(c));
+  return [...top, ...DATA.clusters.filter(c => !ids.has(c.id))].filter(c => !isRead(c) || staying(c));
 }
 
 // -- weather helpers (Open-Meteo, WMO weather codes)
@@ -713,12 +982,13 @@ function heroSVG() {
   </svg>`;
 }
 const clockText = () => { const d = new Date(); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const deg = v => v == null || isNaN(v) ? "–" : Math.round(v) + "°";  // a missing number isn't 0°
 function heroHTML() {
   const w = live.wx, d = new Date();
   let now = "";
   if (w?.current) {
     const i = wxDayIndex(w, Date.now() / 1000);
-    now = `${Math.round(w.current.temperature_2m)}° and ${wxDesc(w).toLowerCase()}. High ${Math.round(w.daily.temperature_2m_max[i])}°, low ${Math.round(w.daily.temperature_2m_min[i])}°. ${rainSay(w)}`;
+    now = `${deg(w.current.temperature_2m)} and ${wxDesc(w).toLowerCase()}. High ${deg(w.daily.temperature_2m_max[i])}, low ${deg(w.daily.temperature_2m_min[i])}. ${rainSay(w)}`;
   }
   return `<section class="dhero" id="dHero">${heroSVG()}
     <div class="clock" id="dClock">${clockText()}</div>
@@ -742,7 +1012,7 @@ function weatherHTML() {
     const lab = k === 0 ? "Now" : hr === 0 ? new Date(t * 1000).toLocaleDateString(undefined, { weekday: "short" }) : fmtHour(t);
     return `<text x="${x}" y="14" text-anchor="middle" class="${hr === 0 ? "tl" : ""}">${esc(lab)}</text>
       <use href="#wx-${wxIcon(h.weather_code[i], isDayAt(w, t + 1800))}" x="${x - 11}" y="22" width="22" height="22"/>
-      <text x="${x}" y="${ty(h.temperature_2m[i]) - 8}" text-anchor="middle" class="tl">${Math.round(h.temperature_2m[i])}°</text>
+      <text x="${x}" y="${ty(h.temperature_2m[i]) - 8}" text-anchor="middle" class="tl">${deg(h.temperature_2m[i])}</text>
       <rect x="${x - 12}" y="${118 - pr / 100 * 18}" width="24" height="${Math.max(1, pr / 100 * 18)}" rx="2" fill="#3d7fc4" opacity="${pr ? .18 + pr / 200 : .12}"/>
       <text x="${x}" y="133" text-anchor="middle" class="${pr >= 30 ? "rp" : ""}">${pr}%</text>`;
   }).join("");
@@ -757,13 +1027,13 @@ function weatherHTML() {
     return `<div class="drow"><span>${esc(name)}</span>${icon(wxIcon(dl.weather_code[i], true), 22)}
       <span class="r">${dl.precipitation_probability_max[i] ?? 0}%</span><span class="m">${cloud ?? "–"}%</span>
       <span class="m">${Math.round(dl.wind_speed_10m_max[i])} mph</span>
-      <span class="lo">${Math.round(dl.temperature_2m_min[i])}°</span><span class="trk"><i style="left:${a.toFixed(0)}%;right:${(100 - b).toFixed(0)}%"></i></span>
-      <span class="hi">${Math.round(dl.temperature_2m_max[i])}°</span></div>`;
+      <span class="lo">${deg(dl.temperature_2m_min[i])}</span><span class="trk"><i style="left:${a.toFixed(0)}%;right:${(100 - b).toFixed(0)}%"></i></span>
+      <span class="hi">${deg(dl.temperature_2m_max[i])}</span></div>`;
   }).join("");
   return `<section class="panel" id="dWeather">
     <header><h2>${esc(place)}</h2><span class="asof">${esc(asof)}</span></header>
-    <div class="wnow">${icon(wxIcon(w.current.weather_code, w.current.is_day), 44)}<span class="big">${Math.round(w.current.temperature_2m)}°</span>
-      <div class="side"><div class="desc">${esc(wxDesc(w))}</div>Feels like ${Math.round(w.current.apparent_temperature)}°<br>H ${Math.round(dl.temperature_2m_max[di])}° · L ${Math.round(dl.temperature_2m_min[di])}°</div></div>
+    <div class="wnow">${icon(wxIcon(w.current.weather_code, w.current.is_day), 44)}<span class="big">${deg(w.current.temperature_2m)}</span>
+      <div class="side"><div class="desc">${esc(wxDesc(w))}</div>Feels like ${deg(w.current.apparent_temperature)}<br>H ${deg(dl.temperature_2m_max[di])} · L ${deg(dl.temperature_2m_min[di])}</div></div>
     <p class="wsay">${esc(rainSay(w))}</p>
     <div class="hours" id="dHours" data-keep><svg width="${W}" height="140" role="img" aria-label="Next 24 hours: temperature and chance of rain">
       <polyline points="${pts}" fill="none" stroke="#f2a93b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${cols}</svg></div>
@@ -786,10 +1056,11 @@ const etParts = ms => Object.fromEntries(ET.formatToParts(new Date(ms)).map(p =>
 function session(pts) {
   // The most recent regular trading session (9:30 to 4:00 Eastern) out of a multi-day series.
   if (!pts.length) return pts;
-  const day = p => { const e = etParts(p[0]); return `${e.year}-${e.month}-${e.day}`; };
-  const mins = p => { const e = etParts(p[0]); return +e.hour * 60 + +e.minute; };
-  const last = day(pts[pts.length - 1]);
-  return pts.filter(p => day(p) === last && mins(p) >= 570 && mins(p) <= 960);
+  // Session hours first, then the latest day: before the open, the latest day only has pre-market trades.
+  const all = pts.map(p => [p, etParts(p[0])]).filter(([, e]) => { const m = +e.hour * 60 + +e.minute; return m >= 570 && m <= 960; });
+  if (!all.length) return [];
+  const day = e => `${e.year}-${e.month}-${e.day}`, last = day(all[all.length - 1][1]);
+  return all.filter(([, e]) => day(e) === last).map(([p]) => p);
 }
 // 1D: CNBC's 1-day series is fine-grained but only reaches back 48 hours (on a weekend, part of
 // Friday), so fall back to the 5-day series when it holds more of the latest session.
@@ -804,17 +1075,31 @@ function seriesFor(r) {
 function quoteOf(sym) {
   const q = live.quotes[sym];
   if (!q) return null;
-  const last = num(q.last), chg = num(q.change), pct = num(q.change_pct), prev = num(q.previous_day_closing);
-  return { last, chg, pct, prev, status: q.curmktstatus || "", date: q.last_timedate || "" };
+  const last = num(q.last), chg = num(q.change), pct = num(q.change_pct), prev = isNaN(last - chg) ? num(q.previous_day_closing) : last - chg;
+  // `prev` is what the change is measured from; CNBC's own "previous close" rolls to today's after 4 PM.
+  return { last, chg, pct, prev, status: q.curmktstatus || "", day: (q.last_time || "").slice(0, 10) };
+}
+function marketNow(q) {
+  // CNBC's status lingers ("Pre-market" at 9 PM), so check it against New York's clock.
+  const e = etParts(Date.now()), m = +e.hour * 60 + +e.minute, today = `${e.year}-${e.month}-${e.day}`;
+  const st = q.status === "REG_MKT" && m >= 565 && m <= 965 ? "Market open" : q.status === "PRE_MKT" && m >= 240 && m < 575 ? "Pre-market"
+    : q.status === "POST_MKT" && q.day === today && m >= 955 && m < 1200 ? "After hours" : "Market closed";
+  const label = !q.day || q.day === today ? "today" : new Date(q.day + "T12:00:00").toLocaleDateString(undefined, { weekday: "long" });
+  return { st, label };
 }
 function marketsHTML() {
   const M = DASH.markets;
   if (!M) return "";
   const main = M.symbols[0], q = quoteOf(main.symbol), r = live.range;
-  const pts = seriesFor(r);
+  let pts = seriesFor(r);
+  if (r !== "1D" && pts.length > 1 && q && !isNaN(q.last) && q.day) {
+    // End the longer charts at the price shown above them, not at yesterday's close.
+    const t = Math.min(Date.now(), Date.parse(q.day + "T21:00:00Z"));
+    if (t > pts[pts.length - 1][0]) pts = [...pts, [t, q.last]];
+  }
   let chg = "", cls = "", axis = ["", ""], svg = "";
   if (q && !isNaN(q.last)) {
-    if (r === "1D") { cls = q.chg >= 0 ? "up" : "down"; chg = `${signed(q.chg)} (${signed(q.pct)}%) today`; }
+    if (r === "1D") { cls = q.chg >= 0 ? "up" : "down"; chg = `${signed(q.chg)} (${signed(q.pct)}%) ${marketNow(q).label}`; }
   }
   if (pts.length > 1) {
     const first = r === "1D" && q && !isNaN(q.prev) ? q.prev : pts[0][1], last = r === "1D" && q && !isNaN(q.last) ? q.last : pts[pts.length - 1][1];
@@ -834,10 +1119,8 @@ function marketsHTML() {
       : new Date(ms).toLocaleDateString(undefined, r === "1M" ? { month: "short", day: "numeric" } : { month: "short", year: "numeric" });
     axis = [f(pts[0][0]), f(pts[pts.length - 1][0])];
   }
-  const e = etParts(Date.now()), today = `${e.year}-${e.month}-${e.day}`;
-  const st = !q ? "" : q.status === "REG_MKT" ? "Market open" : q.status === "PRE_MKT" ? "Pre-market"
-    : q.status === "POST_MKT" && (q.date || "").startsWith(today.slice(5).replace("-", "/")) ? "After hours" : "Market closed";
-  const asof = live.qAt ? `${st} · ${fmtTime(live.qAt / 1000)}` : st;
+  const st = q ? marketNow(q).st : "";
+  const asof = live.qAt ? `${live.qFail > 2 ? "Not updating" : st} · ${fmtTime(live.qAt / 1000)}` : `As of ${fmtTime(DASH.generated || DATA.generated)}`;
   const idx = M.symbols.slice(1).map(s => {
     const o = quoteOf(s.symbol); if (!o || isNaN(o.last)) return "";
     const base = M.ytd_base?.[s.symbol], ytd = base ? (o.last / base - 1) * 100 : null;
@@ -870,12 +1153,16 @@ function result(g) {
 }
 function teamHTML(t) {
   t = { ...t, record: (t.record || "").replace(/-/g, "–"), name: t.league === "cfb" ? (t.full || "").replace(" " + t.name, "") || t.name : t.name };
+  // Off-season: a baseball or soccer team that has a new season coming still carries last year's record.
+  if (["mlb", "mls"].includes(t.league) && t.next && new Date(t.next.t * 1000).getFullYear() > parseInt(t.season))
+    t = { ...t, record: t.record && `${parseInt(t.season)}: ${t.record}`, standing: "", gb: "", odds: null, clinch: "" };
+  const over = t.last?.post || !t.next;  // the regular season is done
   const rk = t.rank ? `<span class="rk">#${t.rank} </span>` : "";
   if (t.detail) {
     const bits = [esc(t.standing), t.gb ? `${esc(t.gb)} GB` : ""];
-    if (t.clinch === "clinched") bits.push('<span class="odds">Clinched a playoff spot</span>');
-    else if (t.clinch === "eliminated") bits.push("Out of the playoffs");
-    else if (t.odds != null) bits.push(`<span class="nw">Playoff odds <span class="odds">${t.odds < 1 && t.odds > 0 ? "&lt;1" : Math.round(t.odds)}%</span></span>`);
+    if (t.clinch === "clinched") bits.push(`<span class="odds">${over ? "Made the playoffs" : "Clinched a playoff spot"}</span>`);
+    else if (t.clinch === "eliminated") bits.push(over ? "Missed the playoffs" : "Out of the playoffs");
+    else if (t.odds != null && !over) bits.push(`<span class="nw">Playoff odds <span class="odds">${t.odds < 1 && t.odds > 0 ? "&lt;1" : t.odds >= 99.5 && t.odds < 100 ? "&gt;99" : Math.round(t.odds)}%</span></span>`);
     return `<a class="team big" href="${esc(t.site)}" target="_blank" rel="noopener">${badge(t)}
       <span class="nm">${rk}${esc(t.full)}</span><span class="rec">${esc(t.record)}</span>
       <span class="sub">${bits.filter(Boolean).join(" · ")}</span>
@@ -901,18 +1188,17 @@ function sportsHTML() {
 // -- news: unread (most important first) and saved
 const phone = () => matchMedia("(max-width: 759px)").matches;
 function newsHTML() {
-  const view = state.dnews || "unread";
+  const brief = theBrief(), view = dnews() === "brief" && !brief ? "unread" : dnews();
   const unread = unreadClusters(), saved = laterClusters();
   let list = view === "saved" ? saved : unread, more = "";
   if (view === "unread" && phone() && !state.dmore && list.length > 8) {
-    more = `<button class="btn more" id="dMore">Show all ${list.length} unread</button>`;
+    more = `<button class="btn more" id="dMore">Show all ${unread.filter(c => !isRead(c)).length} unread</button>`;
     list = list.slice(0, 8);
   }
   const empty = view === "saved" ? "Nothing saved yet. Tap the bookmark on any story." : "All caught up.";
-  return `<header><div class="seg">
-      <button data-dnews="unread" aria-pressed="${view === "unread"}">Unread<span class="n">${unread.length}</span></button>
-      <button data-dnews="saved" aria-pressed="${view === "saved"}">Saved<span class="n">${saved.length}</span></button></div></header>
-    ${list.length ? list.map(card).join("") : `<p class="empty">${empty}</p>`}${more}`;
+  const pill = (k, label, n) => `<button data-dnews="${k}" aria-pressed="${view === k}">${label}${n == null ? "" : `<span class="n">${n}</span>`}</button>`;
+  return `<header><div class="seg">${brief ? pill("brief", "Brief") : ""}${pill("unread", "Unread", unread.filter(c => !isRead(c)).length)}${pill("saved", "Saved", saved.length)}</div></header>
+    ${view === "brief" ? briefHTML() : list.length ? list.map(card).join("") : `<p class="empty">${empty}</p>`}${more}`;
 }
 
 function renderDash() {
@@ -949,9 +1235,9 @@ async function refreshQuotes() {
   try {
     const j = await (await fetch(url, { cache: "no-store" })).json();
     for (const q of j?.FormattedQuoteResult?.FormattedQuote || []) live.quotes[q.symbol] = q;
-    live.qAt = Date.now();
+    live.qAt = Date.now(); live.qFail = 0;
     swap("dMarkets", marketsHTML());
-  } catch {}
+  } catch { live.qFail = (live.qFail || 0) + 1; if (live.qFail === 3) swap("dMarkets", marketsHTML()); }
 }
 async function refreshChart(r, force) {
   const tpl = DASH.markets?.chart_url;
@@ -976,7 +1262,7 @@ function scrub(e) {
   const svg = e.target.closest?.("#dChart");
   const lbl = document.getElementById("dChg");
   if (!lbl) return;
-  if (!svg) { if (lbl.dataset.scrub) { lbl.textContent = lbl.dataset.default; delete lbl.dataset.scrub; document.getElementById("dScrub")?.setAttribute("x1", -10); } return; }
+  if (!svg) { if (lbl.dataset.scrub) { lbl.textContent = lbl.dataset.default; delete lbl.dataset.scrub; const ln = document.getElementById("dScrub"); ln?.setAttribute("x1", -10); ln?.setAttribute("x2", -10); } return; }
   const pts = seriesFor(live.range), b = svg.getBoundingClientRect();
   if (pts.length < 2) return;
   const i = Math.max(0, Math.min(pts.length - 1, Math.round((e.clientX - b.left) / b.width * (pts.length - 1))));
@@ -988,25 +1274,28 @@ function scrub(e) {
 }
 document.addEventListener("pointermove", scrub);
 document.addEventListener("pointerdown", scrub);
+for (const k of ["pointerup", "pointercancel"]) document.addEventListener(k, e => { if (e.pointerType !== "mouse") scrub({ target: document.body }); });
 
 function render() {
+  now = Date.now() / 1000;
+  if (state.tab !== "following") markSeen();
   if (typeof renderUpdated === "function" && document.getElementById("updated").textContent) renderUpdated();
   renderTabs();
-  const status = state.tab === "status", dash = state.tab === "dash";
+  const status = state.tab === "status", dash = state.tab === "dash", fol = state.tab === "following";
   document.body.classList.toggle("dash", dash);
-  document.getElementById("toolbar").style.display = status || dash ? "none" : "";
+  document.getElementById("toolbar").style.display = status || dash || fol ? "none" : "";
   for (const id of ["q", "hideRead", "markAll"]) document.getElementById(id).style.display = dash ? "none" : "";
   document.getElementById("hideRead").setAttribute("aria-pressed", state.hideRead);
   const fb = document.getElementById("fetchNow");
-  fb.style.display = ghOn() ? "" : "none";
-  if (!fetchJob.running) fb.textContent = fetchJob.msg || "Fetch now";
+  fb.style.display = fetchKey() ? "" : "none";
+  if (!fetchJob.running) fb.textContent = "Fetch now";
   const sb = document.getElementById("syncBtn");
   sb.style.display = state.tab === "later" ? "" : "none";
   sb.setAttribute("aria-pressed", !!state.syncOpen);
   // Keep the dashboard's scrolling columns where they were when the page redraws.
   const main = document.getElementById("main");
   const keep = [...main.querySelectorAll("[data-keep]")].map(el => [el.id, el.scrollTop, el.scrollLeft]);
-  main.innerHTML = status ? renderStatus() : dash ? renderDash() : renderList();
+  main.innerHTML = status ? renderStatus() : dash ? renderDash() : fol ? renderFollowing() : renderList();
   for (const [id, top, left] of keep) { const el = document.getElementById(id); if (el) { el.scrollTop = top; el.scrollLeft = left; } }
 }
 
@@ -1016,31 +1305,53 @@ function markRead(ids, value) {
   store.set("read", read); store.set("readGone", readGone);
   ghSoon();
 }
+// Opening a story: read, kept in place (faded) so you can still open its other links, and logged privately.
+function openStory(c, href) {
+  const l = c.links.find(l => l.url === href) || c.links[0];
+  opens[c.id] = { t: Math.round(Date.now() / 1000), o: l.outlet, s: c.section || "", h: c.title.slice(0, 120), sc: c.score || 0 };
+  store.set("opens", opens);
+  setStay(c, true);
+  markRead(c.links.map(l => l.id), true);
+  setTimeout(render, 300);  // after the new tab opens
+}
+// Clearing one without opening it: only a count per outlet, section and score.
+function logClear(c, how, n = 1) {
+  if (c.links.some(l => opens[l.id]) || opens[c.id]) return;
+  const day = (clears[device] ||= {})[dayKey(Date.now() / 1000)] ||= {}, lead = c.links.find(l => l.url === c.url) || c.links[0];
+  const k = [lead.outlet, c.section || "", c.score || 0, how].join("|");
+  day[k] = Math.max(0, (day[k] || 0) + n);
+  store.set("clears", clears);
+}
 // ---- Fetch now: starts the site's build on GitHub Actions with the sync token, waits, then reloads.
-// The token needs the personal-news repo with Actions: Read and write (see SYNC.md).
+// It has its own token (personal-news, Actions: Read and write; see SYNC.md), so the sync token can stay
+// limited to the private repo. Without one it tries the sync token.
 const fetchJob = { running: false, msg: "" };
 const siteRepo = () => location.hostname.endsWith(".github.io") ? (location.pathname.split("/").filter(Boolean)[0] || "personal-news") : "personal-news";
 async function fetchNow() {
-  if (fetchJob.running || !ghOn()) return;
+  if (fetchJob.running || !fetchKey()) return;
   const btn = document.getElementById("fetchNow"), c = gh.cfg;
   const api = `https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(siteRepo())}/actions`;
-  const hdr = { Authorization: `Bearer ${c.token}`, Accept: "application/vnd.github+json" };
+  const hdr = { Authorization: `Bearer ${fetchKey()}`, Accept: "application/vnd.github+json" };
   const say = m => { btn.textContent = m; };
-  fetchJob.running = true; fetchJob.msg = "";
+  fetchJob.running = true; fetchJob.msg = ""; renderUpdated();
   const started = Date.now();
+  let missed = 0;
   try {
     say("Starting…");
     const r = await fetch(`${api}/workflows/build.yml/dispatches`, { method: "POST", headers: hdr, body: JSON.stringify({ ref: "main" }) });
-    if (r.status === 403 || r.status === 404) throw new Error("Token needs Actions access (see SYNC.md)");
+    if (r.status === 403 || r.status === 404) throw new Error("Fetch now needs its own token: Read later → Sync…");
+    if (r.status === 401) throw new Error("Fetch now's token has expired: Read later → Sync…");
     if (!r.ok) throw new Error(`GitHub said ${r.status}`);
     let run = null;
     while (Date.now() - started < 10 * 60 * 1000) {
       await new Promise(res => setTimeout(res, 3000));
       const secs = Math.round((Date.now() - started) / 1000);
       say(`Fetching… ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`);
-      const j = await (await fetch(`${api}/workflows/build.yml/runs?event=workflow_dispatch&per_page=1`, { headers: hdr, cache: "no-store" })).json();
+      let j;
+      try { j = await (await fetch(`${api}/workflows/build.yml/runs?event=workflow_dispatch&per_page=1`, { headers: hdr, cache: "no-store" })).json(); missed = 0; }
+      catch (e) { if (++missed > 10) throw new Error("Lost the connection; the build carries on"); continue; }  // one dropped reply isn't a failure
       run = (j.workflow_runs || []).find(x => Date.parse(x.created_at) >= started - 60000);
-      if (run && run.status === "completed") break;
+      if (run && run.status === "completed" && run.conclusion !== "cancelled") break;  // cancelled = a newer build took its place
     }
     if (!run || run.status !== "completed") throw new Error("Still running; reload in a minute");
     if (run.conclusion !== "success") throw new Error("The build failed; try again later");
@@ -1058,12 +1369,13 @@ async function fetchNow() {
     say("Done, reloading…");
     location.reload();
   } catch (e) {
-    fetchJob.running = false; fetchJob.msg = e.message; say(e.message);
+    // The reason goes on the status line, where there's room for it.
+    fetchJob.running = false; fetchJob.msg = e.message; say("Fetch now"); renderUpdated();
   }
 }
 document.getElementById("fetchNow").onclick = fetchNow;
 function setSyncMsg(m) { state.syncMsg = m; const el = document.getElementById("syncMsg"); if (el) el.textContent = m; }
-const byId = id => DATA.clusters.find(c => c.id === id) || DATA.held.find(c => c.id === id) || Object.values(later).map(v => v.c).find(c => c.id === id);
+const byId = id => liveFor(id) || DATA.clusters.find(c => c.id === id) || DATA.held.find(c => c.id === id) || Object.values(later).map(v => v.c).find(c => c.id === id);
 
 document.addEventListener("click", e => {
   const tab = e.target.closest("[data-tab]");
@@ -1071,7 +1383,36 @@ document.addEventListener("click", e => {
   const rg = e.target.closest("[data-rng]");
   if (rg) { live.range = rg.dataset.rng; store.set("dashRange", live.range); swap("dMarkets", marketsHTML()); refreshChart(live.range); return; }
   const nv = e.target.closest("[data-dnews]");
-  if (nv) { state.dnews = nv.dataset.dnews; state.dmore = false; render(); return; }
+  if (nv) {
+    if (dnews() === "brief" && nv.dataset.dnews !== "brief") store.set("briefDone", theBrief()?.at || 0);
+    state.dnews = nv.dataset.dnews; state.dmore = false; render(); return; }
+  if (e.target.closest("#mbSay")) { listen(); return; }
+  if (e.target.closest("#mbDone")) {
+    const cs = briefCards(theBrief()).filter(c => !isRead(c));
+    markRead(cs.flatMap(c => c.links.map(l => l.id)), true); store.set("briefDone", theBrief().at); state.dnews = "brief"; render(); return;
+  }
+  const an = e.target.closest("[data-answer]");
+  if (an) {
+    answers[an.dataset.answer] = { u: Date.now() / 1000, yes: !!an.dataset.yes }; store.set("answers", answers); ghSoon(); render();
+    toast(an.dataset.yes ? "Noted. It takes effect with the next brief" : "Noted. It won't be suggested again"); return;
+  }
+  const fl = e.target.closest("[data-follow]");
+  if (fl) { const c = byId(fl.dataset.follow); follow(DATA.lines[c.line], c); return; }
+  const nm = e.target.closest("[data-naming]");
+  if (nm) { state.naming = state.naming === nm.dataset.naming ? null : nm.dataset.naming; render(); const i = document.querySelector(".card .naming input"); if (i) { i.focus(); i.select(); } return; }
+  const ln = e.target.closest("[data-line]");
+  if (ln) { follow(DATA.lines[ln.dataset.line], { line: ln.dataset.line, links: [] }); return; }
+  const td = e.target.closest("[data-thread]");
+  if (td) { openThread(td.dataset.thread); return; }
+  const ev = e.target.closest("[data-all]");
+  if (ev) { state.allEvents = ev.dataset.all; render(); return; }
+  const uf = e.target.closest("[data-unfollow]");
+  if (uf) { unfollow(uf.dataset.unfollow); return; }
+  if (e.target.closest("#fnSave")) {
+    fetchToken.own = document.getElementById("fnToken").value.trim(); store.set("fetchToken", fetchToken); fetchJob.msg = ""; render(); renderUpdated();
+    toast(fetchToken.own ? "Saved. Fetch now uses this token" : "Removed. Fetch now uses the sync token again"); return;
+  }
+  if (e.target.closest("#fresh")) { reloadPage(); return; }
   if (e.target.closest("#dMore")) { state.dmore = true; render(); return; }
   if (e.target.closest("#syncBtn")) { state.syncOpen = !state.syncOpen; state.syncMsg = ""; render(); return; }
   if (e.target.closest("#syncCopy")) {
@@ -1089,7 +1430,7 @@ document.addEventListener("click", e => {
     ghSync().then(() => { if (gh.err) { gh.cfg.token = ""; store.set("ghsync", gh.cfg); render(); } });
     return;
   }
-  if (e.target.closest("#ghNow")) { ghSync(); return; }
+  if (e.target.closest("#ghNow")) { ghSync(true); return; }
   if (e.target.closest("#ghOff")) {
     if (!confirm("Disconnect this device? Your reads stay here and in the repo; this device just stops syncing.")) return;
     gh.cfg.token = ""; store.set("ghsync", gh.cfg); gh.err = ""; render(); return;
@@ -1104,44 +1445,72 @@ document.addEventListener("click", e => {
   const sv = e.target.closest("[data-later]");
   if (sv) { toggleLater(byId(sv.dataset.later)); render(); return; }
   const tog = e.target.closest("[data-toggle]");
-  if (tog) { const c = byId(tog.dataset.toggle); markRead(c.links.map(l => l.id), !isRead(c)); render(); return; }
-  const link = e.target.closest("a[data-c]");
-  if (link) {
-    // Opening any link marks the whole story read; re-render after the new tab opens.
-    const c = byId(link.dataset.c);
-    markRead(c.links.map(l => l.id), true);
-    setTimeout(render, 300);
+  if (tog) {
+    const c = byId(tog.dataset.toggle), on = !isRead(c);
+    setStay(c, false); logClear(c, "one", on ? 1 : -1); markRead(c.links.map(l => l.id), on); render(); return;
   }
+  const link = e.target.closest("a[data-c]");
+  if (link) openStory(byId(link.dataset.c), link.getAttribute("href"));  // any link marks the whole story read
+});
+document.addEventListener("submit", e => {
+  const f = e.target.closest(".naming");
+  if (!f) return;
+  e.preventDefault(); document.activeElement?.blur();
+  follow(f.elements.t.value, f.dataset.from ? byId(f.dataset.from) : null);
 });
 document.addEventListener("auxclick", e => {
   const link = e.target.closest("a[data-c]");
-  if (link && e.button === 1) { markRead(byId(link.dataset.c).links.map(l => l.id), true); setTimeout(render, 300); }
+  if (link && e.button === 1) openStory(byId(link.dataset.c), link.getAttribute("href"));
 });
 document.getElementById("hideRead").onclick = () => { state.hideRead = !state.hideRead; store.set("hideRead", state.hideRead); render(); };
 document.getElementById("markAll").onclick = () => {
-  const list = clustersFor(state.tab);
-  if (!confirm(`Mark ${list.length} stories as read?`)) return;
+  const list = shownList().filter(c => !isRead(c));  // only what's on screen: a search narrows it
+  if (!list.length || !confirm(state.q ? `Mark the ${list.length} stories matching “${state.q}” as read?` : `Mark ${list.length} stories as read?`)) return;
+  list.forEach(c => logClear(c, "bulk"));
   markRead(list.flatMap(c => c.links.map(l => l.id)), true); render();
 };
 document.getElementById("q").oninput = e => { state.q = e.target.value.trim(); document.getElementById("main").innerHTML = renderList(); };
 
 // Header status: when feeds were last fetched, when Claude last reviewed, and (if set up) last GitHub sync.
 function renderUpdated() {
-  const fmt = t => new Date(t * 1000).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+  const fmt = t => new Date(t * 1000).toLocaleString(undefined, { ...(sameDay(t, Date.now() / 1000) ? {} : { weekday: "short" }), hour: "numeric", minute: "2-digit" });
   const parts = [`Fetched ${fmt(DATA.generated)}`];
   if (DATA.reviewed) parts.push(`Reviewed ${fmt(DATA.reviewed)}`);
   if (ghOn()) parts.push(gh.err ? "Sync error" : ghStatusText().replace(/\.$/, ""));
-  document.getElementById("updated").innerHTML = parts.map(p => `<span>${esc(p)}</span>`).join("");
+  // The spaces between the spans let the line wrap on a narrow phone.
+  document.getElementById("updated").innerHTML = parts.map(p => `<span>${esc(p)}</span>`).join(" ") + (fetchJob.msg ? ` <span class="long warn">${esc(fetchJob.msg)}</span>` : "");
 }
 renderUpdated();
-if (!["dash", "top", "later", "all", "promoted", "demoted", "held", "status", ...DATA.sections.map(s => s.id)].includes(state.tab)) state.tab = "top";
+if (!["dash", "top", "following", "later", "all", "promoted", "demoted", "held", "status", ...DATA.sections.map(s => s.id)].includes(state.tab)) state.tab = "top";
 if (state.tab === "top" && !topClusters().length) state.tab = "all";
 render();
 liveTick();
 setInterval(liveTick, 15000);
 // Pull other devices' changes on open and when you come back to the page; save pending changes when you leave.
 ghSync();
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" || gh.timer) ghSync(); if (document.visibilityState === "visible") liveTick(); });
+// A page left open goes stale. Coming back to it loads the new build if you're at the top of the
+// Dashboard; anywhere else it offers to, so your place isn't lost.
+const reloadPage = () => { try { sessionStorage.setItem("backTo", state.tab); } catch {} location.reload(); };
+async function checkVersion(mayReload) {
+  if (!location.protocol.startsWith("http")) return;
+  try {
+    const v = await (await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" })).json();
+    if (!(v.generated > DATA.generated + 60) || fetchJob.running) return;
+    const busy = state.naming || state.syncOpen || talking || ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
+    if (mayReload && state.tab === "dash" && scrollY < 200 && !busy) reloadPage();
+    else document.getElementById("fresh").hidden = false;
+  } catch {}
+}
+let leftAt = 0;
+setInterval(() => { if (document.visibilityState === "visible") checkVersion(false); }, 10 * 60000);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") { leftAt = Date.now(); markSeen(); if (gh.timer) ghSync(); return; }
+  const away = Date.now() - leftAt;
+  if (away > 5 * 60000 && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) render();
+  ghSync(); liveTick();
+  if (away > 60000) checkVersion(true);
+});
+document.documentElement.dataset.ready = "1";  // tests/page_check.py waits for this
 </script>
 </body>
 </html>

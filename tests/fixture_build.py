@@ -1,18 +1,12 @@
 #!/usr/bin/env python3
-"""Offline smoke test: run the full build against made-up feeds.
+"""Offline smoke test: run the full build against made-up feeds and check the result.
 
     python3 tests/fixture_build.py [out_dir]
 
 No network needed. Feeds not listed below simply "fail" (expected). Without
 network the similarity model can't download, so merging falls back to TF-IDF
-and a few merges look odd; that's expected here, not a bug. It prints which
-stories were shown and which were held back, and why. Expected: the Fed card
-leads with Axios (Axios, NYT, WaPo); the Axios-only mower story and Semafor's
-Skubal link (no NYT/WaPo on that card) are skipped entirely. Also expected: Tamagotchi,
-the puppy story, MLB rumors, the Padres analysis and the GM Authority
-clickbait are held; the Petriello piece, the "Inside the Skubal deal"
-feature, WaPo's The 7 story, NYT front-page stories and the GM stock story
-are shown.
+and a few merges look odd; that's expected here, not a bug. Exits with an error
+if a story that should show doesn't, or the other way round (see the end).
 """
 import email.utils
 import json
@@ -69,6 +63,7 @@ FEEDS = {
    ("Buick Envista Discount, Lease, Finance Deals For November 2026","https://gmauthority.com/blog/b/","x","",11),
    ("GM Adds New Chevrolet Pickup Experience Drive Events In Argentina","https://gmauthority.com/blog/c/","x","",12),
    ("GM Stock Value Plummets 8 Percent During Week Of November 16th","https://gmauthority.com/blog/d/","x","",9),
+   ("Odd headline with &amp;lt;!--&amp;lt;script&amp;gt; in it: GM recalls trucks","https://gmauthority.com/blog/f/","x","",9),
    ("Chevy Trax Gets New Seat Fabric Option For 2027 Model Year","https://gmauthority.com/blog/e/","x","",9),
  ]),
 }
@@ -83,6 +78,33 @@ import dashboard  # noqa: E402
 dashboard.build_dashboard = lambda *a, **k: json.loads((ROOT / "tests" / "dash_sample.json").read_text())
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp())
 build.build(ROOT / "sources.yaml", out, None)
-d = json.loads(re.search(r"const DATA = (.*?);\n", (out/"index.html").read_text()).group(1))
+html = (out / "index.html").read_text()
+d = json.loads(re.search(r"const DATA = (.*?);\n", html).group(1))
 print("\nSHOWN:"); [print(f"  {c['signal'] or '':15s} {[l['outlet'] for l in c['links']]} {c['title'][:70]}") for c in d["clusters"]]
 print("HELD:"); [print(f"  {c['reason']:32s} [{c['links'][0]['outlet']}] {c['title'][:70]}") for c in d["held"]]
+
+shown = {c["title"]: c for c in d["clusters"]}
+everything = json.dumps(d["clusters"] + d["held"])
+bad = []
+def check(ok, what):
+    if not ok:
+        bad.append(what)
+def is_shown(words): return any(words in t for t in shown)
+def is_held(words): return any(words in c["title"] for c in d["held"])
+fed = next((c for c in d["clusters"] if "Fed" in c["title"]), None)
+check(fed and [l["outlet"] for l in fed["links"]] == ["Axios", "NYT", "WaPo"], "the Fed card should link Axios, NYT, WaPo in that order")
+check(fed and fed["title"].startswith("Fed Holds Interest Rates Steady, Signals"), "the Fed card should carry NYT's headline, not Axios's")
+check(fed and fed["url"].startswith("https://www.nytimes.com/"), "the Fed headline should open NYT's story")
+check(fed and fed["outlets"] == 2, "Axios shouldn't count as an outlet")
+check("lawn mowers" not in everything, "a story only Axios has should be skipped")
+check("semafor.com" not in everything, "Semafor shouldn't join a card without NYT or WaPo")
+for w in ("Army Rejected", "Man convicted", "nearly identical stats", "Inside the Skubal deal", "GM Stock Value"):
+    check(is_shown(w), f"should be shown: {w}")
+for w in ("Tamagotchis", "stray puppy", "Might LA deal", "Hot Stove Rumors", "infield defense", "Which One Would You Buy", "Buick Envista Discount"):
+    check(is_held(w), f"should be held back: {w}")
+page_json = html[html.index("const DATA = "):html.index(";\n", html.index("const DATA = "))]
+check("<" not in page_json, "no raw < may reach the page's data (a headline could break the page)")
+json.loads((out / "version.json").read_text())
+if bad:
+    sys.exit("\nFAILED:\n  " + "\n  ".join(bad))
+print("\nAll checks passed.")

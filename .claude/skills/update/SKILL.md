@@ -9,7 +9,7 @@ The reader wants the page current: the latest news, with the editor pass applied
 
 1. **Sync.** `git pull --ff-only origin main`
 
-2. **Rebuild with fresh feeds.** News sites are blocked from cloud sessions, so the build has to run on GitHub Actions:
+2. **Rebuild with fresh feeds.** Most news sites are blocked from cloud sessions, so the build has to run on GitHub Actions:
    ```bash
    gh workflow run build.yml -R sbrown70/personal-news --ref main
    ```

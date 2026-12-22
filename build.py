@@ -45,6 +45,20 @@ class _Stripper(HTMLParser):
         super().__init__()
         self.parts: list[str] = []
 
+    # Tags that sit inside a word or sentence ("<b>U.S.</b>'s"): no space around them. Any other tag is a break.
+    INLINE = {"a", "abbr", "b", "bdi", "cite", "code", "em", "font", "i", "mark", "q", "s", "small", "span",
+              "strong", "sub", "sup", "u"}
+
+    def _gap(self, tag):
+        if tag not in self.INLINE:
+            self.parts.append(" ")
+
+    def handle_starttag(self, tag, attrs):
+        self._gap(tag)
+
+    def handle_endtag(self, tag):
+        self._gap(tag)
+
     def handle_data(self, data):
         self.parts.append(data)
 
@@ -55,7 +69,7 @@ def strip_html(text: str) -> str:
     s = _Stripper()
     try:
         s.feed(text)
-        out = " ".join(s.parts)
+        out = "".join(s.parts)
     except Exception:
         out = re.sub(r"<[^>]+>", " ", text)
     out = html.unescape(out)
@@ -69,7 +83,7 @@ def truncate(text: str, n: int = 300) -> str:
     return cut.rstrip(",;:.") + "…"
 
 
-TRACKING_PARAMS = re.compile(r"^(utm_|smid|smtyp|ref|cmpid|partner|emc|itid|fbclid|gclid|mc_)", re.I)
+TRACKING_PARAMS = re.compile(r"^(utm_.*|mc_.*|(smid|smtyp|ref|ref_src|cmpid|partner|emc|itid|fbclid|gclid)$)", re.I)
 
 
 def normalize_url(url: str) -> str:
@@ -95,8 +109,8 @@ def http_get(url: str, timeout: int = 25) -> requests.Response:
     return requests.get(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"}, timeout=timeout)
 
 
-def parse_feed(url: str):
-    resp = http_get(url)
+def parse_feed(url: str, timeout: int = 25):
+    resp = http_get(url, timeout=timeout)
     resp.raise_for_status()
     feed = feedparser.parse(resp.content)
     if not feed.entries:
@@ -136,10 +150,11 @@ def fetch_source(src: dict) -> dict:
 def _fetch_source(src: dict) -> dict:
     errors = []
     candidates = list(src.get("urls", []))
+    wait = src.get("timeout", 25)
     feed = used = None
     for url in candidates:
         try:
-            feed, used = parse_feed(url), url
+            feed, used = parse_feed(url, wait), url
             break
         except Exception as ex:  # noqa: BLE001
             errors.append(f"{url}: {ex}")
@@ -164,7 +179,7 @@ def _fetch_source(src: dict) -> dict:
     for rank, e in enumerate(feed.entries):
         link = e.get("link") or ""
         title = strip_html(e.get("title", ""))
-        if not link or not title:
+        if not title or not re.match(r"https?://", link, re.I):
             continue
         summary = strip_html(e.get("summary", "") or e.get("description", ""))
         if src.get("google_news"):
@@ -184,7 +199,8 @@ def _fetch_source(src: dict) -> dict:
             "author": e.get("author", "") or "",
             "rank": rank,  # position in the feed; on NYT's home-page feed this is editors' placement
         })
-    return {"ok": True, "url": used, "entries": entries, "errors": errors}
+    return {"ok": True, "url": used, "entries": entries, "errors": errors,
+            "backup": bool(candidates) and used != candidates[0]}
 
 
 # ---------------------------------------------------------------- filtering
@@ -500,24 +516,69 @@ def _debug_pairs(items, sim, outlets, threshold):
 
 # ---------------------------------------------------------------- state
 
-def load_previous(path: str | None) -> list[dict]:
-    if not path:
-        return []
-    try:
-        if path.startswith("http"):
-            r = http_get(path)
-            if r.status_code != 200:
-                log(f"   no previous state at {path} (HTTP {r.status_code})")
-                return []
-            data = r.json()
-        else:
-            data = json.loads(Path(path).read_text())
-        items = data.get("items", [])
-        log(f"   loaded {len(items)} items from previous build")
-        return items
-    except Exception as ex:  # noqa: BLE001
-        log(f"   could not load previous state: {ex}")
-        return []
+class LostHistory(Exception):
+    """The last build's stories couldn't be loaded. Publishing without them would wipe the page's
+    older stories, so the build stops instead and the page that's already up stays."""
+
+
+def load_previous(path: str | None) -> dict:
+    """The last build's items.json: {"items": [...], "health": {...}}. Raises LostHistory if it
+    should be there but can't be read (START_FRESH=1 skips that check, for a first build)."""
+    if not path or os.environ.get("START_FRESH") == "1":
+        return {"items": [], "health": {}}
+    problem = ""
+    for attempt in range(4):
+        if attempt:
+            time.sleep(RETRY_WAIT * attempt)
+        try:
+            if path.startswith("http"):
+                r = http_get(path + f"?t={int(time.time())}")
+                if r.status_code != 200:
+                    problem = f"HTTP {r.status_code}"
+                    log(f"   previous state: {problem} (try {attempt + 1})")
+                    continue
+                data = r.json()
+            else:
+                data = json.loads(Path(path).read_text())
+            items = [it for it in data.get("items", []) if it.get("id") and it.get("title") and it.get("url")
+                     and isinstance(it.get("time"), (int, float))]
+            log(f"   loaded {len(items)} items from previous build")
+            return {"items": items, "health": data.get("health") or {}}
+        except Exception as ex:  # noqa: BLE001
+            problem = str(ex)
+            log(f"   could not load previous state: {ex} (try {attempt + 1})")
+    raise LostHistory(f"could not load the last build's stories from {path}: {problem}")
+
+
+RETRY_WAIT = 10  # seconds; times the attempt number
+
+
+def source_health(src: dict, res: dict, kept: int, dropped: int, old: dict, now: float, retention: float) -> dict:
+    """What the Feeds tab says about a source beyond ok/failed: quiet, failing for a while, on its backup address."""
+    dates = [e["published"] for e in res["entries"] if e["published"] and e["published"] <= now + 3600]
+    newest = max(dates) if dates else (old.get("newest") if not res["ok"] else None)
+    h = {"entries": len(res["entries"]), "newest": newest,
+         "fails": 0 if res["ok"] else old.get("fails", 0) + 1,
+         "last_ok": now if res["ok"] else old.get("last_ok"),
+         "last_kept": now if kept else old.get("last_kept")}
+    note = ""
+    if not res["ok"]:
+        if h["fails"] > 1:
+            note = f"Failed {h['fails']} builds in a row" + (f"; last worked {_ago(now - h['last_ok']).replace(" old", " ago")}" if h["last_ok"] else "")
+    elif not res["entries"]:
+        note = "The feed loads but is empty"
+    elif newest and now - newest > max(14 * 86400, 1.5 * retention):
+        note = f"Quiet: newest post is {_ago(now - newest)}"
+    elif not kept and dropped and dropped >= len(res["entries"]):
+        note = f"All {dropped} posts filtered out by the rules"
+    elif res.get("backup"):
+        note = "Using a backup address"
+    return h | {"note": note}
+
+
+def _ago(secs: float) -> str:
+    d = secs / 86400
+    return f"{round(d)} days old" if d >= 2 else f"{round(secs / 3600)} hours old"
 
 
 # ---------------------------------------------------------------- main build
@@ -547,12 +608,15 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
     # The Dashboard tab's sports, weather and markets (dashboard.py) download alongside the feeds.
     side = ThreadPoolExecutor(max_workers=1)
     dash_job = side.submit(_dashboard, now)
+    previous_state = load_previous(previous)
+    old_items = {o["id"]: o for o in previous_state["items"]}
     with ThreadPoolExecutor(max_workers=12) as pool:
         results = list(pool.map(fetch_source, sources))
     log(f"   feeds took {time.monotonic() - t0:.1f}s; slowest: " + ", ".join(
         f"{s['name']} {r['secs']:.1f}s" for s, r in sorted(zip(sources, results), key=lambda x: -x[1]["secs"])[:4]))
 
     status = []
+    health: dict[str, dict] = {}
     filtered_log = []
     fresh: dict[str, dict] = {}
     seen_titles: set[tuple[str, str]] = set()  # (outlet, title): same story under two URLs
@@ -581,15 +645,18 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
             if tkey in seen_titles and iid not in fresh:
                 continue
             seen_titles.add(tkey)
-            t = e["published"] or now
-            if t > now + 3600:
-                t = now
+            t = e["published"]
+            if not t or t > now + 3600:
+                # Undated (or dated in the future): when we first saw it, not "now" again every build.
+                t = old_items[iid]["time"] if iid in old_items else now
             if expired(src, t):
                 continue
             front = e["rank"] < src.get("front_page_positions", 0)
             existing = fresh.get(iid)
             if existing and existing["priority"] <= src["priority"]:
                 existing["front_page"] = existing.get("front_page") or front
+                if front:
+                    existing["front_rank"] = min(existing.get("front_rank") or 99, e["rank"] + 1)
                 continue
             fresh[iid] = {
                 "id": iid,
@@ -603,6 +670,7 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
                 "time": t,
                 "author": e["author"],
                 "front_page": front or bool(existing and existing.get("front_page")),
+                "front_rank": e["rank"] + 1 if front else (existing or {}).get("front_rank"),
             }
             kept += 1
         status.append({
@@ -613,13 +681,16 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
             "filtered": dropped,
             "errors": res["errors"] if not res["ok"] else [],
         })
+        limit = (src.get("retention_hours") or 0) * 3600 or sec_ret.get(src["section"], default_ret * 3600)
+        health[src["name"]] = source_health(src, res, kept, dropped, previous_state["health"].get(src["name"], {}), now, limit)
+        status[-1] |= {k: health[src["name"]][k] for k in ("entries", "newest", "note")}
         flag = "ok " if res["ok"] else "ERR"
         log(f"  [{flag}] {src['name']}: {kept} kept, {dropped} filtered ({res['secs']:.1f}s)" + ("" if res["ok"] else f"  {res['errors']}"))
 
     # Merge with the previous build so stories persist after they fall out of a feed.
     merged: dict[str, dict] = {}
-    for old in load_previous(previous):
-        if old.get("id") and now - old.get("time", 0) <= max_ret:
+    for old in previous_state["items"]:
+        if now - old["time"] <= max_ret:
             merged[old["id"]] = old
     src_by_name = {s["name"]: s for s in sources}
     for iid, it in list(merged.items()):
@@ -637,9 +708,16 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
         prev = merged.get(iid)
         it["first_seen"] = prev.get("first_seen", now) if prev else now
         # Once a story has been on NYT's front page, remember it.
+        it["front_builds"] = (prev or {}).get("front_builds", 0) + (1 if it.get("front_rank") else 0)
+        ranks = [x for x in (it.get("front_rank"), (prev or {}).get("front_best")) if x]
+        it["front_best"] = min(ranks) if ranks else None
+        it.pop("front_rank", None)
         it["front_page"] = it.get("front_page") or bool(prev and prev.get("front_page"))
         merged[iid] = it
     all_items = sorted(merged.values(), key=lambda x: -x["time"])
+    # A sudden collapse means something broke (most feeds down, bad history), not a slow news day.
+    if len(old_items) >= 100 and len(all_items) < len(old_items) / 2 and os.environ.get("START_FRESH") != "1":
+        raise LostHistory(f"only {len(all_items)} stories, down from {len(old_items)} in the last build")
 
     held: list[dict] = []
     items = []
@@ -678,12 +756,14 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
         comp_skipped += len(comps) - len(keep_comps)
         if not core:
             continue
-        members = sorted(core + keep_comps, key=lambda x: (x["priority"], x["time"]))
         # The card goes in the section most of its links come from (ties: config order).
         sec_counts = Counter(m["section"] for m in core)
         section = min(sec_counts, key=lambda s: (-sec_counts[s], section_order.index(s) if s in section_order else 99))
-        card = _card(members, section, now)
+        card = _card(core, section, now, keep_comps)
         signals = [selector.pass_signal(m, src_by_name[m["source"]]) for m in core]
+        best = [m["front_best"] for m in core if m.get("front_best")]
+        if best:
+            card["front"] = {"best": min(best), "builds": max(m.get("front_builds", 0) for m in core)}
         # "gated" = only rule-gated sources, none by an allowed byline: open to Claude review.
         card["gated"] = all(src_by_name[m["source"]].get("gate") for m in core) and "byline" not in signals
         if len({m["outlet"] for m in core}) >= 2 or any(signals):
@@ -694,6 +774,7 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
             single_outlet_held += 1
     log(f"   companion links (Axios, Semafor): {comp_attached} added to NYT/WaPo stories, {comp_skipped} skipped")
     clusters, held = apply_review(clusters, held, review)
+    lines = storyline_names(clusters + held, ROOT / "review" / "storylines.json")
     clusters.sort(key=lambda c: -c["time"])
     held.sort(key=lambda c: -c["time"])
     emit_review_data(clusters, held, borderline, items, review, threshold, now)
@@ -725,6 +806,7 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
         "sections": cfg["sections"],
         "clusters": clusters,
         "held": held,
+        "lines": lines,  # running stories (slug -> name) that cards on the page belong to
         "status": status,
         "filtered": filtered_log,
         # Brief-format outlets: their link arriving later doesn't make a read story unread.
@@ -735,9 +817,9 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
     if dash is not None:
         page_data["dash"] = dash
     template = (ROOT / "templates" / "index.html").read_text()
-    payload = json.dumps(page_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    payload = json.dumps(page_data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     (out_dir / "index.html").write_text(template.replace("/*__DATA__*/null", payload))
-    (out_dir / "items.json").write_text(json.dumps({"generated": now, "items": all_items}, ensure_ascii=False))
+    (out_dir / "items.json").write_text(json.dumps({"generated": now, "items": all_items, "health": health}, ensure_ascii=False))
     (out_dir / ".nojekyll").write_text("")
     # Tiny file the page's Fetch now button polls to know the new build is live.
     (out_dir / "version.json").write_text(json.dumps({"generated": now}))
@@ -765,7 +847,7 @@ def _dashboard(now: float) -> dict | None:
 
 def load_review(path: Path) -> dict:
     """Claude's verdicts (decisions.json) plus the reader's corrections (overrides.json)."""
-    empty = {"reviewed": {}, "promote": {}, "demote": {}, "pairs": {}}
+    empty = {"reviewed": {}, "promote": {}, "demote": {}, "pairs": {}, "scores": {}, "lines": {}}
     out = dict(empty)
     try:
         data = json.loads(path.read_text())
@@ -803,10 +885,13 @@ def apply_review(clusters: list[dict], held: list[dict], review: dict) -> tuple[
     for c in held:
         k, h, p = first(c, keep), first(c, hide), first(c, promote)
         base = {key: v for key, v in c.items() if key != "reason"}
-        if k:
+        if p and h:
+            out_held.append(c | {"reason": f"Hidden by you: {hide[h]}", "review": "hidden by you", "review_why": hide[h]})
+            counts["hidden"] += 1
+        elif k:
             out_clusters.append(base | {"signal": "Your pick", "review": "kept by you", "review_why": keep[k]})
             counts["kept"] += 1
-        elif p and not h:
+        elif p:
             out_clusters.append(base | {"signal": "Claude pick", "review": "promoted", "review_why": promote[p].get("why", "")})
             counts["promoted"] += 1
         else:
@@ -825,9 +910,35 @@ def apply_review(clusters: list[dict], held: list[dict], review: dict) -> tuple[
             counts["kept"] += 1
         else:
             out_clusters.append(c)
+    for c in out_clusters + out_held:
+        ids = [l["id"] for l in c["links"]]
+        found = [review["scores"][i]["score"] for i in ids if i in review["scores"]]
+        if found:
+            c["score"] = max(found)
+        line = next((review["lines"][i]["line"] for i in ids if i in review["lines"]), None)
+        if line:
+            c["line"] = line
     log(f"   review applied: {counts['promoted']} promoted, {counts['demoted']} demoted, "
         f"{counts['kept']} kept by you, {counts['hidden']} hidden by you, {len(review['pairs'])} pair verdicts")
     return out_clusters, out_held
+
+
+def storyline_names(cards: list[dict], path: Path) -> dict:
+    """{slug: name} for the running stories on the page (review/storylines.json, written by the review)."""
+    try:
+        known = json.loads(path.read_text())
+    except FileNotFoundError:
+        known = {}
+    except Exception as ex:  # noqa: BLE001
+        log(f"!! could not read storylines.json: {ex}")
+        known = {}
+    used = {}
+    for c in cards:
+        if c.get("line") in known:
+            used[c["line"]] = known[c["line"]]["name"]
+        else:
+            c.pop("line", None)
+    return used
 
 
 def emit_review_data(clusters, held, borderline, items, review, threshold, now) -> None:
@@ -837,11 +948,17 @@ def emit_review_data(clusters, held, borderline, items, review, threshold, now) 
 
     seen = review["reviewed"]
 
-    def fresh(c):
-        return c.get("gated") and not all(l["id"] in seen for l in c["links"])
+    def known(link_id, status):
+        # A story is settled once reviewed in its current place. If a second outlet moves it from
+        # Held back to the page, it comes back for a score. (Entries from before scoring have no place.)
+        v = seen.get(link_id)
+        return bool(v) and (not isinstance(v, dict) or v.get("as") == status)
+
+    def fresh(c, status):
+        return not known(c["id"], status) or not all(l["id"] in seen for l in c["links"])
 
     def brief(c):
-        return {
+        out = {
             "ids": [l["id"] for l in c["links"]],
             "title": c["title"],
             "summary": c["summary"][:240],
@@ -849,11 +966,31 @@ def emit_review_data(clusters, held, borderline, items, review, threshold, now) 
             "section": c["section"],
             "age_hours": round((now - c["time"]) / 3600, 1),
         }
+        for k in ("line", "score"):
+            if c.get(k):
+                out[k] = c[k]
+        if c.get("front"):
+            out["nyt_front_page"] = f"best position {c['front']['best']}, there for {c['front']['builds']} builds"
+        return out
 
+    day = [c for c in clusters if now - c.get("first_seen", 0) < 86400]
+    news = [c for c in day if c["section"] == "news" and c.get("gated")]
     data = {
         "generated": now,
-        "held": [brief(c) | {"reason": c.get("reason", "")} for c in held if fresh(c)],
-        "shown": [brief(c) | {"signal": c.get("signal", "")} for c in clusters if fresh(c)],
+        # How full the page is right now, so the reviewer can weigh one more story against it.
+        "page": {
+            "news_stories_new_in_24h": len(news), "news_target_per_day": "10-15",
+            "of_those_promoted_by_claude": sum(c.get("review") == "promoted" for c in news),
+            "of_those_scored_3_or_4": sum(c.get("score", 0) >= 3 for c in news),
+            "all_cards_on_page": len(clusters),
+            "current_top": [{"title": c["title"], "score": c.get("score")} for c in
+                            sorted((c for c in clusters if c.get("score", 0) >= 3 and now - c["time"] < 36 * 3600),
+                                   key=lambda c: (-c["score"], -c["time"]))[:12]],
+        },
+        "held": [brief(c) | {"reason": c.get("reason", "")} for c in held if c.get("gated") and fresh(c, "held")],
+        "shown": [brief(c) | {"signal": c.get("signal", "")} for c in clusters if c.get("gated") and fresh(c, "shown")],
+        # Sources the reader chose in full: never demoted, but a score and a storyline still help.
+        "chosen": [brief(c) for c in clusters if not c.get("gated") and fresh(c, "shown") and now - c["time"] < 3 * 86400],
         "pairs": [
             {
                 "a": items[i]["id"], "a_outlet": items[i]["outlet"], "a_title": items[i]["title"],
@@ -863,7 +1000,8 @@ def emit_review_data(clusters, held, borderline, items, review, threshold, now) 
             for i, j, v in borderline
         ],
     }
-    log(f"   for review: {len(data['held'])} held, {len(data['shown'])} shown, {len(data['pairs'])} borderline pairs")
+    log(f"   for review: {len(data['held'])} held, {len(data['shown'])} shown, {len(data['chosen'])} from chosen sources, "
+        f"{len(data['pairs'])} borderline pairs; page: {data['page']['news_stories_new_in_24h']} news stories in 24h")
     blob = base64.b64encode(gzip.compress(json.dumps(data, ensure_ascii=False).encode())).decode()
     print("REVIEWDATA:" + blob, flush=True)
 
@@ -886,13 +1024,19 @@ def emit_card_index(clusters: list[dict], held: list[dict]) -> None:
     print("CARDINDEX:" + blob, flush=True)
 
 
-def _card(members: list[dict], section: str, now: float) -> dict:
-    """One card on the page: a story and every outlet's link to it."""
+def _card(members: list[dict], section: str, now: float, companions: list[dict] | None = None) -> dict:
+    """One card on the page: a story and every outlet's link to it.
+
+    `companions` (Axios, Semafor) put their link first, for a quick read, but the headline, summary and
+    outlet count come from the outlets that reported the story.
+    """
     lead = members[0]
     summary = lead["summary"] or next((m["summary"] for m in members if m["summary"]), "")
+    everyone = sorted(members + (companions or []), key=lambda x: (x["priority"], x["time"]))
     return {
         "id": lead["id"],
         "title": lead["title"],
+        "url": lead["url"],
         "summary": truncate(summary, 300),
         "section": section,
         "time": max(m["time"] for m in members),
@@ -901,7 +1045,7 @@ def _card(members: list[dict], section: str, now: float) -> dict:
         "outlets": len({m["outlet"] for m in members}),
         "links": [
             {"id": m["id"], "url": m["url"], "outlet": m["outlet"], "title": m["title"], "time": m["time"]}
-            for m in sorted(members, key=lambda x: (x["priority"], x["time"]))
+            for m in everyone
         ],
     }
 
@@ -913,7 +1057,13 @@ def main():
     ap.add_argument("--previous", default=os.environ.get("PREVIOUS_STATE"),
                     help="URL or path of the last build's items.json, so stories persist between runs")
     args = ap.parse_args()
-    build(Path(args.config), Path(args.out), args.previous)
+    try:
+        build(Path(args.config), Path(args.out), args.previous)
+    except LostHistory as ex:
+        # ::error:: shows on the run's summary page. Nothing is published; the current page stays up.
+        print(f"::error::Build stopped to protect the page: {ex}. The page already online stays as it is. "
+              "To rebuild from nothing on purpose, run this workflow with start_fresh ticked.", flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
