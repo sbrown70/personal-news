@@ -197,7 +197,7 @@ def _fetch_source(src: dict) -> dict:
             "published": entry_time(e),
             "tags": tags,
             "author": e.get("author", "") or "",
-            "via": (e.get("source") or {}).get("title", ""),  # Google News: the outlet behind the link
+            "via": strip_html((e.get("source") or {}).get("title", "")),  # Google News: the outlet behind the link
             "rank": rank,  # position in the feed; on NYT's home-page feed this is editors' placement
         })
     return {"ok": True, "url": used, "entries": entries, "errors": errors,
@@ -815,7 +815,7 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
         "companions": sorted({s["outlet"] for s in sources if s.get("companion_of")}),
     }
     dash = dash_job.result()
-    cooler = _cooler_topics(cooler_job.result(), threshold, cfg)
+    cooler = _cooler_topics(cooler_job.result(), clusters, threshold, cfg)
     side.shutdown()
     if cooler:
         status += cooler.pop("status")
@@ -872,7 +872,7 @@ def _cooler(now: float) -> dict | None:
         return None
 
 
-def _cooler_topics(data: dict | None, threshold: float, cfg: dict) -> dict | None:
+def _cooler_topics(data: dict | None, cards: list[dict], threshold: float, cfg: dict) -> dict | None:
     """Merge the local stories several outlets covered. Kept apart from the news: no gate, no review."""
     if not data:
         return None
@@ -880,7 +880,7 @@ def _cooler_topics(data: dict | None, threshold: float, cfg: dict) -> dict | Non
         import watercooler
         method = getattr(embed, "method", "n/a")
         watercooler.local_topics(data, lambda items: cluster(
-            items, threshold, cfg.get("merge_window_hours", 48), cfg.get("lexical_weight", 0.3), quiet=True)[0])
+            items, threshold, cfg.get("merge_window_hours", 48), cfg.get("lexical_weight", 0.3), quiet=True)[0], cards)
         embed.method = method
         return data
     except Exception as ex:  # noqa: BLE001

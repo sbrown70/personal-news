@@ -124,8 +124,8 @@ def team_news(league: dict, tid: str, now: float) -> list[dict]:
         about = {str(c.get("teamId")) for c in a.get("categories") or [] if c.get("type") == "team" and c.get("teamId")}
         t, url = _ts(a.get("published")), (((a.get("links") or {}).get("web") or {}).get("href") or "")
         if tid in about and len(about) <= 2 and t and now - t < 6 * 86400 and url.startswith("https://"):
-            out.append({"title": a.get("headline") or "", "url": url, "outlet": "ESPN", "time": t})
-    return sorted(out, key=lambda x: -x["time"])[:3]
+            out.append({"title": a.get("headline") or "", "url": url, "outlet": "ESPN", "time": t, "summary": a.get("description") or ""})
+    return out
 
 
 def teams(cfg: dict, now: float) -> list[dict]:
@@ -151,6 +151,7 @@ def local_items(cfg: dict, now: float, fetch_source, item_id) -> tuple[list[dict
     """(stories, one status row per feed for the Feeds tab)."""
     loc, names = cfg["local"], cfg.get("outlet_names") or {}
     drop, tags = _rx(loc.get("drop_titles")), {t.lower() for t in loc.get("drop_tags") or []}
+    sport_drop, copies = _rx(cfg["sports"].get("drop_titles")), _rx([f"^{re.escape(o)}" for o in loc.get("drop_outlets") or []])
     with ThreadPoolExecutor(8) as ex:
         got = list(ex.map(fetch_source, cfg["feeds"]))
     items, seen, status = [], set(), []
@@ -160,14 +161,17 @@ def local_items(cfg: dict, now: float, fetch_source, item_id) -> tuple[list[dict
             outlet = names.get(e.get("via") or "", e.get("via")) if src.get("google_news") else src["outlet"]
             outlet = outlet or src["outlet"]
             t, key = e["published"], (outlet, e["title"].lower())
-            if not t or t > now + 3600 or now - t > loc["hours"] * 3600 or key in seen:
+            hours = cfg["sports"]["news_hours"] if src.get("sports") else loc["hours"]
+            if not t or t > now + 3600 or now - t > hours * 3600 or key in seen or (copies and copies.search(outlet)):
+                continue
+            if src.get("sports") and sport_drop and sport_drop.search(e["title"]):
                 continue
             if (drop and drop.search(e["title"])) or tags & {x.lower() for x in e["tags"]}:
                 continue
             seen.add(key)
             kept += 1
             items.append({"id": item_id(e["url"]), "title": e["title"], "summary": e["summary"], "url": e["url"],
-                          "outlet": outlet, "time": t, "tags": e["tags"]})
+                          "outlet": outlet, "time": t, "tags": e["tags"], "sports": bool(src.get("sports"))})
         dates = [e["published"] for e in res["entries"] if e["published"]]
         status.append({"name": f"Water cooler: {src['name']}", "ok": res["ok"], "url": res["url"], "kept": kept,
                        "filtered": 0, "errors": [] if res["ok"] else res["errors"], "entries": len(res["entries"]),
@@ -176,26 +180,46 @@ def local_items(cfg: dict, now: float, fetch_source, item_id) -> tuple[list[dict
     return items, status
 
 
-def local_topics(cooler: dict, group) -> None:
-    """Sort the local stories into talked about, nearby and things to do, and hand team headlines
-    to their teams. `group(items)` returns lists of indexes: the stories that are the same."""
+def local_topics(cooler: dict, group, page_cards: list[dict] = ()) -> None:
+    """Sort the stories into talked about, nearby, things to do and team headlines.
+    `group(items)` returns lists of indexes: the stories that are the same. `page_cards` are the
+    stories on the rest of the page, for the ones about our teams (baseball, mostly)."""
     cfg, items = cooler.pop("_cfg"), cooler.pop("_items")
-    loc = cfg["local"]
+    loc, sp, teams = cfg["local"], cfg["sports"], cooler.get("teams") or []
     routine, todo = _rx(loc.get("routine_titles")), _rx(loc.get("to_do_titles"))
     closest, towns = _names(loc["closest"]), _names([*loc["closest"], *loc["towns"]])
-    owners = [(t, _names(c["words"])) for c in cfg["sports"]["teams"] if c.get("words")
-              for t in cooler.get("teams") or [] if (t["league"], t["espn"]) == (c["league"], str(c["espn"]))]
-    talked, nearby, to_do = [], [], []
+    college, sport_drop = re.compile(sp["college_titles"]), _rx(sp.get("drop_titles"))
+    owners = [(t, _names(c["words"])) for c in sp["teams"] if c.get("words")
+              for t in teams if (t["league"], t["espn"]) == (c["league"], str(c["espn"]))]
+    now = cooler["at"]
+    for k, t in enumerate(teams):
+        items += [n | {"tags": [], "sports": True, "team": k} for n in t.pop("news", [])
+                  if not (sport_drop and sport_drop.search(n["title"]))]
+    for c in page_cards:
+        if now - c["time"] < sp["news_hours"] * 3600 and any(rx.search(c["title"]) for _, rx in owners):
+            outlet = next((l["outlet"] for l in c["links"] if l["url"] == c["url"]), c["links"][0]["outlet"])
+            items.append({"title": c["title"], "summary": c["summary"], "url": c["url"], "outlet": outlet,
+                          "time": c["time"], "tags": [], "sports": True})
+    talked, nearby, to_do, campus = [], [], [], []
     for g in group(items) if items else []:
         ms = sorted((items[i] for i in g), key=lambda m: m["time"])
         links = list({m["outlet"]: m for m in ms}.values())  # one link per outlet, its newest story
         lead = max(ms, key=lambda m: (bool(m["summary"]), m["time"]))
+        links.sort(key=lambda m: m is not lead)
         c = {"title": lead["title"], "url": lead["url"], "summary": lead["summary"][:200], "time": ms[-1]["time"],
              "links": [{"outlet": m["outlet"], "url": m["url"]} for m in links]}
         titles = " | ".join(m["title"] for m in ms)
-        owner = next((t for t, rx in owners if rx.search(titles)), None)
+        tagged = next((m["team"] for m in ms if "team" in m), None)
+        # Two teams in one headline ("Tigers, Red Wings help..."): it's about neither in particular.
+        named = [t for t, rx in owners if rx.search(titles)]
+        owner = teams[tagged] if tagged is not None else named[0] if len(named) == 1 else None
         if owner is not None:
-            owner.setdefault("news", []).append({"title": c["title"], "url": c["url"], "outlet": lead["outlet"], "time": c["time"]})
+            owner.setdefault("news", []).append(c)
+            continue
+        if college.search(titles):
+            campus.append(c)
+            continue
+        if named or all(m.get("sports") for m in ms):
             continue
         if routine and routine.search(titles) and len(links) < loc["routine_needs"]:
             continue
@@ -208,15 +232,14 @@ def local_topics(cooler: dict, group) -> None:
             talked.append(c)
         elif hit:
             nearby.append(c | {"_near": bool(closest.search(where))})
-    talked.sort(key=lambda c: (-len(c["links"]), -c["time"]))
+    biggest = lambda c: (-len(c["links"]), -c["time"])  # noqa: E731
+    for t in teams:
+        t["news"] = sorted(t.get("news") or [], key=biggest)[:3]
     nearby.sort(key=lambda c: (not c.pop("_near"), -c["time"]))
-    to_do.sort(key=lambda c: (-len(c["links"]), -c["time"]))
-    cooler["local"] = {"talked": talked[: loc["talked_about"]], "nearby": nearby[: loc["nearby"]], "to_do": to_do[: loc["to_do"]]}
-    for t in cooler.get("teams") or []:
-        if t.get("news"):
-            # ESPN's stories first, then local ones to fill up to three.
-            t["news"] = sorted(t["news"], key=lambda n: (n["outlet"] != "ESPN", -n["time"]))[:3]
-    log(f"local: {len(items)} stories -> {len(talked)} talked about, {len(nearby)} nearby, {len(to_do)} to do")
+    cooler["local"] = {"talked": sorted(talked, key=biggest)[: loc["talked_about"]], "nearby": nearby[: loc["nearby"]],
+                       "to_do": sorted(to_do, key=biggest)[: loc["to_do"]]}
+    cooler["campus"] = sorted(campus, key=biggest)[: sp["college_news"]]
+    log(f"local: {len(items)} stories -> {len(talked)} talked about, {len(nearby)} nearby, {len(to_do)} to do, {len(campus)} college")
 
 
 # ---------------------------------------------------------------- all
@@ -236,7 +259,7 @@ def gather(path: Path, now: float, fetch_source, item_id) -> dict:
             f"last={last and (last['res'] + ' ' + last['opp_name'])} next={t['next'] and t['next']['opp_name']} "
             f"{'in season' if t['in_season'] else 'off'} news={len(t.get('news', []))}")
     log(f"{len(out['trends'])} searches, warnings: {[a['event'] for a in out['alerts']]}")
-    return out | {"status": status, "_cfg": cfg, "_items": items}
+    return out | {"at": now, "status": status, "_cfg": cfg, "_items": items}
 
 
 if __name__ == "__main__":

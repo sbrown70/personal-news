@@ -8,7 +8,7 @@
 #   outlet        name shown on the link; two outlets on one story make it a "talked about" story
 #   exclude_titles, google_news, min_title_words, urls: as in sources.yaml
 # The Detroit News, Free Press, Oakland Press and Hometown Life refuse automated readers, so they
-# only appear when Google News' Detroit page lists them.
+# come in through Google News searches.
 feeds:
   - {name: WDIV local,       outlet: WDIV Local 4,    urls: ["https://www.clickondetroit.com/arc/outboundfeeds/rss/category/news/local/?outputType=xml"]}
   - {name: WXYZ local,       outlet: WXYZ 7,          urls: ["https://www.wxyz.com/news/local-news.rss"]}
@@ -17,8 +17,18 @@ feeds:
   - {name: C&G Newspapers,   outlet: C&G Newspapers,  urls: ["https://www.candgnews.com/feed"]}
   - {name: Michigan Public,  outlet: Michigan Public, urls: ["https://www.michiganpublic.org/news.rss"]}
   - {name: Metro Times,      outlet: Metro Times,     urls: ["https://www.metrotimes.com/feed/"]}
-  - {name: Google News Detroit, outlet: Google News, google_news: true,
-     urls: ["https://news.google.com/rss/headlines/section/geo/Detroit?hl=en-US&gl=US&ceid=US:en"]}
+  # Google News searches: links go through news.google.com, which forwards to the article.
+  - {name: Detroit News (via Google News), outlet: The Detroit News, google_news: true,
+     urls: ["https://news.google.com/rss/search?q=site:detroitnews.com/story/news+when:2d&hl=en-US&gl=US&ceid=US:en"]}
+  - {name: Free Press (via Google News), outlet: Detroit Free Press, google_news: true,
+     urls: ["https://news.google.com/rss/search?q=site:freep.com/story/news+when:2d&hl=en-US&gl=US&ceid=US:en"]}
+  - {name: Oakland County (Google News), outlet: Google News, google_news: true,
+     urls: ["https://news.google.com/rss/search?q=%22Oakland+County%22+Michigan+when:2d&hl=en-US&gl=US&ceid=US:en"]}
+  # Sports pages of the same stations. sports: true = used only for headlines about our teams.
+  - {name: CBS Detroit sports, outlet: CBS Detroit,  sports: true, urls: ["https://www.cbsnews.com/detroit/latest/rss/sports"]}
+  - {name: WDIV sports,        outlet: WDIV Local 4, sports: true, urls: ["https://www.clickondetroit.com/arc/outboundfeeds/rss/category/sports/?outputType=xml"]}
+  - {name: WXYZ sports,        outlet: WXYZ 7,       sports: true, urls: ["https://www.wxyz.com/sports.rss"]}
+  - {name: Fox 2 sports,       outlet: Fox 2,        sports: true, urls: ["https://www.fox2detroit.com/rss/category/sports"]}
 
 # Google News names the paper behind each story; these are the ones we also read directly.
 outlet_names:
@@ -32,7 +42,7 @@ outlet_names:
 
 local:
   hours: 48            # how far back to look
-  talked_about: 5      # stories two or more outlets have, most outlets first
+  talked_about: 6      # stories two or more outlets have, most outlets first
   nearby: 5            # one-outlet stories that name an Oakland County community
   to_do: 4             # events, openings and closings
   # Communities that count as nearby. `closest` ones are listed first.
@@ -61,7 +71,9 @@ local:
     - "\\b\\d+, .+ \\d+$"            # "Detroit 127, Oklahoma City 117"
     - "\\bjob openings?\\b|^Hiring:"
     - "\\b(lottery|horoscope|obituar(y|ies))\\b"
+    - "\\bchild (porn\\w*|sex\\w*)"
   drop_tags: [Business Corner, infocus]
+  drop_outlets: [NewsBreak, FanDuel, MSN]     # copies of other outlets' stories
 
 # What people are searching for, from Google Trends: Michigan first, then the country.
 trends:
@@ -69,7 +81,8 @@ trends:
   urls:
     - {place: Michigan, url: "https://trends.google.com/trending/rss?geo=US-MI"}
     - {place: U.S.,     url: "https://trends.google.com/trending/rss?geo=US"}
-  drop: ["\\bvs?\\.?\\b", "\\bscores?\\b"]     # one-off game searches; our own teams have their panel
+  # One-off game searches (our own teams have their panel) and searches that say nothing.
+  drop: ["\\bvs?\\.?\\b", "\\bscores?\\b", "\\b(football|basketball|baseball|hockey|soccer)$", "\\b(news|weather|near me)\\b"]
 
 # National Weather Service warnings for the weather spot in dashboard.yaml.
 alerts: true
@@ -80,7 +93,7 @@ sports:
   # those bars are higher.
   leagues:
     - {id: nfl,   path: football/nfl,                          good: .6,  bad: .4}
-    - {id: mlb,   path: baseball/mlb,                          good: .55, bad: .46}
+    - {id: mlb,   path: baseball/mlb,                          good: .55, bad: .475}
     - {id: nba,   path: basketball/nba,                        good: .57, bad: .43}
     - {id: nhl,   path: hockey/nhl,                            good: .59, bad: .5}
     - {id: cfb,   path: football/college-football,             name: football,            good: .65, bad: .42}
@@ -89,6 +102,11 @@ sports:
     - {id: mhoc,  path: hockey/mens-college-hockey,            name: hockey,              good: .6,  bad: .45}
     - {id: pwhl,  path: hockey/pwhl,                           name: "women’s hockey",    good: .57, bad: .43}
     - {id: usl,   path: soccer/usa.usl.1,                      name: soccer,              good: .55, bad: .42}
+  # Headlines about the teams: ESPN's, the sports feeds above, and any already on the page.
+  news_hours: 96
+  college_news: 5
+  college_titles: "\\b(Wolverines|Spartans|Golden Grizzlies|Michigan State|(U-M|Michigan)( men[’']s| women[’']s| sophomore| freshman| former)? (football|basketball|hockey|quarterback|QB|coach|players?))\\b"
+  drop_titles: ["Game Highlights", "^(Watch|How to watch)\\b", "\\(Full\\)$", "\\bpicks$", "\\bpress conference\\b", "\\b(odds|power rankings|caroling)\\b", "\\b(WWE|bobblehead) Night\\b"]
   # major: true gets a full write-up with headlines; the rest are sorted into good, in between and struggling.
   # words: a local headline with one of these belongs to the team, not to the local stories.
   teams:
