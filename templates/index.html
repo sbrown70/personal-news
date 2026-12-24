@@ -1276,7 +1276,7 @@ function coolQuick() {
   const ts = COOL.teams || [], t0 = Date.now() / 1000, majors = ts.filter(t => t.major), others = ts.filter(t => !t.major && t.in_season);
   const rows = [], add = (k, html) => html && rows.push(`<li><span class="k">${k}</span><span>${html}</span></li>`);
   add("The big story", topClusters().slice(0, 2).map(c => `<a href="${esc(c.url || c.links[0].url)}" target="_blank" rel="noopener" data-c="${c.id}">${esc(c.title)}</a>`).join("<br>"));
-  const l = COOL.local || {}, loc = [...(l.talked || []), ...(l.nearby || [])].slice(0, 2);
+  const l = COOL.local || {}, loc = [l.talked?.[0], l.nearby?.[0]].filter(Boolean);
   add("Around here", loc.map(coolLink).join("<br>"));
   const recent = majors.filter(t => t.last?.res && t0 - t.last.t < 40 * 3600);
   add("Last game", recent.map(t => esc(`The ${t.name} ${lastSay(t)}.`)).join(" "));

@@ -47,7 +47,7 @@ outlet_names:
 local:
   hours: 48            # how far back to look
   talked_about: 6      # stories two or more outlets have, most outlets first
-  nearby: 5            # one-outlet stories that name an Oakland County community
+  nearby: 5            # other stories that name an Oakland County community
   to_do: 4             # events, openings and closings
   # Communities that count as nearby. `closest` ones are listed first.
   closest: [Bloomfield Hills, Bloomfield Township, Commerce Township, Farmington, Keego Harbor, Novi, Oakland County, Orchard Lake,
@@ -64,7 +64,7 @@ local:
     - "\\b(restaurants?|bar|stores?|cafe|brewery|bakery|venue)\\b.*\\b(opens?|opening|reopen(s|ing)?|clos(es|ing)|open on)\\b"
     - "\\b(opens?|opening|reopen(s|ing)?|clos(es|ing))\\b.*\\b(restaurants?|bar|stores?|cafe|brewery|bakery|venue)\\b"
   # Routine crime and crashes: local TV is full of them. They show only when `routine_needs` outlets have the story.
-  routine_needs: 3
+  routine_needs: 5
   routine_titles:
     - "\\b(shot|shooting|stabb(ed|ing)|murder(ed)?|homicide|killed|dead|body found|bound over|arraigned|carjack\\w*)\\b"
     - "\\b(crash(es|ed)?|hit-and-run|drunk driver|pedestrian)\\b"

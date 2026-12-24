@@ -96,4 +96,18 @@ feed = b"""<rss xmlns:ht="https://trends.google.com/trending/rss"><channel><item
 <ht:news_item><ht:news_item_title>Why</ht:news_item_title><ht:news_item_url>https://x.com/1</ht:news_item_url><ht:news_item_source>X</ht:news_item_source></ht:news_item></item>
 <item><title>no story</title></item></channel></rss>"""
 assert wc.trend_items(feed, "U.S.") == [{"q": "big thing", "n": 1000, "place": "U.S.", "why": "Why", "url": "https://x.com/1", "outlet": "X"}]
+# A nearby story covered by two outlets isn't lost when bigger stories fill the main list.
+import yaml  # noqa: E402
+cfg = yaml.safe_load((ROOT / "watercooler.yaml").read_text())
+story = lambda t, o, n: {"title": t, "summary": "", "url": f"https://x.com/{o}{n}", "outlet": o, "time": now - n, "tags": []}  # noqa: E731
+size = cfg["local"]["talked_about"]
+rows = [[story(f"Statewide story {n}", o, n) for o in "ABC"] for n in range(size)] + [[story("Novi votes on a new park", o, 99) for o in "AB"]]
+flat, at = [i for r in rows for i in r], 0
+groups = []
+for r in rows:
+    groups.append(list(range(at, at + len(r))))
+    at += len(r)
+cool = {"at": now, "teams": [], "_cfg": cfg, "_items": flat}
+wc.local_topics(cool, lambda items: groups)
+assert len(cool["local"]["talked"]) == size and [c["title"] for c in cool["local"]["nearby"]] == ["Novi votes on a new park"]
 print("All build checks passed.")

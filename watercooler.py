@@ -205,6 +205,7 @@ def local_topics(cooler: dict, group, page_cards: list[dict] = ()) -> None:
             items.append({"title": c["title"], "summary": c["summary"], "url": c["url"], "outlet": outlet,
                           "time": c["time"], "tags": [], "sports": True})
     talked, nearby, to_do, campus = [], [], [], []
+    biggest = lambda c: (-len(c["links"]), -c["time"])  # noqa: E731
     for g in group(items) if items else []:
         ms = sorted((items[i] for i in g), key=lambda m: m["time"])
         links = list({m["outlet"]: m for m in ms}.values())  # one link per outlet, its newest story
@@ -232,15 +233,17 @@ def local_topics(cooler: dict, group, page_cards: list[dict] = ()) -> None:
         c["town"] = hit.group(1) if hit else ""
         if todo and todo.search(titles):
             to_do.append(c)
-        elif len(links) >= 2:
-            talked.append(c)
-        elif hit:
-            nearby.append(c | {"_near": bool(closest.search(where))})
-    biggest = lambda c: (-len(c["links"]), -c["time"])  # noqa: E731
+        else:
+            if len(links) >= 2:
+                talked.append(c)
+            if hit:
+                nearby.append((not closest.search(where), *biggest(c), c))
     for t in teams:
         t["news"] = sorted(t.get("news") or [], key=biggest)[:3]
-    nearby.sort(key=lambda c: (not c.pop("_near"), -c["time"]))
-    cooler["local"] = {"talked": sorted(talked, key=biggest)[: loc["talked_about"]], "nearby": nearby[: loc["nearby"]],
+    talked = sorted(talked, key=biggest)[: loc["talked_about"]]
+    # A nearby story that bigger ones crowded out of that list still belongs here.
+    nearby = [c for *_, c in sorted(nearby, key=lambda n: n[:3]) if c not in talked]
+    cooler["local"] = {"talked": talked, "nearby": nearby[: loc["nearby"]],
                        "to_do": sorted(to_do, key=biggest)[: loc["to_do"]]}
     cooler["campus"] = sorted(campus, key=biggest)[: sp["college_news"]]
     log(f"local: {len(items)} stories -> {len(talked)} talked about, {len(nearby)} nearby, {len(to_do)} to do, {len(campus)} college")
