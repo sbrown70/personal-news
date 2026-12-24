@@ -19,6 +19,10 @@ on:
         description: "Fetch the Dashboard tab's data (sports, weather, markets) and print it"
         type: boolean
         default: false
+      cooler:
+        description: "Fetch the Water cooler tab's data (local news, teams, searches, warnings) and print it"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,6 +46,9 @@ jobs:
       - name: Dashboard data
         if: inputs.dashboard
         run: python -u dashboard.py
+      - name: Water cooler data
+        if: inputs.cooler
+        run: python -u watercooler.py
       - uses: actions/cache@v4
         if: inputs.dump
         with:

@@ -17,6 +17,7 @@ and never stops the news build.
 from __future__ import annotations
 
 import json
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -178,10 +179,15 @@ def _event(ev: dict, team_id: str) -> dict | None:
         "done": bool(st.get("completed")),
         "home": us.get("homeAway") == "home",
         "opp": (them.get("team") or {}).get("abbreviation") or (them.get("team") or {}).get("shortDisplayName", ""),
+        "opp_name": (them.get("team") or {}).get("shortDisplayName") or (them.get("team") or {}).get("displayName", ""),
         "rank": ((us.get("curatedRank") or {}).get("current")),
         "post": (ev.get("seasonType") or {}).get("type") in (3, "3") or (ev.get("season") or {}).get("type") == 3,
+        "pre": (ev.get("seasonType") or {}).get("type") in (1, "1"),
     }
-    if out["done"]:
+    if not out["done"]:
+        tv = next((b["media"]["shortName"] for b in comp.get("broadcasts") or [] if (b.get("media") or {}).get("shortName")), "")
+        out.update(tv=tv, tbd=comp.get("timeValid") is False or ev.get("timeValid") is False)  # tbd: the day is set, the hour isn't
+    else:
         a, b = _score(us), _score(them)
         if us.get("winner"):
             res = "W"
@@ -195,6 +201,17 @@ def _event(ev: dict, team_id: str) -> dict | None:
         detail = st.get("shortDetail") or ""
         out.update(res=res, us=a, them=b, extra="OT" if "OT" in detail else "SO" if "SO" in detail else "")
     return out
+
+
+def _streak(done: list[dict]) -> int:
+    """Games in a row won (4) or lost (-4), oldest game first in `done`; 0 after a tie or with no games."""
+    n = 0
+    for g in reversed(done):
+        step = {"W": 1, "L": -1}.get(g["res"], 0)
+        if not step or n * step < 0:
+            break
+        n += step
+    return n
 
 
 def _standings_index(raw) -> dict:
@@ -261,6 +278,7 @@ def _team(league: dict, t: dict, now: float) -> dict | None:
     window = IN_SEASON_DAYS * 86400
     in_season = bool((last and now - last["t"] < window) or (nxt and nxt["t"] - now < window))
     rank = next((g["rank"] for g in reversed(games) if g["rank"]), None)
+    regular = [g for g in done if not g["pre"]]
     color, alt = team.get("color") or "555555", team.get("alternateColor") or ""
     return {
         "league": league["id"], "id": tid, "espn": str(t["espn"]),
@@ -268,9 +286,10 @@ def _team(league: dict, t: dict, now: float) -> dict | None:
         "abbr": team.get("abbreviation", ""), "color": "#" + color, "alt": "#" + alt if alt else "",
         "site": t.get("site") or team.get("clubhouse", ""), "detail": bool(t.get("detail")),
         "record": team.get("recordSummary", ""), "season": team.get("seasonSummary", ""),
-        "standing": (team.get("standingSummary") or "").replace(" Division", ""),
+        "standing": re.sub(r" in null$| Division", "", team.get("standingSummary") or ""),
         "rank": rank if rank and rank <= 25 else None,
         "in_season": in_season, "last": last, "next": nxt,
+        "streak": _streak(regular), "form": "".join(g["res"] for g in regular[-5:]),  # e.g. "WWLWW", newest last
     }
 
 
@@ -305,7 +324,7 @@ def sports(cfg: dict, now: float) -> dict:
                 p = p * 100 if top <= 1 else p
             t["odds"] = round(p, 1) if p is not None else None
         out.append(t)
-    return {"leagues": [{"id": lg["id"], "name": lg["name"]} for lg in cfg["leagues"]], "teams": out}
+    return {"leagues": [{"id": lg["id"], "name": lg.get("name", "")} for lg in cfg["leagues"]], "teams": out}
 
 
 # ---------------------------------------------------------------- all

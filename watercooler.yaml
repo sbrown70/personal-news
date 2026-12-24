@@ -1,0 +1,116 @@
+# The Water cooler tab: a quick catch-up on what people around metro Detroit are talking about.
+# Read by watercooler.py at build time. Public, keyless sources only.
+#
+# This repo and the page are public. Keep it at "metro Detroit / Oakland County": no home town or
+# ZIP code here or in a commit message. (The weather uses the rounded spot in dashboard.yaml.)
+
+# Local news. These stories stay on the Water cooler tab: they never join the other tabs or the review.
+#   outlet        name shown on the link; two outlets on one story make it a "talked about" story
+#   exclude_titles, google_news, min_title_words, urls: as in sources.yaml
+# The Detroit News, Free Press, Oakland Press and Hometown Life refuse automated readers, so they
+# only appear when Google News' Detroit page lists them.
+feeds:
+  - {name: WDIV local,       outlet: WDIV Local 4,    urls: ["https://www.clickondetroit.com/arc/outboundfeeds/rss/category/news/local/?outputType=xml"]}
+  - {name: WXYZ local,       outlet: WXYZ 7,          urls: ["https://www.wxyz.com/news/local-news.rss"]}
+  - {name: Fox 2 local,      outlet: Fox 2,           urls: ["https://www.fox2detroit.com/rss/category/local-news"]}
+  - {name: CBS Detroit,      outlet: CBS Detroit,     urls: ["https://www.cbsnews.com/detroit/latest/rss/main"]}
+  - {name: C&G Newspapers,   outlet: C&G Newspapers,  urls: ["https://www.candgnews.com/feed"]}
+  - {name: Michigan Public,  outlet: Michigan Public, urls: ["https://www.michiganpublic.org/news.rss"]}
+  - {name: Metro Times,      outlet: Metro Times,     urls: ["https://www.metrotimes.com/feed/"]}
+  - {name: Google News Detroit, outlet: Google News, google_news: true,
+     urls: ["https://news.google.com/rss/headlines/section/geo/Detroit?hl=en-US&gl=US&ceid=US:en"]}
+
+# Google News names the paper behind each story; these are the ones we also read directly.
+outlet_names:
+  ClickOnDetroit: WDIV Local 4
+  "ClickOnDetroit | WDIV Local 4": WDIV Local 4
+  WXYZ Channel 7: WXYZ 7
+  WXYZ 7 News Detroit: WXYZ 7
+  FOX 2 Detroit: Fox 2
+  CBS News: CBS Detroit
+  Detroit Metro Times: Metro Times
+
+local:
+  hours: 48            # how far back to look
+  talked_about: 5      # stories two or more outlets have, most outlets first
+  nearby: 5            # one-outlet stories that name an Oakland County community
+  to_do: 4             # events, openings and closings
+  # Communities that count as nearby. `closest` ones are listed first.
+  closest: [West Bloomfield, Orchard Lake, Keego Harbor, Sylvan Lake, Commerce Township, Walled Lake, Wolverine Lake,
+            Union Lake, Waterford, White Lake, Farmington, Bloomfield Hills, Bloomfield Township, Wixom, Novi, Oakland County]
+  towns: [Auburn Hills, Berkley, Birmingham, Clarkston, Clawson, Ferndale, Hazel Park, Holly, Huntington Woods, Lake Orion,
+          Lathrup Village, Madison Heights, Milford, Oak Park, Orion Township, Oxford, Pleasant Ridge, Pontiac, Rochester,
+          Royal Oak, South Lyon, Southfield, Springfield Township, Troy, Highland Township]
+  to_do_titles:
+    - "\\bthings to do\\b"
+    - "\\bthis weekend\\b"
+    - "\\bNew Year[’']s Eve\\b"
+    - "\\b(festival|fireworks|concerts?|parade|exhibit|holiday market)\\b"
+    - "\\bwhere to (eat|party|go|see|celebrate|watch)\\b"
+    - "\\b(restaurants?|bar|stores?|cafe|brewery|bakery|venue)\\b.*\\b(opens?|opening|reopen(s|ing)?|clos(es|ing)|open on)\\b"
+    - "\\b(opens?|opening|reopen(s|ing)?|clos(es|ing))\\b.*\\b(restaurants?|bar|stores?|cafe|brewery|bakery|venue)\\b"
+  # Routine crime and crashes: local TV is full of them. They show only when `routine_needs` outlets have the story.
+  routine_needs: 3
+  routine_titles:
+    - "\\b(shot|shooting|stabb(ed|ing)|murder(ed)?|homicide|killed|dead|body found|bound over|arraigned|carjack\\w*)\\b"
+    - "\\b(crash(es|ed)?|hit-and-run|drunk driver|pedestrian)\\b"
+    - "\\b(arrest(ed|s)?|charged|suspect|accused|plead(s|ed)? guilty|sentenced|robbery|thieves|stolen|assault\\w*|porn\\w*)\\b"
+  # Never shown: ads, scores and programme pages.
+  drop_titles:
+    - "^Stateside:"
+    - "\\b\\d+, .+ \\d+$"            # "Detroit 127, Oklahoma City 117"
+    - "\\bjob openings?\\b|^Hiring:"
+    - "\\b(lottery|horoscope|obituar(y|ies))\\b"
+  drop_tags: [Business Corner, infocus]
+
+# What people are searching for, from Google Trends: Michigan first, then the country.
+trends:
+  show: 8
+  urls:
+    - {place: Michigan, url: "https://trends.google.com/trending/rss?geo=US-MI"}
+    - {place: U.S.,     url: "https://trends.google.com/trending/rss?geo=US"}
+  drop: ["\\bvs?\\.?\\b", "\\bscores?\\b"]     # one-off game searches; our own teams have their panel
+
+# National Weather Service warnings for the weather spot in dashboard.yaml.
+alerts: true
+
+sports:
+  # name: what the sport is called after a school's name ("Michigan women's basketball").
+  # good / bad: share of games won that counts as good or struggling. College schedules start soft, so
+  # those bars are higher.
+  leagues:
+    - {id: nfl,   path: football/nfl,                          good: .6,  bad: .4}
+    - {id: mlb,   path: baseball/mlb,                          good: .55, bad: .46}
+    - {id: nba,   path: basketball/nba,                        good: .57, bad: .43}
+    - {id: nhl,   path: hockey/nhl,                            good: .59, bad: .5}
+    - {id: cfb,   path: football/college-football,             name: football,            good: .65, bad: .42}
+    - {id: mcbb,  path: basketball/mens-college-basketball,    name: "men’s basketball",  good: .67, bad: .45}
+    - {id: wcbb,  path: basketball/womens-college-basketball,  name: "women’s basketball", good: .67, bad: .45}
+    - {id: mhoc,  path: hockey/mens-college-hockey,            name: hockey,              good: .6,  bad: .45}
+    - {id: pwhl,  path: hockey/pwhl,                           name: "women’s hockey",    good: .57, bad: .43}
+    - {id: usl,   path: soccer/usa.usl.1,                      name: soccer,              good: .55, bad: .42}
+  # major: true gets a full write-up with headlines; the rest are sorted into good, in between and struggling.
+  # words: a local headline with one of these belongs to the team, not to the local stories.
+  teams:
+    - {league: nfl, espn: det, major: true, detail: true, words: [Lions],     site: "https://www.detroitlions.com"}
+    - {league: nba, espn: det, major: true, words: [Pistons],                 site: "https://www.nba.com/pistons"}
+    - {league: nhl, espn: det, major: true, words: [Red Wings],               site: "https://www.nhl.com/redwings"}
+    - {league: mlb, espn: det, major: true, detail: true, words: [Tigers],    site: "https://www.mlb.com/tigers"}
+    - {league: cfb, espn: 130,   site: "https://mgoblue.com/sports/football"}
+    - {league: cfb, espn: 127,   site: "https://msuspartans.com/sports/football"}
+    - {league: cfb, espn: 2199,  site: "https://emueagles.com/sports/football"}
+    - {league: cfb, espn: 2117,  site: "https://cmuchippewas.com/sports/football"}
+    - {league: cfb, espn: 2711,  site: "https://wmubroncos.com/sports/football"}
+    - {league: mcbb, espn: 130,  site: "https://mgoblue.com/sports/mens-basketball"}
+    - {league: mcbb, espn: 127,  site: "https://msuspartans.com/sports/mens-basketball"}
+    - {league: mcbb, espn: 2473, site: "https://goldengrizzlies.com/sports/mens-basketball"}
+    - {league: mcbb, espn: 2174, site: "https://detroittitans.com/sports/mens-basketball"}
+    - {league: mcbb, espn: 2199, site: "https://emueagles.com/sports/mens-basketball"}
+    - {league: wcbb, espn: 130,  site: "https://mgoblue.com/sports/womens-basketball"}
+    - {league: wcbb, espn: 127,  site: "https://msuspartans.com/sports/womens-basketball"}
+    - {league: wcbb, espn: 2473, site: "https://goldengrizzlies.com/sports/womens-basketball"}
+    - {league: mhoc, espn: 130,  site: "https://mgoblue.com/sports/mens-ice-hockey"}
+    - {league: mhoc, espn: 127,  site: "https://msuspartans.com/sports/mens-ice-hockey"}
+    - {league: mhoc, espn: 2711, site: "https://wmubroncos.com/sports/mens-ice-hockey"}
+    - {league: pwhl, espn: 135287, site: "https://www.thepwhl.com"}
+    - {league: usl, espn: 19179, site: "https://www.detcityfc.com"}

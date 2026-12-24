@@ -197,6 +197,7 @@ def _fetch_source(src: dict) -> dict:
             "published": entry_time(e),
             "tags": tags,
             "author": e.get("author", "") or "",
+            "via": (e.get("source") or {}).get("title", ""),  # Google News: the outlet behind the link
             "rank": rank,  # position in the feed; on NYT's home-page feed this is editors' placement
         })
     return {"ok": True, "url": used, "entries": entries, "errors": errors,
@@ -376,7 +377,7 @@ def tfidf(texts: list[str]) -> np.ndarray:
 
 
 def cluster(items: list[dict], threshold: float, window_h: float, lex_weight: float = 0.3,
-            forced: dict | None = None) -> tuple[list[list[int]], list[tuple[int, int, float]]]:
+            forced: dict | None = None, quiet: bool = False) -> tuple[list[list[int]], list[tuple[int, int, float]]]:
     """Average-linkage clustering, restricted to a time window.
 
     `forced` maps (id_a, id_b) (sorted) to "same" or "different": verdicts from
@@ -445,9 +446,9 @@ def cluster(items: list[dict], threshold: float, window_h: float, lex_weight: fl
     dist = (dist + dist.T) / 2
     np.fill_diagonal(dist, 0.0)
 
-    if os.environ.get("NEWS_DEBUG"):
+    if os.environ.get("NEWS_DEBUG") and not quiet:
         _debug_pairs(items, sim, outlets, threshold)
-    if os.environ.get("NEWS_DUMP"):
+    if os.environ.get("NEWS_DUMP") and not quiet:
         _dump(items, vecs)
 
     z = linkage(squareform(dist, checks=False), method="average")
@@ -606,8 +607,9 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
     log(f"Fetching {len(sources)} feeds…")
     t0 = time.monotonic()
     # The Dashboard tab's sports, weather and markets (dashboard.py) download alongside the feeds.
-    side = ThreadPoolExecutor(max_workers=1)
+    side = ThreadPoolExecutor(max_workers=2)
     dash_job = side.submit(_dashboard, now)
+    cooler_job = side.submit(_cooler, now)  # the Water cooler tab (watercooler.py)
     previous_state = load_previous(previous)
     old_items = {o["id"]: o for o in previous_state["items"]}
     with ThreadPoolExecutor(max_workers=12) as pool:
@@ -813,7 +815,11 @@ def build(config_path: Path, out_dir: Path, previous: str | None) -> None:
         "companions": sorted({s["outlet"] for s in sources if s.get("companion_of")}),
     }
     dash = dash_job.result()
+    cooler = _cooler_topics(cooler_job.result(), threshold, cfg)
     side.shutdown()
+    if cooler:
+        status += cooler.pop("status")
+        page_data["cooler"] = cooler
     charts = keep_charts(dash, previous_state.get("charts") or {})
     if dash is not None:
         page_data["dash"] = dash
@@ -850,6 +856,35 @@ def _dashboard(now: float) -> dict | None:
         return dash
     except Exception as ex:  # noqa: BLE001
         log(f"dashboard failed: {ex!r}")
+        return None
+
+
+def _cooler(now: float) -> dict | None:
+    """The Water cooler tab's downloads. Never fatal to the news."""
+    try:
+        import watercooler
+        t0 = time.monotonic()
+        data = watercooler.gather(ROOT / "watercooler.yaml", now, fetch_source, lambda url: item_id(normalize_url(url)))
+        log(f"   water cooler took {time.monotonic() - t0:.1f}s")
+        return data
+    except Exception as ex:  # noqa: BLE001
+        log(f"water cooler failed: {ex!r}")
+        return None
+
+
+def _cooler_topics(data: dict | None, threshold: float, cfg: dict) -> dict | None:
+    """Merge the local stories several outlets covered. Kept apart from the news: no gate, no review."""
+    if not data:
+        return None
+    try:
+        import watercooler
+        method = getattr(embed, "method", "n/a")
+        watercooler.local_topics(data, lambda items: cluster(
+            items, threshold, cfg.get("merge_window_hours", 48), cfg.get("lexical_weight", 0.3), quiet=True)[0])
+        embed.method = method
+        return data
+    except Exception as ex:  # noqa: BLE001
+        log(f"water cooler failed: {ex!r}")
         return None
 
 
