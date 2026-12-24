@@ -291,6 +291,7 @@ def _team(league: dict, t: dict, now: float) -> dict | None:
         "standing": re.sub(r" in null$| Division", "", team.get("standingSummary") or ""),
         "rank": rank if rank and rank <= 25 else None,
         "in_season": in_season, "last": last, "next": nxt,
+        "after": upcoming[1] if len(upcoming) > 1 else None,  # shown once `next` has started
         "streak": _streak(regular), "form": "".join(g["res"] for g in regular[-5:]),  # e.g. "WWLWW", newest last
     }
 

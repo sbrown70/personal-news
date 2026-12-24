@@ -243,6 +243,15 @@ body.cooler .wrap { max-width: 1100px; }
 .cq .k { font-size: 13px; font-weight: 650; color: var(--muted); padding-top: 2px; }
 .cq a { text-decoration: none; font-weight: 600; } .cq a:hover { text-decoration: underline; }
 @media (max-width: 520px) { .cq li { grid-template-columns: minmax(0, 1fr); } }
+.cnext { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .cnext { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cnext a { display: block; text-decoration: none; background: var(--chip); border-radius: 12px; padding: 10px 12px; min-width: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.cnext a:hover { background: var(--accent-soft); }
+.cnext .tm { display: flex; align-items: center; gap: 6px; font-weight: 650; }
+.cnext .tm i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.cnext .dt { display: block; font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -.01em; margin: 1px 0; }
+.cnext .gm { color: var(--text); }
+.cnext span { overflow-wrap: anywhere; }
 .panel h3.csub { margin: 16px 0 2px; font-size: 13px; font-weight: 650; color: var(--muted); }
 .panel header + h3.csub { margin-top: 0; }
 .rel.first li:first-child { border-top: 0; }
@@ -1271,6 +1280,22 @@ function coolWeather() {
     <ul class="rel">${days.join("")}</ul></section>`;
 }
 
+// When each big team plays next, soonest first. The date is always spelled out.
+const shortDate = t => new Date(t * 1000).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+const gameDay = t => dayGap(t) === 0 ? "Today" : dayGap(t) === 1 ? "Tomorrow" : shortDate(t);
+const gameTime = g => g.tbd ? "Time to be set" : fmtTime(g.t);
+function coolNext() {
+  const t0 = Date.now() / 1000;
+  const rows = (COOL.teams || []).filter(t => t.major).map(t => ({ t, g: [t.next, t.after].find(g => g && g.t > t0 - 4 * 3600) })).sort((a, b) => (a.g?.t ?? Infinity) - (b.g?.t ?? Infinity));
+  if (!rows.length) return "";
+  return `<section class="panel wide" id="cNext"><header><h2>Next games</h2></header><div class="cnext">${rows.map(({ t, g }) => {
+    const on = g && g.t < t0 && !g.tbd, then = on && g === t.next && t.after;
+    return `<a href="${esc(okUrl(t.site))}" target="_blank" rel="noopener"><span class="tm"><i style="background:${safeColor(t.color) || "#555"}"></i>${esc(t.name)}</span>
+      <span class="dt">${g ? esc(gameDay(g.t)) : "None set"}</span>${g ? `<span class="gm">${on ? "Started " : ""}${esc(gameTime(g))} ${g.home ? "vs" : "at"} ${esc(g.opp_name || g.opp)}</span>
+      <br><span>${esc([dayGap(g.t) === 1 ? shortDate(g.t) : "", then ? `Then ${gameDay(then.t)} ${then.home ? "vs" : "at"} ${then.opp_name || then.opp}` : g.tv].filter(Boolean).join(" · "))}</span>` : ""}</a>`;
+  }).join("")}</div></section>`;
+}
+
 // The short version: one line each, only for what there is something to say about.
 function coolQuick() {
   const ts = COOL.teams || [], t0 = Date.now() / 1000, majors = ts.filter(t => t.major), others = ts.filter(t => !t.major && t.in_season);
@@ -1280,8 +1305,6 @@ function coolQuick() {
   add("Around here", loc.map(coolLink).join("<br>"));
   const recent = majors.filter(t => t.last?.res && t0 - t.last.t < 40 * 3600);
   add("Last game", recent.map(t => esc(`The ${t.name} ${lastSay(t)}.`)).join(" "));
-  const soon = majors.filter(t => t.in_season && t.next && nextSay(t)).sort((a, b) => a.next.t - b.next.t)[0];
-  add("Next up", soon && esc(`${soon.name} ${nextSay(soon)}.`));
   const hot = [...others].sort((a, b) => b.streak - a.streak)[0], cold = [...others].sort((a, b) => a.streak - b.streak)[0];
   add("Hot and cold", [hot?.streak >= 4 ? `${coolName(hot)} has won ${hot.streak} straight.` : "", cold?.streak <= -4 ? `${coolName(cold)} has lost ${-cold.streak} straight.` : ""].filter(Boolean).map(esc).join(" "));
   const w = live.wx, warn = liveAlerts()[0];
@@ -1316,7 +1339,7 @@ function renderCooler() {
   const pick = state.cool || "talk", tabs = [["talk", "Hot topics"], ["local", "Local"], ["teams", "Teams"], ["wx", "Weather"]];
   const sec = (k, html) => `<div class="csec${pick === k ? " on" : ""}">${html}</div>`;
   const panel = (title, body, note = "") => `<section class="panel"><header><h2>${title}</h2>${note ? `<span class="asof">${note}</span>` : ""}</header>${body}</section>`;
-  return `<div class="cgrid">${coolQuick()}
+  return `<div class="cgrid">${coolNext()}${coolQuick()}
     <div class="seg cseg">${tabs.map(([k, label]) => `<button data-cool="${k}" aria-pressed="${pick === k}">${label}</button>`).join("")}</div>
     <div class="ccol">
       ${sec("talk", panel("Hot topics", (top.length ? `<ul class="rel first">${top.map(pageItem).join("")}</ul>` : '<p class="dempty">No big stories right now.</p>')
