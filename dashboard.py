@@ -166,7 +166,7 @@ def _score(c: dict) -> str:
     return "" if s is None else str(s)
 
 
-def _event(ev: dict, team_id: str) -> dict | None:
+def _event(ev: dict, team_id: str, college: bool = False) -> dict | None:
     comp = (ev.get("competitions") or [{}])[0]
     cs = comp.get("competitors") or []
     us = next((c for c in cs if str(c.get("id")) == team_id), None)
@@ -174,12 +174,14 @@ def _event(ev: dict, team_id: str) -> dict | None:
     if not us or not them:
         return None
     st = ((comp.get("status") or ev.get("status") or {}).get("type") or {})
+    opp = them.get("team") or {}
     out = {
         "t": _ts(comp.get("date") or ev.get("date")),
         "done": bool(st.get("completed")),
         "home": us.get("homeAway") == "home",
         "opp": (them.get("team") or {}).get("abbreviation") or (them.get("team") or {}).get("shortDisplayName", ""),
-        "opp_name": (them.get("team") or {}).get("shortDisplayName") or (them.get("team") or {}).get("displayName", ""),
+        # ESPN's short college names are abbreviated ("Grace Chrstn"), so use the school's.
+        "opp_name": (opp.get("location") if college else "") or opp.get("shortDisplayName") or opp.get("displayName", ""),
         "rank": ((us.get("curatedRank") or {}).get("current")),
         "post": (ev.get("seasonType") or {}).get("type") in (3, "3") or (ev.get("season") or {}).get("type") == 3,
         "pre": (ev.get("seasonType") or {}).get("type") in (1, "1"),
@@ -268,7 +270,7 @@ def _team(league: dict, t: dict, now: float) -> dict | None:
         if ev.get("id") in seen:
             continue
         seen.add(ev.get("id"))
-        g = _event(ev, tid)
+        g = _event(ev, tid, "college" in league["path"])
         if g and g["t"]:
             games.append(g)
     games.sort(key=lambda g: g["t"])

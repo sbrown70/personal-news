@@ -80,7 +80,7 @@ local:
 
 # What people are searching for, from Google Trends: Michigan first, then the country.
 trends:
-  show: 8
+  show: 6
   urls:
     - {place: Michigan, url: "https://trends.google.com/trending/rss?geo=US-MI"}
     - {place: U.S.,     url: "https://trends.google.com/trending/rss?geo=US"}

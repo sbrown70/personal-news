@@ -161,7 +161,7 @@ def local_items(cfg: dict, now: float, fetch_source, item_id) -> tuple[list[dict
             outlet = names.get(e.get("via") or "", e.get("via")) if src.get("google_news") else src["outlet"]
             outlet = outlet or src["outlet"]
             if e.get("via"):  # some headlines carry the outlet's name twice
-                e["title"] = re.sub(rf"\s+[-–|]\s+{re.escape(e['via'])}$", "", e["title"])
+                e["title"] = re.sub(rf"\s+[-–|]\s+({'|'.join(map(re.escape, [e['via'], *names]))})$", "", e["title"])
             t, key = e["published"], (outlet, e["title"].lower())
             hours = cfg["sports"]["news_hours"] if src.get("sports") else loc["hours"]
             if not t or t > now + 3600 or now - t > hours * 3600 or key in seen:
