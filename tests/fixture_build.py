@@ -67,6 +67,25 @@ FEEDS = {
    ("Chevy Trax Gets New Seat Fabric Option For 2027 Model Year","https://gmauthority.com/blog/e/","x","",9),
  ]),
 }
+# The Water cooler tab's local feeds.
+WDIV = "https://www.clickondetroit.com/arc/outboundfeeds/rss/category/%s/?outputType=xml"
+FEEDS |= {
+ WDIV % "news/local": rss([
+   ("Road commission approves new roundabout plan for Telegraph Road","https://www.clickondetroit.com/1","The road commission approved a roundabout plan for Telegraph Road.","",3),
+   ("Man arrested after downtown robbery at gas station","https://www.clickondetroit.com/2","Police arrested him.","",2),
+   ("Novi library adds a sledding hill beside the new wing","https://www.clickondetroit.com/3","Bring a sled.","",5),
+ ]),
+ "https://www.wxyz.com/news/local-news.rss": rss([
+   ("Road commission approves roundabout plan for Telegraph Road","https://www.wxyz.com/1","The road commission approved a roundabout plan for Telegraph Road.","",4),
+   ("Where to party on New Year's Eve in metro Detroit","https://www.wxyz.com/2","A list.","",4),
+   ("Michigan State Police trooper honored for rescue on ice","https://www.wxyz.com/3","A rescue.","",4),
+ ]),
+ WDIV % "sports": rss([
+   ("Lions left tackle returns to practice ahead of Monday night","https://www.clickondetroit.com/4","He practiced in full.","",6),
+   ("Michigan football introduces its new head coach in Ann Arbor","https://www.clickondetroit.com/5","He met the press.","",30),
+   ("Villanova player signs with overseas club after long wait","https://www.clickondetroit.com/6","Overseas.","",6),
+ ]),
+}
 class R:
     def __init__(s, c, code=200): s.content=c; s.status_code=code; s.text=c.decode() if c else ""
     def raise_for_status(s):
@@ -76,6 +95,10 @@ build.http_get = lambda url, timeout=25: R(FEEDS[url]) if url in FEEDS else R(b"
 # debug workflow's "dashboard" switch: the DASHJSON line in its log).
 import dashboard  # noqa: E402
 dashboard.build_dashboard = lambda *a, **k: json.loads((ROOT / "tests" / "dash_sample.json").read_text())
+import watercooler  # noqa: E402
+sample = json.loads((ROOT / "tests" / "cooler_sample.json").read_text())  # from the debug workflow's "cooler" switch
+for part in ("teams", "trends", "alerts"):
+    setattr(watercooler, part, lambda *a, _p=part: sample[_p])
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp())
 build.build(ROOT / "sources.yaml", out, None)
 html = (out / "index.html").read_text()
@@ -102,6 +125,17 @@ for w in ("Army Rejected", "Man convicted", "nearly identical stats", "Inside th
     check(is_shown(w), f"should be shown: {w}")
 for w in ("Tamagotchis", "stray puppy", "Might LA deal", "Hot Stove Rumors", "infield defense", "Which One Would You Buy", "Buick Envista Discount"):
     check(is_held(w), f"should be held back: {w}")
+cool = d["cooler"]
+heads = lambda cards: [c["title"] for c in cards]  # noqa: E731
+team = lambda name: next(t for t in cool["teams"] if t["full"] == name)  # noqa: E731
+check(len(cool["local"]["talked"]) == 1 and len(cool["local"]["talked"][0]["links"]) == 2, "the roundabout should be one local story with two links")
+check(heads(cool["local"]["nearby"]) == ["Novi library adds a sledding hill beside the new wing"], "a one-outlet story should need a nearby town")
+check(heads(cool["local"]["to_do"]) == ["Where to party on New Year's Eve in metro Detroit"], "New Year's Eve should be under things to do")
+check(heads(team("Detroit Lions")["news"]) == ["Lions left tackle returns to practice ahead of Monday night"], "the Lions headline should be with the Lions")
+check(any("Skubal" in t for t in heads(team("Detroit Tigers")["news"])), "the page's Tigers stories should be with the Tigers")
+check(heads(cool["campus"]) == ["Michigan football introduces its new head coach in Ann Arbor"], "college headlines should be teams, not the State Police")
+check("robbery" not in json.dumps(cool), "one-outlet routine crime should be left out")
+check("roundabout" not in everything, "water cooler stories shouldn't join the rest of the page")
 page_json = html[html.index("const DATA = "):html.index(";\n", html.index("const DATA = "))]
 check("<" not in page_json, "no raw < may reach the page's data (a headline could break the page)")
 json.loads((out / "version.json").read_text())

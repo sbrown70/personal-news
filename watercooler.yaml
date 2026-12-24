@@ -22,7 +22,11 @@ feeds:
      urls: ["https://news.google.com/rss/search?q=site:detroitnews.com/story/news+when:2d&hl=en-US&gl=US&ceid=US:en"]}
   - {name: Free Press (via Google News), outlet: Detroit Free Press, google_news: true,
      urls: ["https://news.google.com/rss/search?q=site:freep.com/story/news+when:2d&hl=en-US&gl=US&ceid=US:en"]}
+  # only_outlets: the search also turns up ads and copies, so keep just the real local outlets.
   - {name: Oakland County (Google News), outlet: Google News, google_news: true,
+     only_outlets: [The Detroit News, Detroit Free Press, The Oakland Press, Hometown Life, hometownlife.com, Patch, MLive.com, Oakland County Times,
+                    C&G Newspapers, Crain's Detroit Business, Bridge Michigan, Michigan Public, Hour Detroit Magazine, Eater Detroit,
+                    WDIV Local 4, WXYZ 7, Fox 2, CBS Detroit, Metro Times, Daily Tribune, WWJ, Planet Detroit],
      urls: ["https://news.google.com/rss/search?q=%22Oakland+County%22+Michigan+when:2d&hl=en-US&gl=US&ceid=US:en"]}
   # Sports pages of the same stations. sports: true = used only for headlines about our teams.
   - {name: CBS Detroit sports, outlet: CBS Detroit,  sports: true, urls: ["https://www.cbsnews.com/detroit/latest/rss/sports"]}
@@ -46,8 +50,8 @@ local:
   nearby: 5            # one-outlet stories that name an Oakland County community
   to_do: 4             # events, openings and closings
   # Communities that count as nearby. `closest` ones are listed first.
-  closest: [West Bloomfield, Orchard Lake, Keego Harbor, Sylvan Lake, Commerce Township, Walled Lake, Wolverine Lake,
-            Union Lake, Waterford, White Lake, Farmington, Bloomfield Hills, Bloomfield Township, Wixom, Novi, Oakland County]
+  closest: [Bloomfield Hills, Bloomfield Township, Commerce Township, Farmington, Keego Harbor, Novi, Oakland County, Orchard Lake,
+            Sylvan Lake, Union Lake, Walled Lake, Waterford, West Bloomfield, White Lake, Wixom, Wolverine Lake]
   towns: [Auburn Hills, Berkley, Birmingham, Clarkston, Clawson, Ferndale, Hazel Park, Holly, Huntington Woods, Lake Orion,
           Lathrup Village, Madison Heights, Milford, Oak Park, Orion Township, Oxford, Pleasant Ridge, Pontiac, Rochester,
           Royal Oak, South Lyon, Southfield, Springfield Township, Troy, Highland Township]
@@ -73,7 +77,6 @@ local:
     - "\\b(lottery|horoscope|obituar(y|ies))\\b"
     - "\\bchild (porn\\w*|sex\\w*)"
   drop_tags: [Business Corner, infocus]
-  drop_outlets: [NewsBreak, FanDuel, MSN]     # copies of other outlets' stories
 
 # What people are searching for, from Google Trends: Michigan first, then the country.
 trends:
@@ -105,7 +108,7 @@ sports:
   # Headlines about the teams: ESPN's, the sports feeds above, and any already on the page.
   news_hours: 96
   college_news: 5
-  college_titles: "\\b(Wolverines|Spartans|Golden Grizzlies|Michigan State|(U-M|Michigan)( men[’']s| women[’']s| sophomore| freshman| former)? (football|basketball|hockey|quarterback|QB|coach|players?))\\b"
+  college_titles: "\\b(Wolverines|Spartans|Golden Grizzlies|Michigan State(?! (Police|Capitol|House|Senate|Fair|Rep|Sen|Park|Trooper|University (Police|student)))|(U-M|Michigan)( men[’']s| women[’']s| sophomore| freshman| former)? (football|basketball|hockey|quarterback|QB|coach|players?))\\b"
   drop_titles: ["Game Highlights", "^(Watch|How to watch)\\b", "\\(Full\\)$", "\\bpicks$", "\\bpress conference\\b", "\\b(odds|power rankings|caroling)\\b", "\\b(WWE|bobblehead) Night\\b"]
   # major: true gets a full write-up with headlines; the rest are sorted into good, in between and struggling.
   # words: a local headline with one of these belongs to the team, not to the local stories.

@@ -228,6 +228,33 @@ body.dash .wrap { max-width: 1360px; }
 .warn { color: #a86400; font-weight: 600; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .warn { color: #e5a84b; } }
 :root[data-theme="dark"] .warn { color: #e5a84b; }
+/* water cooler */
+body.cooler .wrap { max-width: 1100px; }
+.cgrid { display: grid; gap: 16px; margin-top: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.ccol { display: grid; gap: 16px; min-width: 0; }
+@media (min-width: 860px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cgrid > .wide { grid-column: 1 / -1; } }
+.cq { list-style: none; margin: 0; padding: 0; }
+.cq li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 2px 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; }
+.cq li:first-child { border-top: 0; padding-top: 0; }
+.cq .k { font-size: 13px; font-weight: 650; color: var(--muted); padding-top: 2px; }
+.cq a { text-decoration: none; font-weight: 600; } .cq a:hover { text-decoration: underline; }
+@media (max-width: 520px) { .cq li { grid-template-columns: minmax(0, 1fr); } }
+.panel h3.csub { margin: 16px 0 2px; font-size: 13px; font-weight: 650; color: var(--muted); }
+.panel header + h3.csub { margin-top: 0; }
+.rel.first li:first-child { border-top: 0; }
+.rel li .srcs { display: inline; font-size: 12.5px; }
+.rel li .srcs a { padding: 0; }
+.cw { font-size: 15.5px; line-height: 1.5; margin: 0 0 8px; }
+.calert { background: var(--accent-soft); border-radius: 12px; padding: 10px 14px; margin: 0 0 10px; font-size: 14.5px; line-height: 1.45; }
+.calert b { display: block; }
+.cteam { padding: 14px 0 10px; border-top: 1px solid var(--line); }
+.panel header + .cteam { border-top: 0; padding-top: 0; }
+.cteam .team { padding-top: 0; }
+.cteam p { margin: 2px 0 6px; font-size: 15px; line-height: 1.5; }
+.pillr { font-size: 12px; font-weight: 650; border-radius: 999px; padding: 2px 9px; background: var(--chip); color: var(--chip-text); white-space: nowrap; }
+.pillr.good { color: #188038; } .pillr.bad { color: #d93025; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pillr.good { color: #5bb974; } :root:not([data-theme="light"]) .pillr.bad { color: #f28b82; } }
+:root[data-theme="dark"] .pillr.good { color: #5bb974; } :root[data-theme="dark"] .pillr.bad { color: #f28b82; }
 /* following a story */
 .fol { border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; padding: 3px 2px; position: relative; text-align: left; }
 .fol::after { content: ""; position: absolute; inset: -9px -5px; }
@@ -604,7 +631,7 @@ function clustersFor(tab) {
 }
 
 function renderTabs() {
-  const tabs = [{ id: "dash", label: "Dashboard" }, { id: "top", label: "Top Stories" }, { id: "following", label: "Following" }, { id: "later", label: "Read later" }, { id: "all", label: "Everything" }, ...DATA.sections,
+  const tabs = [{ id: "dash", label: "Dashboard" }, ...(DATA.cooler ? [{ id: "cooler", label: "Water cooler" }] : []), { id: "top", label: "Top Stories" }, { id: "following", label: "Following" }, { id: "later", label: "Read later" }, { id: "all", label: "Everything" }, ...DATA.sections,
     { id: "promoted", label: "Promoted" }, { id: "demoted", label: "Demoted" },
     { id: "held", label: "Held back" }, { id: "status", label: "Feeds" }];
   const el = document.getElementById("tabs");
@@ -616,7 +643,7 @@ function renderTabs() {
     } else if (t.id === "following") {
       const k = Object.keys(follows).filter(followNews).length;
       if (k) n = `<span class="n">${k} new</span>`;
-    } else if (t.id !== "status" && t.id !== "dash") {
+    } else if (!["status", "dash", "cooler"].includes(t.id)) {
       const unread = clustersFor(t.id).filter(c => !isRead(c)).length;
       n = `<span class="n">${unread}</span>`;
     } else if (t.id === "status") {
@@ -1178,6 +1205,122 @@ function sportsHTML() {
     ${groups || '<p class="dempty">No games right now.</p>'}${offRow}</section>`;
 }
 
+// ---------------------------------------------------------------- Water cooler
+// What people around here are talking about (DATA.cooler, see watercooler.py), with the page's
+// top stories and the live weather. Everything is worded from the data; nothing here is written by Claude.
+const COOL = DATA.cooler || {};
+const andList = a => a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
+const wkday = t => new Date(t * 1000).toLocaleDateString(undefined, { weekday: "long" });
+const midnight = t => new Date(t * 1000).setHours(0, 0, 0, 0);
+const dayGap = t => Math.round((midnight(t) - midnight(Date.now() / 1000)) / 86400000);  // 0 today, 1 tomorrow, -1 yesterday
+function sayDay(t) {
+  const n = dayGap(t), eve = new Date(t * 1000).getHours() >= 17;
+  if (n === 0) return eve ? "tonight" : "today";
+  if (n === -1) return eve ? "last night" : "yesterday";
+  if (n === 1) return "tomorrow";
+  return Math.abs(n) < 7 ? wkday(t) : new Date(t * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+// Colleges go by school and sport ("Michigan State women's basketball"), pro teams by name.
+const coolName = t => t.sport ? (["pwhl", "usl"].includes(t.league) ? t.full : `${(t.full || "").replace(" " + t.name, "")} ${t.sport}`) : t.name;
+const scoreOf = g => `${g.us}–${g.them}${g.extra ? ` in ${g.extra === "OT" ? "overtime" : "a shootout"}` : ""}`;
+const lastSay = g => !g?.res ? "" : `${{ W: "beat", L: "lost to", T: "tied" }[g.res]} ${g.opp_name || g.opp} ${scoreOf(g)} ${sayDay(g.t)}`;
+const tv = g => g.tv ? `, on ${g.tv}` : "";
+function nextSay(g) {
+  if (!g || g.t < Date.now() / 1000 - 5 * 3600) return "";
+  const vs = `${g.home ? "home against" : "at"} ${g.opp_name || g.opp}`;
+  if (g.t < Date.now() / 1000) return `${vs}, started ${fmtTime(g.t)}${tv(g)}`;
+  return `${vs}, ${sayDay(g.t)}${g.tbd ? "" : ` at ${fmtTime(g.t)}`}${tv(g)}`;
+}
+const streakSay = t => Math.abs(t.streak || 0) < 3 ? "" : `${t.streak > 0 ? "won" : "lost"} ${Math.abs(t.streak)} straight`;
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const coolLink = c => `<a href="${esc(okUrl(c.url))}" target="_blank" rel="noopener">${esc(c.title)}</a>`;
+const coolItem = c => `<li>${coolLink(c)}<span>${c.town ? esc(c.town) + " · " : ""}<span class="srcs">${c.links.map(l => `<a href="${esc(okUrl(l.url))}" target="_blank" rel="noopener">${esc(l.outlet)}</a>`).join(", ")}</span> · ${rel(c.time)}</span></li>`;
+const coolList = list => `<ul class="rel first">${list.map(coolItem).join("")}</ul>`;
+const pageItem = c => `<li${isRead(c) ? ' class="read"' : ""}><a href="${esc(c.url || c.links[0].url)}" target="_blank" rel="noopener" data-c="${c.id}">${esc(c.title)}</a><span>${esc([...new Set(c.links.map(l => l.outlet))].join(", "))} · ${rel(c.time)}</span></li>`;
+const RATE = { good: "Good", ok: "In between", bad: "Struggling" };
+
+// The weather as you'd say it: a warning, today, tomorrow, and the biggest change on the way.
+const liveAlerts = () => (COOL.alerts || []).filter(a => !a.end || a.end > Date.now() / 1000);
+function coolDay(w, i) {
+  const d = w.daily, k = wxKind(d.weather_code[i]), p = d.precipitation_probability_max[i] ?? 0, g = d.wind_gusts_10m_max?.[i] ?? 0;
+  return [`high ${deg(d.temperature_2m_max[i])}, low ${deg(d.temperature_2m_min[i])}`, k && p >= 40 ? `${k} likely` : "", g >= 35 ? `gusts to ${Math.round(g)} mph` : ""].filter(Boolean).join(", ");
+}
+function bigChange(w, i0) {
+  const d = w.daily, hi = d.temperature_2m_max, name = i => i === i0 ? "today" : i === i0 + 1 ? "tomorrow" : wkday(d.time[i] + 43200);
+  let best = null;
+  for (let a = i0; a < Math.min(i0 + 5, hi.length); a++) for (let b = a + 1; b <= a + 2 && b < hi.length; b++)
+    if (Math.abs(hi[b] - hi[a]) >= 15 && (!best || Math.abs(hi[b] - hi[a]) > Math.abs(hi[best[1]] - hi[best[0]]))) best = [a, b];
+  const snow = [...Array(6).keys()].map(k => i0 + k).find(i => i < hi.length && wxKind(d.weather_code[i]) === "snow" && (d.precipitation_probability_max[i] ?? 0) >= 40);
+  return [best ? `${hi[best[1]] < hi[best[0]] ? "Turning colder" : "Warming up"}: ${deg(hi[best[0]])} ${name(best[0])}, ${deg(hi[best[1]])} ${name(best[1])}.` : "",
+    snow != null ? `Snow likely ${name(snow)}.` : ""].filter(Boolean).join(" ");
+}
+function coolWeather() {
+  const w = live.wx, warn = liveAlerts().map(a => `<div class="calert"><b>${esc(a.event)}${a.end ? ` until ${esc(sameDay(a.end, Date.now() / 1000) ? fmtTime(a.end) : `${sayDay(a.end)} at ${fmtTime(a.end)}`.replace("tonight at", ""))}` : ""}</b>${esc(a.what)}</div>`).join("");
+  if (!w?.current) return `<section class="panel" id="cWeather"><header><h2>Weather</h2></header>${warn || '<p class="dempty">The forecast didn’t load. It’ll try again shortly.</p>'}</section>`;
+  const i = wxDayIndex(w, Date.now() / 1000), d = w.daily, days = [];
+  for (let k = i + 1; k < d.time.length && days.length < 3; k++) days.push(`<li><b>${esc(k === i + 1 ? "Tomorrow" : wkday(d.time[k] + 43200))}</b><span>${esc(cap(coolDay(w, k)))}</span></li>`);
+  const big = bigChange(w, i);
+  return `<section class="panel" id="cWeather"><header><h2>Weather</h2><span class="asof">${live.wxAt ? `Updated ${fmtTime(live.wxAt / 1000)}` : `As of ${fmtTime(w.current.time)}`}</span></header>${warn}
+    <p class="cw">${deg(w.current.temperature_2m)} and ${esc(wxDesc(w).toLowerCase())} now. ${esc(rainSay(w))}${big ? ` ${esc(big)}` : ""}</p>
+    <ul class="rel">${days.join("")}</ul></section>`;
+}
+
+// The short version: one line each, only for what there is something to say about.
+function coolQuick() {
+  const ts = COOL.teams || [], t0 = Date.now() / 1000, majors = ts.filter(t => t.major), others = ts.filter(t => !t.major && t.in_season);
+  const rows = [], add = (k, html) => html && rows.push(`<li><span class="k">${k}</span><span>${html}</span></li>`);
+  add("The big story", topClusters().slice(0, 2).map(c => `<a href="${esc(c.url || c.links[0].url)}" target="_blank" rel="noopener" data-c="${c.id}">${esc(c.title)}</a>`).join("<br>"));
+  const l = COOL.local || {}, loc = [...(l.talked || []), ...(l.nearby || [])][0];
+  add("Around here", loc && coolLink(loc));
+  const recent = majors.filter(t => t.last?.res && t0 - t.last.t < 40 * 3600);
+  add("Last game", recent.map(t => esc(`The ${t.name} ${lastSay(t.last)}.`)).join(" "));
+  const soon = majors.filter(t => t.in_season && t.next && nextSay(t.next)).sort((a, b) => a.next.t - b.next.t)[0];
+  add("Next up", soon && esc(`${soon.name} ${nextSay(soon.next)}.`));
+  const hot = [...others].sort((a, b) => b.streak - a.streak)[0], cold = [...others].sort((a, b) => a.streak - b.streak)[0];
+  add("Hot and cold", [hot?.streak >= 4 ? `${coolName(hot)} has won ${hot.streak} straight.` : "", cold?.streak <= -4 ? `${coolName(cold)} has lost ${-cold.streak} straight.` : ""].filter(Boolean).map(esc).join(" "));
+  const w = live.wx, warn = liveAlerts()[0];
+  if (w?.current) add("Weather", esc(`${warn ? `${warn.event} in effect${warn.start > t0 ? ` from ${fmtTime(warn.start)}` : ""}. ` : ""}${bigChange(w, wxDayIndex(w, t0)) || rainSay(w)}`));
+  return `<section class="panel wide" id="cQuick"><header><h2>The short version</h2><span class="asof">As of ${esc(fmtTime(DATA.generated))}</span></header><ul class="cq">${rows.join("")}</ul></section>`;
+}
+
+function coolMajor(t) {
+  const off = !t.in_season, yr = (t.season || "").slice(0, 4), rec = (t.record || "").replace(/-/g, "–");
+  const say = off ? [`Off-season. They finished ${yr} at ${rec}${t.standing ? `, ${t.standing}` : ""}.`, t.next ? `Next game: ${new Date(t.next.t * 1000).toLocaleDateString(undefined, { month: "long", day: "numeric" })}, ${t.next.home ? "home against" : "at"} ${t.next.opp_name}.` : ""]
+    : [t.last?.res ? `They ${lastSay(t.last)}${streakSay(t) ? ` and have ${streakSay(t)}` : ""}.` : "", nextSay(t.next) ? `Next: ${nextSay(t.next)}.` : ""];
+  const odds = !off && t.odds != null && t.odds > 0 ? `Playoff odds ${t.odds < 1 ? "<1" : t.odds >= 99.5 ? ">99" : Math.round(t.odds)}%` : "";
+  return `<div class="cteam"><a class="team" href="${esc(okUrl(t.site))}" target="_blank" rel="noopener">${badge(t)}
+      <span class="nm">${esc(t.full)}</span><span class="rec">${off ? "" : esc(rec)}</span>
+      <span class="sub">${off ? "" : [RATE[t.rating] ? `<span class="pillr ${t.rating}">${RATE[t.rating]}</span>` : "", esc(t.standing), esc(odds)].filter(Boolean).join(" · ")}</span></a>
+    <p>${esc(say.filter(Boolean).join(" "))}</p>${(t.news || []).length ? `<ul class="rel">${t.news.map(coolItem).join("")}</ul>` : ""}</div>`;
+}
+function coolOther(t) {
+  const g = t.last, n = nextSay(t.next), rk = t.rank ? `<span class="rk">#${t.rank} </span>` : "";
+  return `<a class="team" href="${esc(okUrl(t.site))}" target="_blank" rel="noopener">${badge(t)}
+    <span class="nm" style="white-space:normal">${rk}${esc(coolName(t))}</span><span class="rec">${esc((t.record || "").replace(/-/g, "–"))}</span>
+    <span class="sub">${esc([cap(streakSay(t)), g?.res ? cap(lastSay(g)) : ""].filter(Boolean).join(". "))}${g?.res ? "." : ""}${n ? ` Next: ${esc(n)}.` : ""}</span></a>`;
+}
+function renderCooler() {
+  const ts = COOL.teams || [], majors = ts.filter(t => t.major).sort((a, b) => b.in_season - a.in_season), rest = ts.filter(t => !t.major);
+  const on = rest.filter(t => t.in_season).sort((a, b) => b.share - a.share || b.streak - a.streak), off = rest.filter(t => !t.in_season);
+  const l = COOL.local || {}, top = topClusters().slice(0, 6), tr = COOL.trends || [], campus = COOL.campus || [];
+  const groups = [["good", "Good this season"], ["ok", "In between"], ["bad", "Struggling"], ["early", "Season just started"]]
+    .map(([k, label]) => [label, on.filter(t => t.rating === k)]).filter(([, g]) => g.length);
+  const local = [["Several outlets have it", l.talked], ["In Oakland County", l.nearby], ["Things to do, openings and closings", l.to_do]].filter(([, x]) => x?.length);
+  const panel = (title, body, note = "") => `<section class="panel"><header><h2>${title}</h2>${note ? `<span class="asof">${note}</span>` : ""}</header>${body}</section>`;
+  return `<div class="cgrid">${coolQuick()}
+    <div class="ccol">
+      ${panel("Hot topics", (top.length ? `<ul class="rel first">${top.map(pageItem).join("")}</ul>` : '<p class="dempty">No big stories right now.</p>')
+        + (tr.length ? `<h3 class="csub">What people are searching for</h3><ul class="rel first">${tr.map(t => `<li><a href="${esc(okUrl(t.url))}" target="_blank" rel="noopener">${esc(cap(t.q))}</a><span>${esc(t.why)} · ${esc(t.outlet)}${t.place === "Michigan" ? " · searched in Michigan" : ""}</span></li>`).join("")}</ul>` : ""))}
+      ${panel("Around metro Detroit", local.map(([h, x]) => `<h3 class="csub">${h}</h3>${coolList(x)}`).join("") || '<p class="dempty">The local feeds didn’t load this time.</p>')}
+      ${coolWeather()}
+    </div><div class="ccol">
+      ${majors.length ? panel("Detroit’s big teams", majors.map(coolMajor).join("")) : ""}
+      ${rest.length ? panel("Colleges and other teams", (campus.length ? `<h3 class="csub">In the news</h3>${coolList(campus)}` : "")
+        + groups.map(([h, g]) => `<h3 class="csub">${h}</h3>${g.map(coolOther).join("")}`).join("")
+        + (off.length ? `<div class="off">Season over: ${off.map(t => `<a href="${esc(okUrl(t.site))}" target="_blank" rel="noopener" style="white-space:normal">${esc(coolName(t))}${t.record ? " " + esc(t.record.replace(/-/g, "–")) : ""}</a>`).join(" · ")}</div>` : "")) : ""}
+    </div></div>`;
+}
+
 // -- news: unread (most important first) and saved
 const phone = () => matchMedia("(max-width: 759px)").matches;
 function newsHTML() {
@@ -1205,7 +1348,7 @@ document.addEventListener("toggle", e => { if (e.target.id === "dWeek") store.se
 // Swap one panel in place, so a live update doesn't reset scrolling.
 function swap(id, html) {
   const el = document.getElementById(id);
-  if (!el || state.tab !== "dash") return;
+  if (!el) return;  // each panel's id exists only on its own tab
   const keep = [...el.querySelectorAll("[data-keep]")].map(e => [e.id, e.scrollLeft]);
   el.outerHTML = html;
   for (const [k, v] of keep) { const e = document.getElementById(k); if (e) e.scrollLeft = v; }
@@ -1219,7 +1362,7 @@ async function refreshWeather() {
     const j = await (await fetch(url, { cache: "no-store" })).json();
     if (!j.current) return;
     live.wx = j; live.wxAt = Date.now();
-    swap("dWeather", weatherHTML()); swap("dHero", heroHTML());
+    swap("dWeather", weatherHTML()); swap("dHero", heroHTML()); swap("cWeather", coolWeather()); swap("cQuick", coolQuick());
   } catch {}
 }
 async function refreshQuotes() {
@@ -1243,12 +1386,13 @@ async function refreshChart(r, force) {
   }
 }
 function liveTick() {
-  if (document.visibilityState !== "visible" || state.tab !== "dash") return;
+  if (document.visibilityState !== "visible" || !["dash", "cooler"].includes(state.tab)) return;
+  if (Date.now() - (live.wxTry || 0) > 20 * 60000) { live.wxTry = Date.now(); refreshWeather(); }
+  if (state.tab !== "dash") return;
   const c = document.getElementById("dClock");
   if (c) c.textContent = clockText();
   const t = Date.now();
   if (t - (live.qTry || 0) > 60000) { live.qTry = t; refreshQuotes(); refreshChart(live.range); }
-  if (t - (live.wxTry || 0) > 20 * 60000) { live.wxTry = t; refreshWeather(); }
 }
 // Price and time under your finger or pointer on the VOO chart.
 function scrub(e) {
@@ -1274,9 +1418,9 @@ function render() {
   if (state.tab !== "following") markSeen();
   if (typeof renderUpdated === "function" && document.getElementById("updated").textContent) renderUpdated();
   renderTabs();
-  const status = state.tab === "status", dash = state.tab === "dash", fol = state.tab === "following";
-  document.body.classList.toggle("dash", dash);
-  document.getElementById("toolbar").style.display = status || dash || fol ? "none" : "";
+  const status = state.tab === "status", dash = state.tab === "dash", fol = state.tab === "following", cool = state.tab === "cooler";
+  document.body.classList.toggle("dash", dash); document.body.classList.toggle("cooler", cool);
+  document.getElementById("toolbar").style.display = status || dash || fol || cool ? "none" : "";
   for (const id of ["q", "hideRead", "markAll"]) document.getElementById(id).style.display = dash ? "none" : "";
   document.getElementById("hideRead").setAttribute("aria-pressed", state.hideRead);
   const fb = document.getElementById("fetchNow");
@@ -1288,7 +1432,7 @@ function render() {
   // Keep the dashboard's scrolling columns where they were when the page redraws.
   const main = document.getElementById("main");
   const keep = [...main.querySelectorAll("[data-keep]")].map(el => [el.id, el.scrollTop, el.scrollLeft]);
-  main.innerHTML = status ? renderStatus() : dash ? renderDash() : fol ? renderFollowing() : renderList();
+  main.innerHTML = status ? renderStatus() : dash ? renderDash() : fol ? renderFollowing() : cool ? renderCooler() : renderList();
   for (const [id, top, left] of keep) { const el = document.getElementById(id); if (el) { el.scrollTop = top; el.scrollLeft = left; } }
 }
 
@@ -1371,7 +1515,7 @@ const byId = id => liveFor(id) || DATA.clusters.find(c => c.id === id) || DATA.h
 
 document.addEventListener("click", e => {
   const tab = e.target.closest("[data-tab]");
-  if (tab) { state.tab = tab.dataset.tab; store.set("tab", state.tab); render(); window.scrollTo({ top: 0 }); if (state.tab === "dash") liveTick(); return; }
+  if (tab) { state.tab = tab.dataset.tab; store.set("tab", state.tab); render(); window.scrollTo({ top: 0 }); liveTick(); return; }
   const rg = e.target.closest("[data-rng]");
   if (rg) { live.range = rg.dataset.rng; store.set("dashRange", live.range); swap("dMarkets", marketsHTML()); refreshChart(live.range); return; }
   const nv = e.target.closest("[data-dnews]");
@@ -1473,7 +1617,7 @@ function renderUpdated() {
   document.getElementById("updated").innerHTML = parts.map(p => `<span>${esc(p)}</span>`).join(" ") + (fetchJob.msg ? ` <span class="long warn">${esc(fetchJob.msg)}</span>` : "");
 }
 renderUpdated();
-if (!["dash", "top", "following", "later", "all", "promoted", "demoted", "held", "status", ...DATA.sections.map(s => s.id)].includes(state.tab)) state.tab = "top";
+if (!["dash", ...(DATA.cooler ? ["cooler"] : []), "top", "following", "later", "all", "promoted", "demoted", "held", "status", ...DATA.sections.map(s => s.id)].includes(state.tab)) state.tab = "top";
 if (state.tab === "top" && !topClusters().length) state.tab = "all";
 render();
 liveTick();

@@ -82,4 +82,18 @@ review = {k: {} for k in ("promote", "demote", "keep", "hide", "pairs", "reviewe
 cards, _ = build.apply_review([{"id": "s1", "title": "t", "links": [{"id": "s1"}]}], [], review)
 assert cards[0]["score"] == 4 and cards[0]["line"] == "mlb-lockout"
 assert build.storyline_names(cards, tmp / "review" / "storylines.json") == {"mlb-lockout": "MLB lockout"}
+
+# Water cooler: records mean different things in different sports; streaks; Google Trends' feed.
+import dashboard  # noqa: E402
+import watercooler as wc  # noqa: E402
+hockey, soccer = {"path": "hockey/nhl", "good": .59, "bad": .5}, {"path": "soccer/usa.usl.1", "good": .55, "bad": .42}
+assert wc.won_share(hockey, "14-18-5") == (16.5 / 37, 37) and wc.won_share(soccer, "10-10-5") == (15 / 25, 25)
+assert wc.won_share({"path": "hockey/pwhl"}, "2-0-1-0") == (2.5 / 3, 3) and wc.won_share(hockey, "") == (None, 0)
+assert wc.rating(hockey, "14-18-5")[0] == "bad" and wc.rating(hockey, "3-0-0")[0] == "early"
+games = lambda s: [{"res": r} for r in s]  # noqa: E731
+assert [dashboard._streak(games(s)) for s in ("LWWW", "WLL", "WWT", "")] == [3, -2, 0, 0]
+feed = b"""<rss xmlns:ht="https://trends.google.com/trending/rss"><channel><item><title>big thing</title><ht:approx_traffic>1000+</ht:approx_traffic>
+<ht:news_item><ht:news_item_title>Why</ht:news_item_title><ht:news_item_url>https://x.com/1</ht:news_item_url><ht:news_item_source>X</ht:news_item_source></ht:news_item></item>
+<item><title>no story</title></item></channel></rss>"""
+assert wc.trend_items(feed, "U.S.") == [{"q": "big thing", "n": 1000, "place": "U.S.", "why": "Why", "url": "https://x.com/1", "outlet": "X"}]
 print("All build checks passed.")

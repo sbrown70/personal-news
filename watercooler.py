@@ -151,7 +151,7 @@ def local_items(cfg: dict, now: float, fetch_source, item_id) -> tuple[list[dict
     """(stories, one status row per feed for the Feeds tab)."""
     loc, names = cfg["local"], cfg.get("outlet_names") or {}
     drop, tags = _rx(loc.get("drop_titles")), {t.lower() for t in loc.get("drop_tags") or []}
-    sport_drop, copies = _rx(cfg["sports"].get("drop_titles")), _rx([f"^{re.escape(o)}" for o in loc.get("drop_outlets") or []])
+    sport_drop = _rx(cfg["sports"].get("drop_titles"))
     with ThreadPoolExecutor(8) as ex:
         got = list(ex.map(fetch_source, cfg["feeds"]))
     items, seen, status = [], set(), []
@@ -160,9 +160,13 @@ def local_items(cfg: dict, now: float, fetch_source, item_id) -> tuple[list[dict
         for e in res["entries"]:
             outlet = names.get(e.get("via") or "", e.get("via")) if src.get("google_news") else src["outlet"]
             outlet = outlet or src["outlet"]
+            if e.get("via"):  # some headlines carry the outlet's name twice
+                e["title"] = re.sub(rf"\s+[-–|]\s+{re.escape(e['via'])}$", "", e["title"])
             t, key = e["published"], (outlet, e["title"].lower())
             hours = cfg["sports"]["news_hours"] if src.get("sports") else loc["hours"]
-            if not t or t > now + 3600 or now - t > hours * 3600 or key in seen or (copies and copies.search(outlet)):
+            if not t or t > now + 3600 or now - t > hours * 3600 or key in seen:
+                continue
+            if src.get("only_outlets") and outlet not in src["only_outlets"]:
                 continue
             if src.get("sports") and sport_drop and sport_drop.search(e["title"]):
                 continue
