@@ -1,13 +1,13 @@
 {
  "china-chip-exports": {
   "about": "The fight over selling advanced American A.I. chips to China.",
-  "last": 1798114504.0334716,
+  "last": 1798200903.6524556,
   "name": "China chip exports",
   "started": 1797941707.2519214
  },
  "college-sports-overhaul": {
   "about": "Federal legislation to overhaul college athletics, now passed by Congress.",
-  "last": 1798028129.371579,
+  "last": 1798200903.6524556,
   "name": "College sports bill",
   "started": 1797909035.545077
  },
@@ -19,7 +19,7 @@
  },
  "iran-war": {
   "about": "The unresolved U.S.-Israeli war with Iran.",
-  "last": 1798114504.0334716,
+  "last": 1798200903.6524556,
   "name": "Iran war",
   "started": 1797941707.2519214
  },
@@ -43,9 +43,15 @@
  },
  "red-cross-sale": {
   "about": "The plan to sell the Red Cross headquarters in Washington to Trump's library foundation.",
-  "last": 1798028129.371579,
+  "last": 1798200903.6524556,
   "name": "Red Cross headquarters sale",
   "started": 1798028129.371579
+ },
+ "russia-europe-threats": {
+  "about": "Blasts and attempted attacks that have raised alarm about Russian sabotage in Europe.",
+  "last": 1798200903.6524556,
+  "name": "Russian threats in Europe",
+  "started": 1798200903.6524556
  },
  "un-leadership": {
   "about": "The Security Council failed to agree on a new secretary general and named a caretaker.",
@@ -67,7 +73,7 @@
  },
  "war-in-ukraine": {
   "about": "Russia's war against Ukraine.",
-  "last": 1798114504.0334716,
+  "last": 1798200903.6524556,
   "name": "War in Ukraine",
   "started": 1797941707.2519214
  }
