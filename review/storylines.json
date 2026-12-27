@@ -17,6 +17,12 @@
   "name": "Ebola in Congo",
   "started": 1798028129.371579
  },
+ "houthi-saudi-war": {
+  "about": "Fighting between Yemen's Iran-allied Houthis and their foes, including strikes on Saudi Arabia.",
+  "last": 1798373732.6473682,
+  "name": "Houthi war",
+  "started": 1798373732.6473682
+ },
  "iran-war": {
   "about": "The unresolved U.S.-Israeli war with Iran.",
   "last": 1798287290.187514,
@@ -25,7 +31,7 @@
  },
  "israel-new-government": {
   "about": "Gadi Eisenkot's coalition takes power and Netanyahu's side pushes back.",
-  "last": 1798287290.187514,
+  "last": 1798373732.6473682,
   "name": "Israel's new government",
   "started": 1797941707.2519214
  },
@@ -49,7 +55,7 @@
  },
  "russia-europe-threats": {
   "about": "Blasts and attempted attacks that have raised alarm about Russian sabotage in Europe.",
-  "last": 1798200903.6524556,
+  "last": 1798373732.6473682,
   "name": "Russian threats in Europe",
   "started": 1798200903.6524556
  },
@@ -73,7 +79,7 @@
  },
  "war-in-ukraine": {
   "about": "Russia's war against Ukraine.",
-  "last": 1798287290.187514,
+  "last": 1798373732.6473682,
   "name": "War in Ukraine",
   "started": 1797941707.2519214
  }
