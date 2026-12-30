@@ -1,7 +1,13 @@
 {
+ "ai-regulation": {
+  "about": "New laws, hearings and fights over how to regulate artificial intelligence.",
+  "last": 1798632918.1300447,
+  "name": "AI regulation",
+  "started": 1798632918.1300447
+ },
  "china-chip-exports": {
   "about": "The fight over selling advanced American A.I. chips to China.",
-  "last": 1798546505.64312,
+  "last": 1798632918.1300447,
   "name": "China chip exports",
   "started": 1797941707.2519214
  },
@@ -19,7 +25,7 @@
  },
  "houthi-saudi-war": {
   "about": "Fighting between Yemen's Iran-allied Houthis and their foes, including strikes on Saudi Arabia.",
-  "last": 1798373732.6473682,
+  "last": 1798632918.1300447,
   "name": "Houthi war",
   "started": 1798373732.6473682
  },
@@ -31,7 +37,7 @@
  },
  "israel-new-government": {
   "about": "Gadi Eisenkot's coalition takes power and Netanyahu's side pushes back.",
-  "last": 1798546505.64312,
+  "last": 1798632918.1300447,
   "name": "Israel's new government",
   "started": 1797941707.2519214
  },
@@ -49,19 +55,19 @@
  },
  "red-cross-sale": {
   "about": "The plan to sell the Red Cross headquarters in Washington to Trump's library foundation.",
-  "last": 1798200903.6524556,
+  "last": 1798632918.1300447,
   "name": "Red Cross headquarters sale",
   "started": 1798028129.371579
  },
  "russia-europe-threats": {
   "about": "Blasts and attempted attacks that have raised alarm about Russian sabotage in Europe.",
-  "last": 1798546505.64312,
+  "last": 1798632918.1300447,
   "name": "Russian threats in Europe",
   "started": 1798200903.6524556
  },
  "trump-taiwan": {
   "about": "Trump's remarks calling Taiwan part of China and the fallout over U.S. policy.",
-  "last": 1798546505.64312,
+  "last": 1798632918.1300447,
   "name": "Trump and Taiwan",
   "started": 1798546505.64312
  },
@@ -79,13 +85,13 @@
  },
  "us-cuba": {
   "about": "The Trump administration's pressure on Cuba.",
-  "last": 1798546505.64312,
+  "last": 1798632918.1300447,
   "name": "U.S. and Cuba",
   "started": 1797941707.2519214
  },
  "war-in-ukraine": {
   "about": "Russia's war against Ukraine.",
-  "last": 1798546505.64312,
+  "last": 1798632918.1300447,
   "name": "War in Ukraine",
   "started": 1797941707.2519214
  }
