@@ -31,7 +31,7 @@
  },
  "iran-war": {
   "about": "The unresolved U.S.-Israeli war with Iran.",
-  "last": 1798546505.64312,
+  "last": 1798719343.2905312,
   "name": "Iran war",
   "started": 1797941707.2519214
  },
@@ -41,6 +41,12 @@
   "name": "Israel's new government",
   "started": 1797941707.2519214
  },
+ "medicaid-work-rules": {
+  "about": "States begin enforcing new work requirements for Medicaid recipients.",
+  "last": 1798719343.2905312,
+  "name": "Medicaid work rules",
+  "started": 1798719343.2905312
+ },
  "michigan-data-centers": {
   "about": "Proposals and fights over large data center projects across Michigan.",
   "last": 1797909035.545077,
@@ -49,7 +55,7 @@
  },
  "mlb-lockout": {
   "about": "Owners locked out players when the labor deal expired December 1, 2026.",
-  "last": 1798460124.4908423,
+  "last": 1798719343.2905312,
   "name": "MLB lockout",
   "started": 1797909035.545077
  },
@@ -85,13 +91,13 @@
  },
  "us-cuba": {
   "about": "The Trump administration's pressure on Cuba.",
-  "last": 1798632918.1300447,
+  "last": 1798719343.2905312,
   "name": "U.S. and Cuba",
   "started": 1797941707.2519214
  },
  "war-in-ukraine": {
   "about": "Russia's war against Ukraine.",
-  "last": 1798632918.1300447,
+  "last": 1798719343.2905312,
   "name": "War in Ukraine",
   "started": 1797941707.2519214
  }
