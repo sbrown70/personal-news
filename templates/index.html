@@ -1331,7 +1331,7 @@ function eventWhen(e) {
   if (e.when) return e.when;
   const s = ymd(e.start), day = t => new Date(t * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   if (e.end && dayGap(s) <= 0) return dayGap(ymd(e.end)) === 0 ? "Ends today" : `On now, through ${day(ymd(e.end))}`;
-  return e.end ? `${day(s)} to ${day(ymd(e.end))}` : gameDay(s);
+  return e.end ? `${day(s)}–${e.end.slice(0, 7) === e.start.slice(0, 7) ? +e.end.slice(8) : day(ymd(e.end))}` : gameDay(s);
 }
 function bigSports() {
   const big = COOL.big || {}, out = [];
