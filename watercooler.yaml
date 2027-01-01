@@ -155,15 +155,22 @@ big_sports:
     - {name: Stanley Cup playoffs,       path: hockey/nhl}
     - {name: MLB playoffs,               path: baseball/mlb}
     - {name: WNBA playoffs,              path: basketball/wnba}
-  # National headlines: only stories this many outlets have.
+  # National headlines: only ones where something big happened, not previews, opinion or game stories.
   news: 5
-  news_needs: 2
+  news_titles:
+    - "\\b(postponed|postponement|cancell?ed|relocat(ed|es|ion)|lockout|strike|expansion|new commissioner)\\b"
+    - "\\b(traded|blockbuster|trade sending|trade sends|acquired?|acquires)\\b"
+    - "\\b(fired|fires|firing|parts? ways|steps down|resigns|retires|retiring|retirement|hires|hired as|named (new )?(head )?coach)\\b"
+    - "\\b(dies|died|dead at|hospitali[sz]ed|suspended|banned|arrested|indicted|out for (the )?season|season-ending|torn (ACL|Achilles))\\b"
+    - "\\b(wins?|won|clinch(es|ed)?|claims?|captures?|takes) .*\\b(title|championship|Super Bowl|World Series|Stanley Cup|MVP|Heisman|gold medal)\\b"
+    - "\\b(world record|all-time record|NFL record|NBA record|MLB record|NHL record|perfect game|no-hitter)\\b"
   news_hours: 36
   drop_titles:
     - "\\b(promo|bonus) codes?\\b|\\bbonus bets\\b|\\b(odds|spread|sportsbook|betting|bets?|parlays?|picks|predictions?|predicts?)\\b|\\b(Kalshi|Polymarket)\\b"
     - "\\b(fantasy|start/sit|mock draft|power rankings?|rankings|bracketology|cheat sheet)\\b"
     - "\\b(how|where) to (watch|stream)\\b|\\bTV channel\\b|\\blive (updates|blog|score|stream)\\b|\\bupdates, score\\b|\\bwhat to know\\b"
     - "\\b(schedule|highlights|recap|takeaways|grades|winners and losers|injury report)\\b"
+    - "\\b(could|should|would|might|may|rumou?rs?|candidates?|targets?|trade deadline|what if|wake-up call|reacts?|react to|best of|year in review)\\b|\\?$|^(Why|Inside|Opinion)\\b"
   # The calendar. The page shows the next `show` that are on or coming up. Dates checked January 1, 2027.
   # when: shown instead of the dates when the exact day isn't set yet (start and end are then only for sorting).
   # Add the next year's events each autumn; the build log warns when the list runs low.

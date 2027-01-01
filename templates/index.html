@@ -235,6 +235,7 @@ body.cooler .wrap { max-width: 1100px; }
 .csec { display: none; min-width: 0; } .csec.on { display: grid; gap: 16px; }
 .cseg { justify-self: start; max-width: 100%; }
 .cseg button { padding: 6px 11px; white-space: nowrap; }
+@media (max-width: 520px) { .cseg button { padding: 6px 9px; } }
 @media (max-width: 859px) { .ccol:not(:has(.csec.on)) { display: none; } }
 @media (min-width: 860px) { .csec { display: grid; gap: 16px; } .cseg { display: none; } .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cgrid > .wide { grid-column: 1 / -1; } }
 .cq { list-style: none; margin: 0; padding: 0; }

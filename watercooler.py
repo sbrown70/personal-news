@@ -211,12 +211,13 @@ def big_sports(cfg: dict, now: float) -> dict:
 
 
 def sports_headlines(items: list[dict], group, cfg: dict, ours: list) -> list[dict]:
-    """National sports stories several outlets have, most outlets first. Our own teams have their panel."""
-    out = []
+    """National sports news that something happened in (`news_titles`), most outlets first. Our own teams have their panel."""
+    big, out = _rx(cfg["news_titles"]), []
+    items = [i for i in items if big.search(i["title"])]
     for g in group(items) if items else []:
         ms = sorted((items[i] for i in g), key=lambda m: -m["time"])
         links = list({m["outlet"]: m for m in reversed(ms)}.values())
-        if len(links) < cfg["news_needs"] or any(rx.search(m["title"]) for m in ms for rx in ours):
+        if any(rx.search(m["title"]) for m in ms for rx in ours):
             continue
         lead = min(ms, key=lambda m: len(m["title"]))  # the shortest headline is usually the plainest
         links.sort(key=lambda m: m["outlet"] != lead["outlet"])
