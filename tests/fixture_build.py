@@ -80,6 +80,15 @@ FEEDS |= {
    ("Where to party on New Year's Eve in metro Detroit","https://www.wxyz.com/2","A list.","",4),
    ("Michigan State Police trooper honored for rescue on ice","https://www.wxyz.com/3","A rescue.","",4),
  ]),
+ "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en": rss([
+   ("Rose Bowl postponed to Saturday because of heavy rain - ESPN","https://news.google.com/s1","","",3),
+   ("Lions clinch the NFC North title with a win over the Bears - ESPN","https://news.google.com/s2","","",3),
+ ]),
+ "https://www.cbssports.com/rss/headlines/": rss([
+   ("Rose Bowl postponed to Saturday after heavy rain","https://www.cbssports.com/1","","",3),
+   ("Best promo code for the Rose Bowl postponed to Saturday","https://www.cbssports.com/2","","",3),
+   ("Goalie traded for two draft picks by Calgary","https://www.cbssports.com/3","","",3),
+ ]),
  WDIV % "sports": rss([
    ("Lions left tackle returns to practice ahead of Monday night","https://www.clickondetroit.com/4","He practiced in full.","",6),
    ("Michigan football introduces its new head coach in Ann Arbor","https://www.clickondetroit.com/5","He met the press.","",30),
@@ -97,7 +106,7 @@ import dashboard  # noqa: E402
 dashboard.build_dashboard = lambda *a, **k: json.loads((ROOT / "tests" / "dash_sample.json").read_text())
 import watercooler  # noqa: E402
 sample = json.loads((ROOT / "tests" / "cooler_sample.json").read_text())  # from the debug workflow's "cooler" switch
-for part in ("teams", "trends", "alerts"):
+for part in ("teams", "trends", "alerts", "playoffs"):
     setattr(watercooler, part, lambda *a, _p=part: sample[_p])
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp())
 build.build(ROOT / "sources.yaml", out, None)
@@ -135,6 +144,9 @@ check(heads(team("Detroit Lions")["news"]) == ["Lions left tackle returns to pra
 check(any("Skubal" in t for t in heads(team("Detroit Tigers")["news"])), "the page's Tigers stories should be with the Tigers")
 check(heads(cool["campus"]) == ["Michigan football introduces its new head coach in Ann Arbor"], "college headlines should be teams, not the State Police")
 check("robbery" not in json.dumps(cool), "one-outlet routine crime should be left out")
+check([c["title"] for c in cool["big"]["news"]] == ["Rose Bowl postponed to Saturday after heavy rain"] and len(cool["big"]["news"][0]["links"]) == 2, "only the national sports story two outlets have should show")
+check("Goalie traded" not in json.dumps(cool) and "promo code" not in json.dumps(cool), "one-outlet sports stories and ads should be left out")
+check(cool["big"]["events"] and cool["big"]["playoffs"], "the sports calendar and playoffs should be there")
 check("roundabout" not in everything, "water cooler stories shouldn't join the rest of the page")
 page_json = html[html.index("const DATA = "):html.index(";\n", html.index("const DATA = "))]
 check("<" not in page_json, "no raw < may reach the page's data (a headline could break the page)")

@@ -1305,11 +1305,50 @@ function coolQuick() {
   add("Around here", loc.map(coolLink).join("<br>"));
   const recent = majors.filter(t => t.last?.res && t0 - t.last.t < 40 * 3600);
   add("Last game", recent.map(t => esc(`The ${t.name} ${lastSay(t)}.`)).join(" "));
+  add("Big in sports", esc(bigQuick()));
   const hot = [...others].sort((a, b) => b.streak - a.streak)[0], cold = [...others].sort((a, b) => a.streak - b.streak)[0];
   add("Hot and cold", [hot?.streak >= 4 ? `${coolName(hot)} has won ${hot.streak} straight.` : "", cold?.streak <= -4 ? `${coolName(cold)} has lost ${-cold.streak} straight.` : ""].filter(Boolean).map(esc).join(" "));
   const w = live.wx, warn = liveAlerts()[0];
   if (w?.current) add("Weather", esc(`${warn ? `${warn.event} in effect${warn.start > t0 ? ` from ${fmtTime(warn.start)}` : ""}. ` : ""}${bigChange(w, wxDayIndex(w, t0)) || rainSay(w)}`));
   return `<section class="panel wide" id="cQuick"><header><h2>The short version</h2><span class="asof">As of ${esc(fmtTime(DATA.generated))}</span></header><ul class="cq">${rows.join("")}</ul></section>`;
+}
+
+// National sports: playoffs under way (ESPN's schedule), what's coming up, and the widely covered stories.
+const ymd = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).getTime() / 1000; };
+const bigGames = p => p.games.filter(g => g.state !== "post" || Date.now() / 1000 - g.t < 40 * 3600);
+function bigScore(g) {  // "Notre Dame beat Iowa 34–24", "Georgia vs. BYU"
+  const [a, h] = [g.away, g.home];
+  if (!a.name && !h.name) return "Teams to be decided";
+  if (g.state === "post" && a.won !== h.won) { const [w, l] = a.won ? [a, h] : [h, a]; return `${w.name} beat ${l.name} ${w.score}–${l.score}`; }
+  if (g.state !== "pre") return `${a.name} ${a.score}, ${h.name} ${h.score}`;
+  return [a, h].map(s => s.name ? (s.seed ? `No. ${s.seed} ` : "") + s.name : "a team to be decided").join(" vs. ");
+}
+const bigWhen = g => g.state === "post" ? cap(sayDay(g.t)) : g.state === "in" ? `On now (${g.detail})` : `${gameDay(g.t)}${g.tbd ? "" : ` at ${fmtTime(g.t)}`}${tv(g)}`;
+const bigGame = g => { const say = esc(bigScore(g)), u = okUrl(g.url); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${say}</a>` : `<b>${say}</b>`}<span>${esc([bigWhen(g), g.round, g.series].filter(Boolean).join(" · "))}</span></li>`; };
+const bigEvents = () => (COOL.big?.events || []).filter(e => dayGap(ymd(e.end || e.start)) >= 0);
+function eventWhen(e) {
+  if (e.when) return e.when;
+  const s = ymd(e.start), day = t => new Date(t * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  if (e.end && dayGap(s) <= 0) return dayGap(ymd(e.end)) === 0 ? "Ends today" : `On now, through ${day(ymd(e.end))}`;
+  return e.end ? `${day(s)} to ${day(ymd(e.end))}` : gameDay(s);
+}
+function bigSports() {
+  const big = COOL.big || {}, out = [];
+  for (const p of big.playoffs || []) {
+    const games = bigGames(p), done = games.filter(g => g.state === "post").slice(-4), next = games.filter(g => g.state !== "post"), more = next.length - 8;
+    if (games.length) out.push(`<h3 class="csub">${esc(p.name)}</h3><ul class="rel first">${[...next.slice(0, 8), ...done.reverse()].map(bigGame).join("")}</ul>${more > 0 ? `<p class="dempty">And ${more} more this week.</p>` : ""}`);
+  }
+  if (big.news?.length) out.push(`<h3 class="csub">Making headlines</h3>${coolList(big.news)}`);
+  const ev = bigEvents().slice(0, 8);
+  if (ev.length) out.push(`<h3 class="csub">Coming up</h3><ul class="cq">${ev.map(e => `<li><span class="k">${esc(eventWhen(e))}</span><span><b>${esc(e.name)}</b>${e.note ? `<br>${esc(e.note)}` : ""}</span></li>`).join("")}</ul>`);
+  return out.join("");
+}
+// For the short version: today's playoff games, or else the next big event within a week.
+function bigQuick() {
+  const today = (COOL.big?.playoffs || []).map(p => [p.name, p.games.filter(g => dayGap(g.t) === 0)]).filter(([, g]) => g.length);
+  if (today.length) return today.map(([name, g]) => `${name} today: ${g.slice(0, 3).map(x => bigScore(x) + (x.state === "pre" && !x.tbd ? ` at ${fmtTime(x.t)}` : x.state === "in" ? " (on now)" : "")).join("; ")}${g.length > 3 ? `; and ${g.length - 3} more` : ""}.`).join(" ");
+  const e = bigEvents().find(x => !x.when && dayGap(ymd(x.start)) >= 0 && dayGap(ymd(x.start)) < 7);
+  return e ? `${e.name}: ${eventWhen(e)}.` : "";
 }
 
 function coolMajor(t) {
@@ -1336,7 +1375,7 @@ function renderCooler() {
     .map(([k, label]) => [label, on.filter(t => t.rating === k)]).filter(([, g]) => g.length);
   const local = [["Several outlets have it", l.talked], ["In Oakland County", l.nearby], ["Things to do, openings and closings", l.to_do]].filter(([, x]) => x?.length);
   // On a phone, one section at a time under the short version; on a wide screen, all of them.
-  const pick = state.cool || "talk", tabs = [["talk", "Hot topics"], ["local", "Local"], ["teams", "Teams"], ["wx", "Weather"]];
+  const pick = state.cool || "talk", tabs = [["talk", "Hot topics"], ["sports", "Sports"], ["local", "Local"], ["teams", "Teams"], ["wx", "Weather"]];
   const sec = (k, html) => `<div class="csec${pick === k ? " on" : ""}">${html}</div>`;
   const panel = (title, body, note = "") => `<section class="panel"><header><h2>${title}</h2>${note ? `<span class="asof">${note}</span>` : ""}</header>${body}</section>`;
   return `<div class="cgrid">${coolNext()}${coolQuick()}
@@ -1344,6 +1383,7 @@ function renderCooler() {
     <div class="ccol">
       ${sec("talk", panel("Hot topics", (top.length ? `<ul class="rel first">${top.map(pageItem).join("")}</ul>` : '<p class="dempty">No big stories right now.</p>')
         + (tr.length ? `<h3 class="csub">What people are searching for</h3><ul class="rel first">${tr.map(t => `<li><a href="${esc(okUrl(t.url))}" target="_blank" rel="noopener" style="text-transform:capitalize">${esc(t.q)}</a><span>${esc(t.why)} · ${esc(t.outlet)}${t.place === "Michigan" ? " · searched in Michigan" : ""}</span></li>`).join("")}</ul>` : "")))}
+      ${sec("sports", panel("Big in sports", bigSports() || '<p class="dempty">The sports feeds didn’t load this time.</p>', `As of ${esc(fmtTime(DATA.generated))}`))}
       ${sec("local", panel("Around metro Detroit", local.map(([h, x]) => `<h3 class="csub">${h}</h3>${coolList(x)}`).join("") || '<p class="dempty">The local feeds didn’t load this time.</p>'))}
       ${sec("wx", coolWeather())}
     </div><div class="ccol">

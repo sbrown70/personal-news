@@ -110,4 +110,15 @@ for r in rows:
 cool = {"at": now, "teams": [], "_cfg": cfg, "_items": flat}
 wc.local_topics(cool, lambda items: groups)
 assert len(cool["local"]["talked"]) == size and [c["title"] for c in cool["local"]["nearby"]] == ["Novi votes on a new park"]
+# Big in sports: playoff games only, whatever else is on ESPN's scoreboard; the calendar drops what's over.
+cfp = next(lg for lg in cfg["big_sports"]["playoffs"] if lg["name"] == "College Football Playoff")
+side = lambda where, name, score, won: {"homeAway": where, "team": {"location": name}, "score": score, "winner": won, "curatedRank": {"current": 3}}  # noqa: E731
+event = lambda label, state="post": {"id": "1", "date": "2027-01-01T17:00Z", "season": {"type": 3}, "status": {"type": {"state": state}}, "links": [],  # noqa: E731
+    "competitions": [{"notes": [{"headline": label}], "broadcast": "TNT", "competitors": [side("home", "Notre Dame", "34", True), side("away", "TBD", "0", False)]}]}
+g = wc.playoff_game(cfp, event("College Football Playoff Quarterfinal at the Cotton Bowl Presented by X"))
+assert g["round"] == "Quarterfinal at the Cotton Bowl" and g["home"] == {"name": "Notre Dame", "seed": 3, "score": "34", "won": True} and g["away"]["name"] == ""
+assert wc.playoff_game(cfp, event("Citrus Bowl")) is None and wc.playoff_game(cfp, event("College Football Playoff", "pre"))["home"]["score"] is None
+days = {"show": 1, "events": [{"name": "b", "start": "2027-01-09"}, {"name": "a", "start": "2026-12-30", "end": "2027-01-02"}, {"name": "over", "start": "2026-12-31"}]}
+assert [e["name"] for e in wc.coming_up(days, 1798830000)] == ["a", "b"]  # Jan 1, 2027
+assert all(str(e["start"]) <= str(e.get("end", e["start"])) for e in cfg["big_sports"]["events"])
 print("All build checks passed.")

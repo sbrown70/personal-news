@@ -33,6 +33,10 @@ feeds:
   - {name: WDIV sports,        outlet: WDIV Local 4, sports: true, urls: ["https://www.clickondetroit.com/arc/outboundfeeds/rss/category/sports/?outputType=xml"]}
   - {name: WXYZ sports,        outlet: WXYZ 7,       sports: true, urls: ["https://www.wxyz.com/sports.rss"]}
   - {name: Fox 2 sports,       outlet: Fox 2,        sports: true, urls: ["https://www.fox2detroit.com/rss/category/sports"]}
+  # National sports. national: true = used only for the headlines under "Big in sports".
+  - {name: Sports headlines (Google News), outlet: Google News, google_news: true, national: true,
+     urls: ["https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en"]}
+  - {name: CBS Sports headlines, outlet: CBS Sports, national: true, urls: ["https://www.cbssports.com/rss/headlines/"]}
 
 # Google News names the paper behind each story; these are the ones we also read directly.
 outlet_names:
@@ -135,3 +139,67 @@ sports:
     - {league: mhoc, espn: 2711, site: "https://wmubroncos.com/sports/mens-ice-hockey"}
     - {league: pwhl, espn: 135287, site: "https://www.thepwhl.com"}
     - {league: usl, espn: 19179, site: "https://www.detcityfc.com"}
+
+# Big in sports: national, for the events everyone talks about.
+big_sports:
+  # Leagues to check for playoffs on every build. Their games (yesterday to `days` ahead) come from ESPN by
+  # themselves, so a postponed game moves on its own. only: the words in ESPN's round label that mark a playoff
+  # game (they're cut from the round's name); college: show school names and seeds; groups: ESPN's id for the bracket.
+  days: 7
+  playoffs:
+    - {name: College Football Playoff,   path: football/college-football, college: true, only: "College Football Playoff"}
+    - {name: NFL playoffs,               path: football/nfl}
+    - {name: "Men’s March Madness",      path: basketball/mens-college-basketball, college: true, groups: 100, only: "NCAA Men.s Basketball Championship"}
+    - {name: "Women’s March Madness",    path: basketball/womens-college-basketball, college: true, groups: 100, only: "NCAA Women.s (Basketball )?Championship"}
+    - {name: NBA playoffs,               path: basketball/nba}
+    - {name: Stanley Cup playoffs,       path: hockey/nhl}
+    - {name: MLB playoffs,               path: baseball/mlb}
+    - {name: WNBA playoffs,              path: basketball/wnba}
+  # National headlines: only stories this many outlets have.
+  news: 5
+  news_needs: 2
+  news_hours: 36
+  drop_titles:
+    - "\\b(promo|bonus) codes?\\b|\\bbonus bets\\b|\\b(odds|spread|sportsbook|betting|bets?|parlays?|picks|predictions?|predicts?)\\b|\\b(Kalshi|Polymarket)\\b"
+    - "\\b(fantasy|start/sit|mock draft|power rankings?|rankings|bracketology|cheat sheet)\\b"
+    - "\\b(how|where) to (watch|stream)\\b|\\bTV channel\\b|\\blive (updates|blog|score|stream)\\b|\\bupdates, score\\b|\\bwhat to know\\b"
+    - "\\b(schedule|highlights|recap|takeaways|grades|winners and losers|injury report)\\b"
+  # The calendar. The page shows the next `show` that are on or coming up. Dates checked January 1, 2027.
+  # when: shown instead of the dates when the exact day isn't set yet (start and end are then only for sorting).
+  # Add the next year's events each autumn; the build log warns when the list runs low.
+  show: 8
+  events:
+    - {name: "CFP semifinals", start: "2027-01-14", end: "2027-01-15", note: "Orange Bowl Thursday, Sugar Bowl Friday"}
+    - {name: "NFL wild-card weekend", start: "2027-01-16", end: "2027-01-18", note: "The NFL playoffs begin"}
+    - {name: "Australian Open", start: "2027-01-17", end: "2027-01-31", note: "Tennis, Melbourne"}
+    - {name: "NFL divisional round", start: "2027-01-23", end: "2027-01-24"}
+    - {name: "CFP national championship", start: "2027-01-25", note: "Las Vegas"}
+    - {name: "NFL conference championships", start: "2027-01-31", note: "Winners go to the Super Bowl"}
+    - {name: "Super Bowl LXI", start: "2027-02-14", note: "SoFi Stadium, Los Angeles area"}
+    - {name: "NBA All-Star Game", start: "2027-02-21", note: "Phoenix"}
+    - {name: "Daytona 500", start: "2027-02-21", note: "NASCAR’s season opener"}
+    - {name: "Selection Sunday", start: "2027-03-14", note: "March Madness brackets come out"}
+    - {name: "Men’s March Madness", start: "2027-03-16", end: "2027-03-28", note: "Opening round through the regional finals"}
+    - {name: "MLB Opening Day", start: "2027-03-25", note: "Scheduled; depends on a labor deal"}
+    - {name: "Women’s Final Four", start: "2027-04-02", end: "2027-04-04", note: "Columbus, Ohio"}
+    - {name: "Men’s Final Four", start: "2027-04-03", end: "2027-04-05", note: "At Ford Field in Detroit"}
+    - {name: "The Masters", start: "2027-04-08", end: "2027-04-11", note: "Golf, Augusta National"}
+    - {name: "Stanley Cup playoffs begin", start: "2027-04-14", end: "2027-04-17", when: "Mid-April"}
+    - {name: "NBA playoffs begin", start: "2027-04-17"}
+    - {name: "NFL draft", start: "2027-04-29", end: "2027-05-01", note: "Washington, D.C."}
+    - {name: "Kentucky Derby", start: "2027-05-01", note: "Churchill Downs"}
+    - {name: "PGA Championship", start: "2027-05-20", end: "2027-05-23", note: "Golf, Frisco, Texas"}
+    - {name: "Preakness Stakes", start: "2027-05-23", note: "Second leg of the Triple Crown, in Baltimore"}
+    - {name: "French Open", start: "2027-05-23", end: "2027-06-06", note: "Tennis, Paris"}
+    - {name: "Indianapolis 500", start: "2027-05-30"}
+    - {name: "NBA Finals", start: "2027-06-03", end: "2027-06-20", when: "June"}
+    - {name: "Stanley Cup Final", start: "2027-06-03", end: "2027-06-20", when: "June"}
+    - {name: "Belmont Stakes", start: "2027-06-05", note: "Last leg of the Triple Crown"}
+    - {name: "U.S. Open (golf)", start: "2027-06-17", end: "2027-06-20", note: "Pebble Beach"}
+    - {name: "Women’s World Cup", start: "2027-06-24", end: "2027-07-25", note: "Soccer, in Brazil"}
+    - {name: "Wimbledon", start: "2027-06-28", end: "2027-07-11", note: "Tennis, London"}
+    - {name: "MLB All-Star Game", start: "2027-07-13", note: "Wrigley Field, Chicago"}
+    - {name: "The Open Championship", start: "2027-07-15", end: "2027-07-18", note: "Golf, St Andrews"}
+    - {name: "U.S. Open (tennis)", start: "2027-08-29", end: "2027-09-12", note: "New York"}
+    - {name: "Ryder Cup", start: "2027-09-17", end: "2027-09-19", note: "Golf, in Ireland"}
+    - {name: "MLB playoffs begin", start: "2027-09-28", end: "2027-10-02", when: "Around October 1"}
