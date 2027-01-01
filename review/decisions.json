@@ -28,9 +28,21 @@
    "at": 1797941707.2519214,
    "why": "side piece"
   },
+  "318283bd4995": {
+   "at": 1798805761.7191813,
+   "why": "explainer duplicating the storm story"
+  },
+  "32e33ab7956c": {
+   "at": 1798805761.7191813,
+   "why": "sales mix trivia"
+  },
   "33535c0a75ef": {
    "at": 1798287290.187514,
    "why": "routine weekly stock recap"
+  },
+  "33d979cd621a": {
+   "at": 1798805761.7191813,
+   "why": "holiday photo roundup"
   },
   "3bddc7a24e08": {
    "at": 1798546505.64312,
@@ -51,6 +63,10 @@
   "4c7010426394": {
    "at": 1798719343.2905312,
    "why": "side piece on Cuba strike"
+  },
+  "538b72d881b2": {
+   "at": 1798805761.7191813,
+   "why": "lifestyle feature"
   },
   "585b07a315e2": {
    "at": 1798719343.2905312,
@@ -116,6 +132,10 @@
    "at": 1798632918.1300447,
    "why": "side analysis"
   },
+  "b011b5608a3a": {
+   "at": 1798805761.7191813,
+   "why": "weekly stock recap"
+  },
   "b46254ad0f05": {
    "at": 1798460124.4908423,
    "why": "same reaction as the Democrats card"
@@ -151,6 +171,10 @@
   "c0cb03aa9d9e": {
    "at": 1798200903.6524556,
    "why": "existing models launched abroad"
+  },
+  "c74b6fe77b91": {
+   "at": 1798805761.7191813,
+   "why": "older version of the storm story"
   },
   "c9a8b5963d37": {
    "at": 1798460124.4908423,
@@ -237,7 +261,7 @@
    "why": "overtaken by the strike"
   }
  },
- "last_review": "2026-12-31T12:15:43Z",
+ "last_review": "2027-01-01T12:16:01Z",
  "lines": {
   "01879a7fd8f6": {
    "at": 1798287290.187514,
@@ -279,6 +303,10 @@
    "at": 1798114504.0334716,
    "line": "us-cuba"
   },
+  "17c868f3c42f": {
+   "at": 1798805761.7191813,
+   "line": "canada-trade-war"
+  },
   "1a8929d1d483": {
    "at": 1798546505.64312,
    "line": "us-cuba"
@@ -286,6 +314,10 @@
   "1b08070b4552": {
    "at": 1798114504.0334716,
    "line": "iran-war"
+  },
+  "1c900e4aea0b": {
+   "at": 1798805761.7191813,
+   "line": "us-cuba"
   },
   "1d6890ce66dd": {
    "at": 1798546505.64312,
@@ -298,6 +330,10 @@
   "1e6e07328a98": {
    "at": 1798632918.1300447,
    "line": "ai-regulation"
+  },
+  "1effb9748650": {
+   "at": 1798805761.7191813,
+   "line": "iran-war"
   },
   "2297d6a6c7d1": {
    "at": 1798546505.64312,
@@ -331,6 +367,10 @@
    "at": 1797941707.2519214,
    "line": "war-in-ukraine"
   },
+  "2856c7de1e54": {
+   "at": 1798805761.7191813,
+   "line": "canada-trade-war"
+  },
   "2a0f9fd684f8": {
    "at": 1798114504.0334716,
    "line": "war-in-ukraine"
@@ -350,6 +390,10 @@
   "31f976f00dcd": {
    "at": 1797909035.545077,
    "line": "michigan-data-centers"
+  },
+  "334642fac606": {
+   "at": 1798805761.7191813,
+   "line": "us-cuba"
   },
   "336efb2c9c51": {
    "at": 1798632918.1300447,
@@ -378,6 +422,10 @@
   "3ae7f2ce9d14": {
    "at": 1798546505.64312,
    "line": "israel-new-government"
+  },
+  "3fda3c54beb9": {
+   "at": 1798805761.7191813,
+   "line": "iran-war"
   },
   "40e445af5cef": {
    "at": 1798460124.4908423,
@@ -439,6 +487,10 @@
    "at": 1797909035.545077,
    "line": "michigan-data-centers"
   },
+  "4f2b36225007": {
+   "at": 1798805761.7191813,
+   "line": "houthi-saudi-war"
+  },
   "4fc83b19a12d": {
    "at": 1798028129.371579,
    "line": "red-cross-sale"
@@ -467,6 +519,10 @@
    "at": 1798200903.6524556,
    "line": "russia-europe-threats"
   },
+  "56d3b08402d8": {
+   "at": 1798805761.7191813,
+   "line": "iran-war"
+  },
   "5730dcf58c48": {
    "at": 1798546505.64312,
    "line": "us-cuba"
@@ -482,6 +538,10 @@
   "5a7d4ab2f1d3": {
    "at": 1798632918.1300447,
    "line": "us-cuba"
+  },
+  "5a9989a55274": {
+   "at": 1798805761.7191813,
+   "line": "iran-war"
   },
   "61a1cc309d62": {
    "at": 1798460124.4908423,
@@ -543,6 +603,10 @@
    "at": 1798632918.1300447,
    "line": "us-cuba"
   },
+  "72bc810c3fd6": {
+   "at": 1798805761.7191813,
+   "line": "iran-war"
+  },
   "73f7e6d3c51f": {
    "at": 1798632918.1300447,
    "line": "war-in-ukraine"
@@ -578,6 +642,10 @@
   "800e8c793edd": {
    "at": 1797909035.545077,
    "line": "mlb-lockout"
+  },
+  "8086f0475d3b": {
+   "at": 1798805761.7191813,
+   "line": "canada-trade-war"
   },
   "80c71722e48f": {
    "at": 1798719343.2905312,
@@ -747,6 +815,10 @@
    "at": 1798460124.4908423,
    "line": "us-cuba"
   },
+  "b51fde90e67d": {
+   "at": 1798805761.7191813,
+   "line": "israel-new-government"
+  },
   "b57215530bdc": {
    "at": 1798632918.1300447,
    "line": "us-cuba"
@@ -806,6 +878,10 @@
   "c3bfb8a3ce42": {
    "at": 1798632918.1300447,
    "line": "red-cross-sale"
+  },
+  "c5d5af86dd96": {
+   "at": 1798805761.7191813,
+   "line": "us-cuba"
   },
   "c7865b21f1bf": {
    "at": 1798287290.187514,
@@ -1011,6 +1087,10 @@
    "at": 1798546505.64312,
    "line": "us-cuba"
   },
+  "f7da89304853": {
+   "at": 1798805761.7191813,
+   "line": "us-cuba"
+  },
   "f80cd409322f": {
    "at": 1798287290.187514,
    "line": "war-in-ukraine"
@@ -1065,10 +1145,6 @@
    "at": 1797723894.6173255,
    "verdict": "same"
   },
-  "02c350bf156a|16419600caf9": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
   "02c350bf156a|4477fb1fd13d": {
    "at": 1797677098.5501187,
    "verdict": "different"
@@ -1109,13 +1185,9 @@
    "at": 1798028129.371579,
    "verdict": "same"
   },
-  "0737196a8bd0|6be888c065fe": {
-   "at": 1797522308.660421,
-   "verdict": "different"
-  },
-  "0737196a8bd0|a744028b2ddc": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
+  "04b4060e3c39|801123c27d9e": {
+   "at": 1798805761.7191813,
+   "verdict": "same"
   },
   "0749d328d51b|1b03d0074f64": {
    "at": 1798028129.371579,
@@ -1253,25 +1325,13 @@
    "at": 1798114504.0334716,
    "verdict": "different"
   },
+  "1022a50f5308|8352051d6eb5": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
   "1033a14269ed|41ccf09012d3": {
    "at": 1797608703.441177,
    "verdict": "different"
-  },
-  "1033a14269ed|4cf7693669a5": {
-   "at": 1797522308.660421,
-   "verdict": "same"
-  },
-  "1033a14269ed|917094db7ef1": {
-   "at": 1797522308.660421,
-   "verdict": "different"
-  },
-  "1033a14269ed|a61751544fdc": {
-   "at": 1797522308.660421,
-   "verdict": "same"
-  },
-  "10fffed16f9d|18080600fe50": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
   },
   "10fffed16f9d|4477fb1fd13d": {
    "at": 1797677098.5501187,
@@ -1280,14 +1340,6 @@
   "10fffed16f9d|4735741c4bfa": {
    "at": 1797608703.441177,
    "verdict": "different"
-  },
-  "10fffed16f9d|56339ff83a63": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "10fffed16f9d|a4f22d0d961a": {
-   "at": 1797522308.660421,
-   "verdict": "same"
   },
   "11900cc0ef83|408f7c454477": {
    "at": 1798546505.64312,
@@ -1320,10 +1372,6 @@
   "11b01e38bf70|9e57cfe9019a": {
    "at": 1797763486.9631999,
    "verdict": "different"
-  },
-  "1222a7e2b195|c8078caf0c47": {
-   "at": 1797590695.0327513,
-   "verdict": "same"
   },
   "132342d18a80|4fc83b19a12d": {
    "at": 1798028129.371579,
@@ -1373,41 +1421,9 @@
    "at": 1798546505.64312,
    "verdict": "different"
   },
-  "15b37a2c9476|236772cab178": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "15b37a2c9476|3cedb4c5f042": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "15b37a2c9476|4cf7693669a5": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "15b37a2c9476|6b715faa1f7f": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "15b37a2c9476|917094db7ef1": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "15b37a2c9476|998111cfa3b1": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
   "15b37a2c9476|9b69980ee8de": {
    "at": 1797677098.5501187,
    "verdict": "same"
-  },
-  "15b37a2c9476|a61751544fdc": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "15b37a2c9476|a9b4497166b3": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
   },
   "15b37a2c9476|c687c3829162": {
    "at": 1797608703.441177,
@@ -1415,26 +1431,6 @@
   },
   "15b37a2c9476|c69891a59b1e": {
    "at": 1797608703.441177,
-   "verdict": "same"
-  },
-  "15b37a2c9476|c94e2f0d0614": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "15b37a2c9476|ce25987f13c6": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "15b37a2c9476|ce5fd12ced60": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "15b37a2c9476|e7812b11b479": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "15b37a2c9476|fa1e1bc6a8ac": {
-   "at": 1797551104.5571704,
    "verdict": "same"
   },
   "1615a8339f28|1d6890ce66dd": {
@@ -1449,25 +1445,13 @@
    "at": 1797608703.441177,
    "verdict": "same"
   },
-  "16419600caf9|545dccdd3745": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "16419600caf9|56339ff83a63": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "16419600caf9|67f98233aeca": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
   "16419600caf9|6f23a633fc36": {
    "at": 1797637499.4339,
    "verdict": "same"
   },
-  "17f3161a4ca4|d57ee460bc69": {
-   "at": 1797590695.0327513,
-   "verdict": "different"
+  "17c868f3c42f|fd99fb4b46c7": {
+   "at": 1798805761.7191813,
+   "verdict": "same"
   },
   "18080600fe50|34423759d155": {
    "at": 1797637499.4339,
@@ -1476,14 +1460,6 @@
   "18080600fe50|4477fb1fd13d": {
    "at": 1797677098.5501187,
    "verdict": "different"
-  },
-  "18080600fe50|605c33777904": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "18080600fe50|fbf8c52f7e0c": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
   },
   "1859fc3fa44d|26be7be775ae": {
    "at": 1798632918.1300447,
@@ -1553,10 +1529,6 @@
    "at": 1798632918.1300447,
    "verdict": "same"
   },
-  "1b5baa968fa7|5da5d1d5681c": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
   "1b7e0863fff1|be436f76b521": {
    "at": 1797695093.3853173,
    "verdict": "same"
@@ -1565,12 +1537,28 @@
    "at": 1798287290.187514,
    "verdict": "different"
   },
-  "1c9b80572d1f|eab12289ba4a": {
-   "at": 1798028129.371579,
+  "1c900e4aea0b|64b789d0ea28": {
+   "at": 1798805761.7191813,
    "verdict": "different"
   },
-  "1cfd67620367|7799c3bcb648": {
-   "at": 1797551104.5571704,
+  "1c900e4aea0b|845f98f77b3f": {
+   "at": 1798805761.7191813,
+   "verdict": "same"
+  },
+  "1c900e4aea0b|e21d1989180b": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
+  "1c900e4aea0b|e8e888102b40": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
+  "1c900e4aea0b|eddb44bc60ac": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
+  "1c9b80572d1f|eab12289ba4a": {
+   "at": 1798028129.371579,
    "verdict": "different"
   },
   "1d30b82980cf|ff0d823b505f": {
@@ -1581,17 +1569,9 @@
    "at": 1798114504.0334716,
    "verdict": "same"
   },
-  "1fac244f9f5c|ad93105b857d": {
-   "at": 1797522308.660421,
-   "verdict": "same"
-  },
   "2003fb15f053|c69891a59b1e": {
    "at": 1797608703.441177,
    "verdict": "same"
-  },
-  "2003fb15f053|ce5fd12ced60": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
   },
   "20051ad62bf2|37c321797c71": {
    "at": 1798546505.64312,
@@ -1669,10 +1649,6 @@
    "at": 1797608703.441177,
    "verdict": "different"
   },
-  "209c0fdf97ad|fbf8c52f7e0c": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
   "22146843344a|b7d516900dcf": {
    "at": 1797637499.4339,
    "verdict": "same"
@@ -1683,10 +1659,6 @@
   },
   "22630e9cf606|6fd7eacfa18b": {
    "at": 1798114504.0334716,
-   "verdict": "different"
-  },
-  "236772cab178|6cc3cff632b6": {
-   "at": 1797522308.660421,
    "verdict": "different"
   },
   "23bb57e202a1|9c3ed5d10df9": {
@@ -1813,6 +1785,10 @@
    "at": 1798632918.1300447,
    "verdict": "different"
   },
+  "26be7be775ae|4e6f7a2d0951": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
   "26be7be775ae|5347ed1cf7a5": {
    "at": 1798632918.1300447,
    "verdict": "same"
@@ -1897,6 +1873,10 @@
    "at": 1798632918.1300447,
    "verdict": "different"
   },
+  "26be7be775ae|f95b51c2a1d4": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
   "2730fe23f74d|336efb2c9c51": {
    "at": 1798546505.64312,
    "verdict": "different"
@@ -1919,10 +1899,6 @@
   },
   "2730fe23f74d|fe16d6008929": {
    "at": 1798546505.64312,
-   "verdict": "different"
-  },
-  "27817e424e7b|998111cfa3b1": {
-   "at": 1797522308.660421,
    "verdict": "different"
   },
   "284783b9515e|91a46ca4458e": {
@@ -1961,28 +1937,12 @@
    "at": 1797608703.441177,
    "verdict": "same"
   },
-  "2a9d559bf0a0|545dccdd3745": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "2a9d559bf0a0|56339ff83a63": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "2a9d559bf0a0|a4f22d0d961a": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
   "2ac5ac0f26cc|48c10e65beaa": {
    "at": 1798114504.0334716,
    "verdict": "different"
   },
   "2d395abf2da4|4fc83b19a12d": {
    "at": 1798028129.371579,
-   "verdict": "same"
-  },
-  "2d78e779266c|9fd6ab0f7b44": {
-   "at": 1797522308.660421,
    "verdict": "same"
   },
   "2ec8ef79b027|7646f914f249": {
@@ -2015,6 +1975,14 @@
   },
   "329a757cd3b4|4580599ef5e7": {
    "at": 1798719343.2905312,
+   "verdict": "different"
+  },
+  "334642fac606|c5d5af86dd96": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
+  "334642fac606|f95b51c2a1d4": {
+   "at": 1798805761.7191813,
    "verdict": "different"
   },
   "336efb2c9c51|38843b2d662e": {
@@ -2169,16 +2137,8 @@
    "at": 1797608703.441177,
    "verdict": "different"
   },
-  "344bf28880e6|fbf8c52f7e0c": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
   "345c421586cc|bf4221657a25": {
    "at": 1797695093.3853173,
-   "verdict": "same"
-  },
-  "345c421586cc|da4ee17c39b9": {
-   "at": 1797551104.5571704,
    "verdict": "same"
   },
   "3522bc6d53dc|df7733ee48f3": {
@@ -2188,6 +2148,10 @@
   "3522bc6d53dc|f80cd409322f": {
    "at": 1798373732.6473682,
    "verdict": "same"
+  },
+  "368f3c35d0ba|c5ac26a5641d": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
   },
   "37c321797c71|962f8cdb6efb": {
    "at": 1798460124.4908423,
@@ -2288,18 +2252,6 @@
   "3cedb4c5f042|c69891a59b1e": {
    "at": 1797608703.441177,
    "verdict": "same"
-  },
-  "3cedb4c5f042|c94e2f0d0614": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "3cedb4c5f042|ce5fd12ced60": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "3cedb4c5f042|fa1e1bc6a8ac": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
   },
   "3f041be50da4|8c30da0d58c3": {
    "at": 1798632918.1300447,
@@ -2477,8 +2429,8 @@
    "at": 1797723894.6173255,
    "verdict": "different"
   },
-  "425d54b2a53c|f50228c193fe": {
-   "at": 1797551104.5571704,
+  "4201f4834879|e8e888102b40": {
+   "at": 1798805761.7191813,
    "verdict": "different"
   },
   "435d0bb8a334|e417272a4f1d": {
@@ -2525,6 +2477,10 @@
    "at": 1798546505.64312,
    "verdict": "different"
   },
+  "449f413039bd|845f98f77b3f": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
   "449f413039bd|b46254ad0f05": {
    "at": 1798546505.64312,
    "verdict": "different"
@@ -2553,12 +2509,24 @@
    "at": 1798632918.1300447,
    "verdict": "different"
   },
+  "44c976924091|64b789d0ea28": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
   "44c976924091|81f418daf34f": {
    "at": 1798632918.1300447,
    "verdict": "different"
   },
+  "44c976924091|845f98f77b3f": {
+   "at": 1798805761.7191813,
+   "verdict": "same"
+  },
   "44c976924091|962f8cdb6efb": {
    "at": 1798632918.1300447,
+   "verdict": "different"
+  },
+  "44c976924091|97b784a42a65": {
+   "at": 1798805761.7191813,
    "verdict": "different"
   },
   "44c976924091|c7c110e35aa1": {
@@ -2593,8 +2561,16 @@
    "at": 1797867903.7503927,
    "verdict": "different"
   },
+  "4580599ef5e7|64b789d0ea28": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
   "4580599ef5e7|81f418daf34f": {
    "at": 1798632918.1300447,
+   "verdict": "different"
+  },
+  "4580599ef5e7|845f98f77b3f": {
+   "at": 1798805761.7191813,
    "verdict": "different"
   },
   "4580599ef5e7|962f8cdb6efb": {
@@ -2661,6 +2637,10 @@
    "at": 1798719343.2905312,
    "verdict": "different"
   },
+  "487fff452aac|defc2f7d1b32": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
   "4985af629ee2|64b789d0ea28": {
    "at": 1798719343.2905312,
    "verdict": "different"
@@ -2689,16 +2669,12 @@
    "at": 1798460124.4908423,
    "verdict": "different"
   },
-  "4a703ee7f296|940a77340df6": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "4a703ee7f296|9f4d51fbfca4": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
   "4bf547550677|992e6920720c": {
    "at": 1798546505.64312,
+   "verdict": "different"
+  },
+  "4c08a6be97d8|e64d30455e85": {
+   "at": 1798805761.7191813,
    "verdict": "different"
   },
   "4c7010426394|e21d1989180b": {
@@ -2712,18 +2688,6 @@
   "4cb2a1d31025|9149eaa00e5b": {
    "at": 1798114504.0334716,
    "verdict": "different"
-  },
-  "4cf7693669a5|c94e2f0d0614": {
-   "at": 1797522308.660421,
-   "verdict": "same"
-  },
-  "4cf7693669a5|fa1e1bc6a8ac": {
-   "at": 1797522308.660421,
-   "verdict": "same"
-  },
-  "4d81aca965d8|e4b2933beb7b": {
-   "at": 1797590695.0327513,
-   "verdict": "same"
   },
   "4e42a1c6ba29|545dccdd3745": {
    "at": 1797608703.441177,
@@ -2751,6 +2715,10 @@
   },
   "4e42a1c6ba29|dee629ed3882": {
    "at": 1797608703.441177,
+   "verdict": "different"
+  },
+  "4f2ff92987da|d93c3cb92d03": {
+   "at": 1798805761.7191813,
    "verdict": "different"
   },
   "510d19f90356|8ff618def0c8": {
@@ -2793,24 +2761,8 @@
    "at": 1798546505.64312,
    "verdict": "different"
   },
-  "544408a48afb|a6ca69a82197": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "545dccdd3745|5b1a3813b79d": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "545dccdd3745|605c33777904": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "545dccdd3745|8453fc90525d": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "554372a8140a|d00812823e85": {
-   "at": 1797522308.660421,
+  "55787b2afa1a|b531e22cc9f2": {
+   "at": 1798805761.7191813,
    "verdict": "different"
   },
   "55a707650591|bcdad4f397c5": {
@@ -2825,28 +2777,8 @@
    "at": 1797637499.4339,
    "verdict": "different"
   },
-  "56339ff83a63|5b1a3813b79d": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "56339ff83a63|605c33777904": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "56339ff83a63|8453fc90525d": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "56339ff83a63|eaa09d64b483": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "56339ff83a63|fbf8c52f7e0c": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "575b24600fa8|706ce8227a29": {
-   "at": 1797551104.5571704,
+  "56d3b08402d8|6189e0df325a": {
+   "at": 1798805761.7191813,
    "verdict": "same"
   },
   "5806d7f3ccb2|e9eb12d296c7": {
@@ -2869,21 +2801,13 @@
    "at": 1798719343.2905312,
    "verdict": "different"
   },
+  "5a9989a55274|d7086eda7ddd": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
   "5af0841f8e26|dba9d576c67b": {
    "at": 1797763486.9631999,
    "verdict": "same"
-  },
-  "5b1a3813b79d|8d7f9b61607a": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "5b1a3813b79d|a4f22d0d961a": {
-   "at": 1797522308.660421,
-   "verdict": "same"
-  },
-  "5cd1a8e06355|99606dcbb61e": {
-   "at": 1797522308.660421,
-   "verdict": "different"
   },
   "5d465324bb9f|d028560f6df5": {
    "at": 1798114504.0334716,
@@ -2924,14 +2848,6 @@
   "5d7c1e5c7718|fe16d6008929": {
    "at": 1798546505.64312,
    "verdict": "different"
-  },
-  "605c33777904|8d7f9b61607a": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "605c33777904|a4f22d0d961a": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
   },
   "60f93e50263b|6954231da3f8": {
    "at": 1798114504.0334716,
@@ -3037,10 +2953,6 @@
    "at": 1798632918.1300447,
    "verdict": "different"
   },
-  "62177ddd705f|79c9bd272f5b": {
-   "at": 1797590695.0327513,
-   "verdict": "different"
-  },
   "62177ddd705f|8802a157b86b": {
    "at": 1797677098.5501187,
    "verdict": "different"
@@ -3053,6 +2965,10 @@
    "at": 1798719343.2905312,
    "verdict": "different"
   },
+  "64b789d0ea28|c5d5af86dd96": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
   "64b789d0ea28|cbb0600e0750": {
    "at": 1798719343.2905312,
    "verdict": "different"
@@ -3060,6 +2976,10 @@
   "64b789d0ea28|ee32856b5402": {
    "at": 1798719343.2905312,
    "verdict": "different"
+  },
+  "64b789d0ea28|f8fc68622b5f": {
+   "at": 1798805761.7191813,
+   "verdict": "same"
   },
   "64ca016191a1|995f87e10e23": {
    "at": 1798632918.1300447,
@@ -3085,6 +3005,14 @@
    "at": 1798632918.1300447,
    "verdict": "different"
   },
+  "66f08172bce7|845f98f77b3f": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
+  "66f08172bce7|93bb546b9214": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
   "66f08172bce7|c7c110e35aa1": {
    "at": 1798632918.1300447,
    "verdict": "different"
@@ -3096,6 +3024,10 @@
   "67016435dfd0|81f418daf34f": {
    "at": 1798632918.1300447,
    "verdict": "different"
+  },
+  "67016435dfd0|845f98f77b3f": {
+   "at": 1798805761.7191813,
+   "verdict": "same"
   },
   "67016435dfd0|93bb546b9214": {
    "at": 1798719343.2905312,
@@ -3129,10 +3061,6 @@
    "at": 1798632918.1300447,
    "verdict": "different"
   },
-  "67f98233aeca|fbf8c52f7e0c": {
-   "at": 1797590695.0327513,
-   "verdict": "same"
-  },
   "68c6f70a97e7|f98cb8ac3c76": {
    "at": 1798114504.0334716,
    "verdict": "different"
@@ -3145,37 +3073,17 @@
    "at": 1798632918.1300447,
    "verdict": "different"
   },
-  "6af0828108e6|e2ac375b2cc4": {
-   "at": 1798200903.6524556,
+  "6ace1560804d|845f98f77b3f": {
+   "at": 1798805761.7191813,
    "verdict": "different"
   },
-  "6af61fdb756d|d58aa6b75a9d": {
-   "at": 1797551104.5571704,
+  "6af0828108e6|e2ac375b2cc4": {
+   "at": 1798200903.6524556,
    "verdict": "different"
   },
   "6b715faa1f7f|c69891a59b1e": {
    "at": 1797608703.441177,
    "verdict": "same"
-  },
-  "6b715faa1f7f|c94e2f0d0614": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "6b715faa1f7f|ce5fd12ced60": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "6b715faa1f7f|fa1e1bc6a8ac": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "6cc3cff632b6|cbcb04e74b8f": {
-   "at": 1797522308.660421,
-   "verdict": "different"
-  },
-  "6e2b3fdb2fe3|99606dcbb61e": {
-   "at": 1797590695.0327513,
-   "verdict": "different"
   },
   "6fb7e9ff7601|e07b64e85559": {
    "at": 1798632918.1300447,
@@ -3196,6 +3104,10 @@
   "71bc33eed56d|d341121690a4": {
    "at": 1797941707.2519214,
    "verdict": "same"
+  },
+  "72cab7da7004|8352051d6eb5": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
   },
   "75d1b3b3dfe0|962f8cdb6efb": {
    "at": 1798460124.4908423,
@@ -3259,6 +3171,10 @@
   },
   "7f1facff5db6|eddb44bc60ac": {
    "at": 1798632918.1300447,
+   "verdict": "different"
+  },
+  "80c71722e48f|845f98f77b3f": {
+   "at": 1798805761.7191813,
    "verdict": "different"
   },
   "80c71722e48f|e21d1989180b": {
@@ -3361,25 +3277,37 @@
    "at": 1798719343.2905312,
    "verdict": "different"
   },
-  "8453fc90525d|8d7f9b61607a": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
+  "845f98f77b3f|8c0090f3550d": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
   },
-  "8453fc90525d|a4f22d0d961a": {
-   "at": 1797522308.660421,
-   "verdict": "same"
+  "845f98f77b3f|b6c45ad8bfc5": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
   },
-  "8453fc90525d|fbf8c52f7e0c": {
-   "at": 1797551104.5571704,
+  "845f98f77b3f|bfce432bdbaf": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
+  "845f98f77b3f|c5d5af86dd96": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
+  "845f98f77b3f|db90663c337b": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
+  "845f98f77b3f|f7d327f33e50": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
+  "845f98f77b3f|f7da89304853": {
+   "at": 1798805761.7191813,
    "verdict": "same"
   },
   "85ec769bc37e|dba9d576c67b": {
    "at": 1797896701.4838605,
    "verdict": "same"
-  },
-  "8668b19f13dc|f7f3e093a3c4": {
-   "at": 1797590695.0327513,
-   "verdict": "different"
   },
   "87c08a0bbda4|962f8cdb6efb": {
    "at": 1798546505.64312,
@@ -3425,10 +3353,6 @@
    "at": 1797781502.4299564,
    "verdict": "different"
   },
-  "8d7f9b61607a|fbf8c52f7e0c": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
   "8f5645c3b005|fceba283a9e8": {
    "at": 1797677098.5501187,
    "verdict": "same"
@@ -3445,24 +3369,12 @@
    "at": 1797608703.441177,
    "verdict": "same"
   },
-  "917094db7ef1|c94e2f0d0614": {
-   "at": 1797522308.660421,
-   "verdict": "same"
-  },
-  "917094db7ef1|fa1e1bc6a8ac": {
-   "at": 1797522308.660421,
-   "verdict": "same"
-  },
   "93bb546b9214|b5a96f35caab": {
    "at": 1798719343.2905312,
    "verdict": "different"
   },
   "93bb546b9214|f64321fb305d": {
    "at": 1798719343.2905312,
-   "verdict": "different"
-  },
-  "940a77340df6|9f4d51fbfca4": {
-   "at": 1797522308.660421,
    "verdict": "different"
   },
   "94e9f4bb0963|e417272a4f1d": {
@@ -3557,6 +3469,10 @@
    "at": 1798546505.64312,
    "verdict": "different"
   },
+  "97b784a42a65|bfce432bdbaf": {
+   "at": 1798805761.7191813,
+   "verdict": "different"
+  },
   "97b784a42a65|cbb0600e0750": {
    "at": 1798546505.64312,
    "verdict": "different"
@@ -3595,10 +3511,6 @@
   },
   "987c9589bc73|dfedd42d4d8a": {
    "at": 1798719343.2905312,
-   "verdict": "different"
-  },
-  "99606dcbb61e|e822a4149435": {
-   "at": 1797522308.660421,
    "verdict": "different"
   },
   "998111cfa3b1|decad7e94bc2": {
@@ -3657,22 +3569,6 @@
    "at": 1798460124.4908423,
    "verdict": "different"
   },
-  "9f4d51fbfca4|e4b2933beb7b": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "a0749cdee5a4|ceb8e25e545b": {
-   "at": 1797551104.5571704,
-   "verdict": "different"
-  },
-  "a0749cdee5a4|eadf3ca3848c": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "a4f22d0d961a|fbf8c52f7e0c": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
   "a568a23918d7|b46254ad0f05": {
    "at": 1798546505.64312,
    "verdict": "different"
@@ -3680,14 +3576,6 @@
   "a568a23918d7|eddb44bc60ac": {
    "at": 1798632918.1300447,
    "verdict": "different"
-  },
-  "a61751544fdc|c94e2f0d0614": {
-   "at": 1797522308.660421,
-   "verdict": "same"
-  },
-  "a61751544fdc|fa1e1bc6a8ac": {
-   "at": 1797522308.660421,
-   "verdict": "same"
   },
   "a79ccfa3cd2c|d3a9363371c1": {
    "at": 1798546505.64312,
@@ -3893,16 +3781,12 @@
    "at": 1798460124.4908423,
    "verdict": "different"
   },
+  "b9276c80aaec|c0e6d2bb12a9": {
+   "at": 1798805761.7191813,
+   "verdict": "same"
+  },
   "b9276c80aaec|f9556b7a0f0f": {
    "at": 1798719343.2905312,
-   "verdict": "same"
-  },
-  "b94bc38d9f8c|d58aa6b75a9d": {
-   "at": 1797590695.0327513,
-   "verdict": "same"
-  },
-  "b94bc38d9f8c|feaa8569de5c": {
-   "at": 1797590695.0327513,
    "verdict": "same"
   },
   "b9830b2721ab|e029b592c43b": {
@@ -3911,6 +3795,10 @@
   },
   "baca50f465b5|e8e888102b40": {
    "at": 1798632918.1300447,
+   "verdict": "different"
+  },
+  "be3eb6b771a8|e64d30455e85": {
+   "at": 1798805761.7191813,
    "verdict": "different"
   },
   "be436f76b521|d95336bf1b9f": {
@@ -3935,6 +3823,10 @@
   },
   "c538b1adea28|e77f43bc36b4": {
    "at": 1797677098.5501187,
+   "verdict": "same"
+  },
+  "c5d5af86dd96|e21d1989180b": {
+   "at": 1798805761.7191813,
    "verdict": "same"
   },
   "c687c3829162|fa1e1bc6a8ac": {
@@ -3997,14 +3889,6 @@
    "at": 1798632918.1300447,
    "verdict": "different"
   },
-  "c94e2f0d0614|e7812b11b479": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
-  "c94e2f0d0614|ee51a04afc3f": {
-   "at": 1797522308.660421,
-   "verdict": "different"
-  },
   "cbb0600e0750|d3a9363371c1": {
    "at": 1798546505.64312,
    "verdict": "different"
@@ -4027,14 +3911,6 @@
   },
   "ce1dd57e0a71|dbf087be4608": {
    "at": 1798287290.187514,
-   "verdict": "different"
-  },
-  "ce25987f13c6|fa1e1bc6a8ac": {
-   "at": 1797522308.660421,
-   "verdict": "same"
-  },
-  "ce5fd12ced60|e8936ee524a0": {
-   "at": 1797522308.660421,
    "verdict": "different"
   },
   "cebd512d5057|d576b4a9ea5e": {
@@ -4089,6 +3965,10 @@
    "at": 1797637499.4339,
    "verdict": "same"
   },
+  "d7086eda7ddd|ecced004fa89": {
+   "at": 1798805761.7191813,
+   "verdict": "same"
+  },
   "d7a47bf2cef2|fe16d6008929": {
    "at": 1798460124.4908423,
    "verdict": "different"
@@ -4100,10 +3980,6 @@
   "decad7e94bc2|e8936ee524a0": {
    "at": 1797608703.441177,
    "verdict": "different"
-  },
-  "dee629ed3882|fbf8c52f7e0c": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
   },
   "df4857692ecc|e8e888102b40": {
    "at": 1798632918.1300447,
@@ -4153,16 +4029,8 @@
    "at": 1798028129.371579,
    "verdict": "same"
   },
-  "e314172563ee|fa1e1bc6a8ac": {
-   "at": 1797551104.5571704,
-   "verdict": "same"
-  },
   "e629b54f7f1f|f99437ecfd01": {
    "at": 1798028129.371579,
-   "verdict": "different"
-  },
-  "e7812b11b479|fa1e1bc6a8ac": {
-   "at": 1797551104.5571704,
    "verdict": "different"
   },
   "e8e888102b40|fcc21919aa0a": {
@@ -4215,17 +4083,9 @@
    "at": 1797695093.3853173,
    "why": "FBI wrongful imprisonment investigation"
   },
-  "0219f3215b7d": {
-   "at": 1797551104.5571704,
-   "why": "Israeli strike killed Nepali peacekeepers"
-  },
   "024c35594648": {
    "at": 1797637499.4339,
    "why": "Democrats' 100-hour agenda"
-  },
-  "02b5ad68815f": {
-   "at": 1797522308.660421,
-   "why": "Gaza police training deal"
   },
   "03a7e6227b80": {
    "at": 1797896701.4838605,
@@ -4275,10 +4135,6 @@
    "at": 1797723894.6173255,
    "why": "NY governor to veto pricing ban"
   },
-  "1b754972eca3": {
-   "at": 1797590695.0327513,
-   "why": "Democrats on DHS contracts"
-  },
   "1e379747e4e2": {
    "at": 1798460124.4908423,
    "why": "major Northeast storm"
@@ -4291,10 +4147,6 @@
    "at": 1798373732.6473682,
    "why": "company-level news"
   },
-  "2003fb15f053": {
-   "at": 1797551104.5571704,
-   "why": "senators ask Nvidia board to testify"
-  },
   "20cc829ad1d3": {
    "at": 1798546505.64312,
    "why": "new House majority's first priority"
@@ -4306,10 +4158,6 @@
   "24a4e6ba78f5": {
    "at": 1798460124.4908423,
    "why": "21 killed in crush"
-  },
-  "291237ebb58d": {
-   "at": 1797590695.0327513,
-   "why": "Bondi inquiry findings"
   },
   "29dfe89dff1b": {
    "at": 1798719343.2905312,
@@ -4338,10 +4186,6 @@
   "3992852ae960": {
    "at": 1797608703.441177,
    "why": "CoreWeave and AI boom risk"
-  },
-  "399ec7120521": {
-   "at": 1797551104.5571704,
-   "why": "White House watchdog pick collapses"
   },
   "3aab329c47b8": {
    "at": 1797867903.7503927,
@@ -4391,6 +4235,10 @@
    "at": 1798373732.6473682,
    "why": "government oversight fight"
   },
+  "4896524362d9": {
+   "at": 1798805761.7191813,
+   "why": "new majority's oversight plans"
+  },
   "48f5973e62f1": {
    "at": 1798028129.371579,
    "why": "election result flipped"
@@ -4403,13 +4251,13 @@
    "at": 1798632918.1300447,
    "why": "new Medicaid work rules start Friday"
   },
-  "4c23c4a2af96": {
-   "at": 1797522308.660421,
-   "why": "Russia sabotage in Europe"
-  },
   "4dc625891928": {
    "at": 1797695093.3853173,
    "why": "Iran escalates attacks under U.S. blockade"
+  },
+  "4f2b36225007": {
+   "at": 1798805761.7191813,
+   "why": "war reaches Saudi capital"
   },
   "510d19f90356": {
    "at": 1797941707.2519214,
@@ -4419,29 +4267,17 @@
    "at": 1798028129.371579,
    "why": "major exclusive on Russian sabotage"
   },
-  "545dccdd3745": {
-   "at": 1797551104.5571704,
-   "why": "Epstein victims sue DOJ"
-  },
   "5600d99ec76b": {
    "at": 1797810296.9517367,
    "why": "Senate punts defense bill"
-  },
-  "56e726e9076f": {
-   "at": 1797551104.5571704,
-   "why": "Trump fires UN official"
   },
   "5813e6e6e7d1": {
    "at": 1798460124.4908423,
    "why": "new Democratic majority agenda"
   },
-  "5a7bddf673aa": {
-   "at": 1797522308.660421,
-   "why": "Schiff bill on Trump project donations"
-  },
-  "5be8db2223a3": {
-   "at": 1797590695.0327513,
-   "why": "Germany expands intelligence powers"
+  "5a143be3364d": {
+   "at": 1798805761.7191813,
+   "why": "protected status extended"
   },
   "5d465324bb9f": {
    "at": 1798028129.371579,
@@ -4450,10 +4286,6 @@
   "5d987aa2c8d1": {
    "at": 1797941707.2519214,
    "why": "congresswoman resigns"
-  },
-  "62177ddd705f": {
-   "at": 1797522308.660421,
-   "why": "Maduro court bid"
   },
   "66e9221b1031": {
    "at": 1798028129.371579,
@@ -4466,6 +4298,10 @@
   "697fa152b6b2": {
    "at": 1797896701.4838605,
    "why": "Megaspeed probe widens, running story"
+  },
+  "6ba40b228ed3": {
+   "at": 1798805761.7191813,
+   "why": "aviation safety law signed"
   },
   "6d6968160cfb": {
    "at": 1797763486.9631999,
@@ -4487,6 +4323,10 @@
    "at": 1797677098.5501187,
    "why": "judge orders grants restored to blue states"
   },
+  "72bc810c3fd6": {
+   "at": 1798805761.7191813,
+   "why": "Iran talks as strikes are weighed"
+  },
   "73f7e6d3c51f": {
    "at": 1798632918.1300447,
    "why": "holiday truce and large prisoner swap"
@@ -4499,17 +4339,13 @@
    "at": 1798719343.2905312,
    "why": "heavy strikes before truce"
   },
-  "79c9bd272f5b": {
-   "at": 1797551104.5571704,
-   "why": "ICC warrants for Venezuelan officials"
+  "7c78b1b4ff8b": {
+   "at": 1798805761.7191813,
+   "why": "new ban on money to Somalia"
   },
   "7e3b19119646": {
    "at": 1798632918.1300447,
    "why": "borrowing costs at a 25-year year-end high"
-  },
-  "7e5e11a08d4e": {
-   "at": 1797590695.0327513,
-   "why": "Arkansas chief justice suspended"
   },
   "7ea651ed2513": {
    "at": 1797896701.4838605,
@@ -4571,10 +4407,6 @@
    "at": 1797810296.9517367,
    "why": "Rubio on Cuba policy"
   },
-  "90549adb51e2": {
-   "at": 1797522308.660421,
-   "why": "record TikTok fine"
-  },
   "90eece8aafd3": {
    "at": 1798200903.6524556,
    "why": "pope's Christmas message"
@@ -4619,10 +4451,6 @@
    "at": 1798719343.2905312,
    "why": "national crime decline"
   },
-  "a3debeeb5ca8": {
-   "at": 1797551104.5571704,
-   "why": "pay-to-play scheme selling government secrets"
-  },
   "a6b6eaaa1023": {
    "at": 1798632918.1300447,
    "why": "Rubio back channel to Castro family after strike"
@@ -4643,9 +4471,9 @@
    "at": 1797909035.545077,
    "why": "federal property sale to Trump library"
   },
-  "be162d7676d9": {
-   "at": 1797522308.660421,
-   "why": "Ebola nears megacity"
+  "ba893c891159": {
+   "at": 1798805761.7191813,
+   "why": "congressional investigation"
   },
   "be436f76b521": {
    "at": 1797677098.5501187,
@@ -4675,25 +4503,13 @@
    "at": 1798719343.2905312,
    "why": "investigation leads to probes"
   },
-  "ca07282358f6": {
-   "at": 1797522308.660421,
-   "why": "central banks turn hawkish"
-  },
   "cc2927517eea": {
    "at": 1797867903.7503927,
    "why": "Nvidia deal, running story"
   },
-  "d0ef5429686d": {
-   "at": 1797590695.0327513,
-   "why": "cancer vaccine trial result"
-  },
   "d140a1dd825f": {
    "at": 1797637499.4339,
    "why": "House Ethics refers Mills to DOJ"
-  },
-  "d1c745ce4501": {
-   "at": 1797551104.5571704,
-   "why": "stocks rally after steep losses"
   },
   "d5a9210d5972": {
    "at": 1797763486.9631999,
@@ -4739,13 +4555,13 @@
    "at": 1797941707.2519214,
    "why": "Democrats seeking oversight"
   },
+  "e64d30455e85": {
+   "at": 1798805761.7191813,
+   "why": "new laws taking effect"
+  },
   "e6d38d20b5d6": {
    "at": 1797941707.2519214,
    "why": "new majority's AI plans"
-  },
-  "e798aa409d28": {
-   "at": 1797522308.660421,
-   "why": "DOJ voter data demands"
   },
   "e943ac06b542": {
    "at": 1798460124.4908423,
@@ -4762,10 +4578,6 @@
   "ea8eb3aaad6c": {
    "at": 1798373732.6473682,
    "why": "major investigation"
-  },
-  "eae7aa5be6b7": {
-   "at": 1797590695.0327513,
-   "why": "Japan declares deflation over"
   },
   "eb6e98805243": {
    "at": 1798460124.4908423,
@@ -4833,7 +4645,6 @@
    "as": "shown",
    "at": 1798632918.1300447
   },
-  "0219f3215b7d": 1797551104.5571704,
   "021cb3e8c914": {
    "as": "shown",
    "at": 1797909035.545077
@@ -4847,11 +4658,14 @@
    "at": 1798546505.64312
   },
   "024c35594648": 1797637499.4339,
+  "02992d2190f0": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "02b3c6630c1a": {
    "as": "shown",
    "at": 1798114504.0334716
   },
-  "02b5ad68815f": 1797522308.660421,
   "02c350bf156a": 1797723894.6173255,
   "02d3df1ca2cd": {
    "as": "held",
@@ -4872,7 +4686,6 @@
   },
   "03519ec77459": 1797637499.4339,
   "035ff977c5b6": 1797677098.5501187,
-  "036eaa410a1b": 1797522308.660421,
   "03785464ae80": 1797723894.6173255,
   "03a7e6227b80": {
    "as": "shown",
@@ -4900,6 +4713,14 @@
    "as": "shown",
    "at": 1798114504.0334716
   },
+  "04259f2bce64": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
+  "042c7495be0d": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "044e601ec7da": {
    "as": "held",
    "at": 1798719343.2905312
@@ -4921,6 +4742,10 @@
    "as": "held",
    "at": 1798632918.1300447
   },
+  "04b4060e3c39": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "04b57f0f3eb7": {
    "as": "held",
    "at": 1798200903.6524556
@@ -4928,6 +4753,10 @@
   "04c1872543e9": {
    "as": "held",
    "at": 1798114504.0334716
+  },
+  "04ef4f3db8ce": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "050d6a6f1c2b": {
    "as": "held",
@@ -4937,15 +4766,20 @@
    "as": "held",
    "at": 1798200903.6524556
   },
-  "05329b260cb1": 1797522308.660421,
+  "053d84c9387a": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
+  "053f374ddfa2": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "055eecdbb114": 1797849902.7484143,
-  "0581d1415878": 1797551104.5571704,
   "05b18ef3656c": {
    "as": "shown",
    "at": 1797909035.545077
   },
   "05e8f3c28f42": 1797781502.4299564,
-  "06304a93f874": 1797590695.0327513,
   "068395a7ceec": {
    "as": "held",
    "at": 1798546505.64312
@@ -4954,7 +4788,6 @@
    "as": "shown",
    "at": 1798114504.0334716
   },
-  "06adaba57582": 1797522308.660421,
   "06d7e775978f": 1797781502.4299564,
   "0730cf2c3296": {
    "as": "held",
@@ -4990,7 +4823,6 @@
    "as": "held",
    "at": 1798028129.371579
   },
-  "085a6f9aac62": 1797522308.660421,
   "086a4ee9f7ab": 1797810296.9517367,
   "086b545b1808": {
    "as": "shown",
@@ -5030,6 +4862,10 @@
    "as": "held",
    "at": 1798719343.2905312
   },
+  "097a1d68049c": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "09a0faf2a26c": {
    "as": "held",
    "at": 1798719343.2905312
@@ -5046,7 +4882,6 @@
    "as": "held",
    "at": 1798200903.6524556
   },
-  "09eca0ca2b86": 1797590695.0327513,
   "09ee1f6a10e9": {
    "as": "shown",
    "at": 1798632918.1300447
@@ -5084,7 +4919,6 @@
    "as": "held",
    "at": 1798200903.6524556
   },
-  "0b1501660bd9": 1797522308.660421,
   "0b18af5d14a5": {
    "as": "held",
    "at": 1798200903.6524556
@@ -5113,6 +4947,10 @@
   "0b8cd97dd2db": {
    "as": "shown",
    "at": 1798546505.64312
+  },
+  "0ba0fe6dd3a5": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "0bac1f1a7135": 1797608703.441177,
   "0bc3aa5e233a": {
@@ -5172,7 +5010,6 @@
    "as": "held",
    "at": 1798028129.371579
   },
-  "0d7bf0bb49f6": 1797551104.5571704,
   "0d864664ac7e": {
    "as": "shown",
    "at": 1798373732.6473682
@@ -5214,6 +5051,10 @@
    "as": "held",
    "at": 1798632918.1300447
   },
+  "0ecaae5b59f7": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "0ed533388419": {
    "as": "shown",
    "at": 1798719343.2905312
@@ -5222,7 +5063,6 @@
    "as": "shown",
    "at": 1798200903.6524556
   },
-  "0ee10accf3ce": 1797590695.0327513,
   "0ef7b50f2eb0": {
    "as": "shown",
    "at": 1798114504.0334716
@@ -5249,8 +5089,11 @@
    "at": 1798546505.64312
   },
   "0ffaef47a098": 1797695093.3853173,
+  "1022a50f5308": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "1033a14269ed": 1797608703.441177,
-  "1048a2ad4638": 1797551104.5571704,
   "104a7f6c4ee5": {
    "as": "shown",
    "at": 1798200903.6524556
@@ -5268,7 +5111,6 @@
    "as": "held",
    "at": 1798719343.2905312
   },
-  "10fffed16f9d": 1797551104.5571704,
   "1105cd41ba90": {
    "as": "held",
    "at": 1798287290.187514
@@ -5277,7 +5119,6 @@
    "as": "held",
    "at": 1797941707.2519214
   },
-  "116f43f472d5": 1797522308.660421,
   "117c97e77943": {
    "as": "shown",
    "at": 1797909035.545077
@@ -5338,6 +5179,10 @@
   "13347ef341d0": {
    "as": "shown",
    "at": 1798460124.4908423
+  },
+  "138f064b6eeb": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "13c82937c27d": {
    "as": "shown",
@@ -5401,8 +5246,8 @@
   },
   "1568c2b091ad": 1797867903.7503927,
   "156d7a4736fb": {
-   "as": "held",
-   "at": 1798719343.2905312
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "1591d433cece": {
    "as": "shown",
@@ -5426,7 +5271,6 @@
   },
   "161930c2a00e": 1797608703.441177,
   "16282ddc37ed": 1797637499.4339,
-  "16419600caf9": 1797522308.660421,
   "164e53c1d63e": 1797896701.4838605,
   "1664f78de759": {
    "as": "held",
@@ -5448,14 +5292,14 @@
    "as": "held",
    "at": 1798546505.64312
   },
-  "17964895cc5d": 1797590695.0327513,
-  "17ab9560cab0": 1797590695.0327513,
-  "17f3161a4ca4": 1797590695.0327513,
+  "17c868f3c42f": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "17f3ef191da5": {
    "as": "held",
    "at": 1798373732.6473682
   },
-  "18080600fe50": 1797551104.5571704,
   "181a71d5b83a": 1797608703.441177,
   "182c6fbe367b": 1797867903.7503927,
   "18455c6969b3": {
@@ -5475,6 +5319,10 @@
    "at": 1798114504.0334716
   },
   "188c8b35d2a2": 1797608703.441177,
+  "18d2450e6eba": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "18e010bd15f4": {
    "as": "held",
    "at": 1798719343.2905312
@@ -5512,7 +5360,6 @@
    "as": "shown",
    "at": 1798028129.371579
   },
-  "1a080b2af666": 1797590695.0327513,
   "1a340ab8a5c6": {
    "as": "shown",
    "at": 1798114504.0334716
@@ -5579,15 +5426,11 @@
    "as": "shown",
    "at": 1797941707.2519214
   },
-  "1b5baa968fa7": 1797522308.660421,
-  "1b5dfcbd5b7f": 1797551104.5571704,
-  "1b754972eca3": 1797590695.0327513,
   "1b7e0863fff1": 1797695093.3853173,
   "1b8753304df1": {
    "as": "shown",
    "at": 1798200903.6524556
   },
-  "1bb3933fdd8a": 1797551104.5571704,
   "1bbe70e1d793": {
    "as": "held",
    "at": 1798200903.6524556
@@ -5597,9 +5440,21 @@
    "at": 1798546505.64312
   },
   "1befd45c87e0": 1797637499.4339,
+  "1bf7e43588a7": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
+  "1c24688b31d3": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "1c43937981da": {
    "as": "held",
    "at": 1798028129.371579
+  },
+  "1c900e4aea0b": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "1c9b77baf2e7": {
    "as": "held",
@@ -5614,8 +5469,6 @@
    "at": 1798632918.1300447
   },
   "1ca4405afe94": 1797896701.4838605,
-  "1d0bd7533f23": 1797590695.0327513,
-  "1d41a021ee32": 1797590695.0327513,
   "1d481c67ac81": {
    "as": "shown",
    "at": 1798200903.6524556
@@ -5680,6 +5533,14 @@
    "as": "shown",
    "at": 1797941707.2519214
   },
+  "1ed6807e4f6c": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
+  "1effb9748650": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "1f36e7f10ad6": {
    "as": "shown",
    "at": 1798373732.6473682
@@ -5695,6 +5556,10 @@
   "1f4eefb989d1": {
    "as": "held",
    "at": 1797941707.2519214
+  },
+  "1f50bbd8d13e": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "1f7c872bd9e3": {
    "as": "held",
@@ -5712,12 +5577,10 @@
    "as": "shown",
    "at": 1798114504.0334716
   },
-  "2003fb15f053": 1797551104.5571704,
   "20051ad62bf2": {
    "as": "held",
    "at": 1798546505.64312
   },
-  "201d16030454": 1797551104.5571704,
   "2049937c737c": {
    "as": "shown",
    "at": 1798028129.371579
@@ -5797,7 +5660,6 @@
    "as": "shown",
    "at": 1798546505.64312
   },
-  "22c9bf876e59": 1797522308.660421,
   "231b030fcd9c": {
    "as": "shown",
    "at": 1798632918.1300447
@@ -5863,7 +5725,6 @@
   },
   "24d81d7aaf85": 1797896701.4838605,
   "24d8e002b56d": 1797781502.4299564,
-  "24e2c0419ec9": 1797590695.0327513,
   "24ecf7e9bef2": {
    "as": "shown",
    "at": 1798460124.4908423
@@ -5872,7 +5733,6 @@
    "as": "shown",
    "at": 1798719343.2905312
   },
-  "250ed1b6274b": 1797590695.0327513,
   "252cd73e53ae": 1797849902.7484143,
   "2556508a4e2d": {
    "as": "shown",
@@ -5931,6 +5791,10 @@
    "as": "held",
    "at": 1798719343.2905312
   },
+  "26e0a7299de0": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "27098091076e": {
    "as": "shown",
    "at": 1798719343.2905312
@@ -5938,6 +5802,10 @@
   "2713dc32eafa": {
    "as": "shown",
    "at": 1798373732.6473682
+  },
+  "271618037662": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "271ea164a729": {
    "as": "shown",
@@ -5951,7 +5819,6 @@
    "as": "held",
    "at": 1798546505.64312
   },
-  "2738a2b0b148": 1797522308.660421,
   "27a50fd184e3": {
    "as": "shown",
    "at": 1798114504.0334716
@@ -5972,7 +5839,6 @@
    "as": "shown",
    "at": 1797909035.545077
   },
-  "2803fe0eadfa": 1797522308.660421,
   "2805a6906ca2": 1797723894.6173255,
   "28330d81bde2": 1797637499.4339,
   "284783b9515e": {
@@ -5987,6 +5853,10 @@
    "as": "shown",
    "at": 1797941707.2519214
   },
+  "2856c7de1e54": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "28a1e6bb3d68": 1797849902.7484143,
   "28cb708b42a8": {
    "as": "shown",
@@ -5996,8 +5866,6 @@
    "as": "shown",
    "at": 1798114504.0334716
   },
-  "28ef79df7781": 1797590695.0327513,
-  "291237ebb58d": 1797590695.0327513,
   "2914102bb21f": {
    "as": "shown",
    "at": 1798460124.4908423
@@ -6028,7 +5896,6 @@
    "as": "held",
    "at": 1797941707.2519214
   },
-  "2a51016331cb": 1797522308.660421,
   "2a6cf0987b71": 1797637499.4339,
   "2a7fdb8d7f6e": {
    "as": "shown",
@@ -6038,12 +5905,10 @@
    "as": "shown",
    "at": 1798719343.2905312
   },
-  "2a8cfaea16b1": 1797551104.5571704,
   "2a8dd2784c02": {
    "as": "held",
    "at": 1797941707.2519214
   },
-  "2a9d559bf0a0": 1797590695.0327513,
   "2ab219a9c437": {
    "as": "shown",
    "at": 1798546505.64312
@@ -6073,14 +5938,25 @@
    "as": "shown",
    "at": 1798632918.1300447
   },
-  "2bbe8f5f6510": 1797590695.0327513,
+  "2bae772dc1b3": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "2bcfcfc226e8": {
    "as": "shown",
    "at": 1798719343.2905312
   },
+  "2c3981af4a38": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "2c9c5a890760": {
    "as": "shown",
    "at": 1797909035.545077
+  },
+  "2cc008cd5898": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "2cc4cca67c66": {
    "as": "shown",
@@ -6099,12 +5975,10 @@
    "at": 1798028129.371579
   },
   "2d58c961342a": 1797695093.3853173,
-  "2d78e779266c": 1797522308.660421,
   "2d7c54715cba": {
    "as": "shown",
    "at": 1797909035.545077
   },
-  "2daac8ecf471": 1797590695.0327513,
   "2dd893371c02": {
    "as": "shown",
    "at": 1798028129.371579
@@ -6121,7 +5995,6 @@
    "as": "shown",
    "at": 1798719343.2905312
   },
-  "2e39ca7831c8": 1797551104.5571704,
   "2e5d1fab4117": {
    "as": "shown",
    "at": 1798200903.6524556
@@ -6143,8 +6016,6 @@
    "as": "shown",
    "at": 1798546505.64312
   },
-  "2f7f81637cae": 1797522308.660421,
-  "2f808d872f85": 1797522308.660421,
   "2f848e63c7c3": {
    "as": "held",
    "at": 1798287290.187514
@@ -6198,7 +6069,7 @@
   "313c703be002": 1797695093.3853173,
   "318283bd4995": {
    "as": "held",
-   "at": 1798719343.2905312
+   "at": 1798805761.7191813
   },
   "31f976f00dcd": {
    "as": "shown",
@@ -6206,7 +6077,6 @@
   },
   "3219e355b9bb": 1797637499.4339,
   "32318da22903": 1797896701.4838605,
-  "32557ace3f15": 1797522308.660421,
   "32711246881c": {
    "as": "held",
    "at": 1798114504.0334716
@@ -6243,6 +6113,10 @@
    "as": "shown",
    "at": 1798200903.6524556
   },
+  "32e33ab7956c": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "32f55dd89f63": {
    "as": "held",
    "at": 1798546505.64312
@@ -6250,6 +6124,14 @@
   "332f11df1b35": {
    "as": "held",
    "at": 1798114504.0334716
+  },
+  "334642fac606": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
+  "3351a24a27ca": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "33535c0a75ef": {
    "as": "held",
@@ -6263,6 +6145,10 @@
    "as": "shown",
    "at": 1798632918.1300447
   },
+  "33a327ab8757": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "33c426159a5b": {
    "as": "shown",
    "at": 1798028129.371579
@@ -6270,6 +6156,10 @@
   "33d67bb80082": {
    "as": "held",
    "at": 1798546505.64312
+  },
+  "33d979cd621a": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "33daf4290b80": {
    "as": "shown",
@@ -6283,14 +6173,11 @@
   "34423759d155": 1797637499.4339,
   "3445077862b2": 1797723894.6173255,
   "3447f665d632": 1797677098.5501187,
-  "344a547d71df": 1797590695.0327513,
   "344bf28880e6": 1797637499.4339,
   "344bf4316ce2": {
    "as": "shown",
    "at": 1798460124.4908423
   },
-  "3456f7bb7a83": 1797522308.660421,
-  "345c421586cc": 1797551104.5571704,
   "34635bd8dbc4": {
    "as": "shown",
    "at": 1798719343.2905312
@@ -6320,6 +6207,10 @@
    "as": "shown",
    "at": 1798460124.4908423
   },
+  "3525d66eabd0": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "356fd9d137a0": {
    "as": "shown",
    "at": 1798719343.2905312
@@ -6344,6 +6235,10 @@
    "as": "shown",
    "at": 1798028129.371579
   },
+  "35e086aa2da0": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "35ed4683e1af": {
    "as": "held",
    "at": 1798632918.1300447
@@ -6365,8 +6260,19 @@
    "as": "shown",
    "at": 1798460124.4908423
   },
-  "362d060b35c8": 1797551104.5571704,
   "363ea0123590": 1797608703.441177,
+  "368f3c35d0ba": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
+  "36ae407ddd23": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
+  "36bb13ccfdd5": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "36ce108cbcec": {
    "as": "shown",
    "at": 1798546505.64312
@@ -6392,12 +6298,10 @@
    "as": "held",
    "at": 1798028129.371579
   },
-  "378ca7fb3309": 1797522308.660421,
   "37c321797c71": {
    "as": "shown",
    "at": 1798546505.64312
   },
-  "37c3518330a4": 1797590695.0327513,
   "37d1150f2f93": {
    "as": "shown",
    "at": 1798460124.4908423
@@ -6407,12 +6311,10 @@
    "at": 1798719343.2905312
   },
   "38199f4badea": 1797723894.6173255,
-  "38357f384269": 1797551104.5571704,
   "3851451d1ef0": {
    "as": "shown",
    "at": 1798719343.2905312
   },
-  "385925c0e4eb": 1797551104.5571704,
   "386ced4f2b13": {
    "as": "shown",
    "at": 1797909035.545077
@@ -6433,7 +6335,6 @@
    "as": "held",
    "at": 1798719343.2905312
   },
-  "390f34088da6": 1797522308.660421,
   "391cb07785b7": {
    "as": "held",
    "at": 1798632918.1300447
@@ -6443,6 +6344,10 @@
    "at": 1798460124.4908423
   },
   "394fd681ed65": 1797637499.4339,
+  "39501e79b36c": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "396c2bde48d7": {
    "as": "shown",
    "at": 1798287290.187514
@@ -6468,6 +6373,10 @@
    "at": 1798200903.6524556
   },
   "3a12f14d3ac1": 1797849902.7484143,
+  "3a1985c6d0ed": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "3a1b320a558b": {
    "as": "held",
    "at": 1798028129.371579
@@ -6505,7 +6414,6 @@
    "as": "shown",
    "at": 1798028129.371579
   },
-  "3b87199de0b7": 1797522308.660421,
   "3b96d2eabb41": 1797810296.9517367,
   "3bdc3220e730": {
    "as": "shown",
@@ -6544,7 +6452,6 @@
    "as": "shown",
    "at": 1797941707.2519214
   },
-  "3cedb4c5f042": 1797551104.5571704,
   "3d108ff7f856": 1797896701.4838605,
   "3d2744323ef4": {
    "as": "shown",
@@ -6563,6 +6470,10 @@
    "at": 1798114504.0334716
   },
   "3d8ae78f41e7": 1797763486.9631999,
+  "3d91c18ffa15": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "3d922e069afa": {
    "as": "shown",
    "at": 1798632918.1300447
@@ -6574,6 +6485,10 @@
   "3dbf5ba92313": {
    "as": "shown",
    "at": 1798114504.0334716
+  },
+  "3e13e14cbd8e": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "3e248ba5dd0e": {
    "as": "shown",
@@ -6611,6 +6526,10 @@
   "3f8a1e0aab60": {
    "as": "shown",
    "at": 1798028129.371579
+  },
+  "3fda3c54beb9": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "3ffca4c16ed3": {
    "as": "held",
@@ -6664,6 +6583,10 @@
   "41173cacf9a0": {
    "as": "shown",
    "at": 1797941707.2519214
+  },
+  "412f5e101e1b": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "413c1f1b2251": {
    "as": "shown",
@@ -6725,6 +6648,10 @@
    "as": "shown",
    "at": 1798373732.6473682
   },
+  "4260302d9656": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "42679b877041": 1797867903.7503927,
   "42d46f085dbc": {
    "as": "shown",
@@ -6773,6 +6700,10 @@
    "at": 1798546505.64312
   },
   "44a7ec69fdbc": 1797677098.5501187,
+  "44ad8013e6c9": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "44b97a5ec805": {
    "as": "shown",
    "at": 1798200903.6524556
@@ -6803,7 +6734,6 @@
    "at": 1798719343.2905312
   },
   "45833f4081ff": 1797695093.3853173,
-  "45955851b29c": 1797551104.5571704,
   "45b06f6885de": {
    "as": "held",
    "at": 1798200903.6524556
@@ -6832,7 +6762,6 @@
    "as": "shown",
    "at": 1797941707.2519214
   },
-  "46f86b0fef37": 1797551104.5571704,
   "4735741c4bfa": 1797608703.441177,
   "4755b76be93c": {
    "as": "shown",
@@ -6855,6 +6784,10 @@
   "487fff452aac": {
    "as": "held",
    "at": 1798719343.2905312
+  },
+  "4896524362d9": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "4898d91a4fbc": {
    "as": "shown",
@@ -6921,6 +6854,10 @@
    "as": "shown",
    "at": 1798200903.6524556
   },
+  "4af591eca3ce": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "4b06e5b42313": {
    "as": "shown",
    "at": 1797909035.545077
@@ -6929,8 +6866,11 @@
    "as": "held",
    "at": 1798632918.1300447
   },
-  "4b4281597e78": 1797551104.5571704,
   "4b7cd4fe416c": 1797781502.4299564,
+  "4b87d3854fe4": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "4ba20dd7137c": {
    "as": "held",
    "at": 1798200903.6524556
@@ -6938,6 +6878,10 @@
   "4bb1473ce9b4": {
    "as": "held",
    "at": 1798719343.2905312
+  },
+  "4bd3df60eb10": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "4bf547550677": {
    "as": "held",
@@ -6961,7 +6905,6 @@
    "as": "held",
    "at": 1798546505.64312
   },
-  "4c23c4a2af96": 1797522308.660421,
   "4c7010426394": {
    "as": "held",
    "at": 1798719343.2905312
@@ -6984,7 +6927,10 @@
    "as": "shown",
    "at": 1798028129.371579
   },
-  "4d32079ddc72": 1797522308.660421,
+  "4d0c2afa089a": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "4d570ba900a0": 1797849902.7484143,
   "4d580b38cea7": {
    "as": "shown",
@@ -7028,10 +6974,17 @@
    "as": "shown",
    "at": 1798200903.6524556
   },
-  "4e82da55a14b": 1797551104.5571704,
   "4ecb148a015e": {
    "as": "shown",
    "at": 1797909035.545077
+  },
+  "4f2b36225007": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
+  "4f2ff92987da": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "4f3f3f0b7f49": {
    "as": "shown",
@@ -7040,6 +6993,10 @@
   "4f402b61d6d5": {
    "as": "held",
    "at": 1798114504.0334716
+  },
+  "4f5c0aae39aa": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "4f789fe2df3a": {
    "as": "shown",
@@ -7067,7 +7024,6 @@
    "as": "held",
    "at": 1798028129.371579
   },
-  "50793f155363": 1797522308.660421,
   "507bd2c50d29": {
    "as": "held",
    "at": 1798200903.6524556
@@ -7089,7 +7045,6 @@
    "as": "shown",
    "at": 1797941707.2519214
   },
-  "519e1e40a6d8": 1797551104.5571704,
   "51b73c9140ab": {
    "as": "shown",
    "at": 1798546505.64312
@@ -7123,9 +7078,6 @@
    "as": "shown",
    "at": 1798546505.64312
   },
-  "52cc78e84046": 1797590695.0327513,
-  "52ff0657a54c": 1797590695.0327513,
-  "5313f38919a8": 1797522308.660421,
   "532bc5c2ccca": {
    "as": "shown",
    "at": 1798546505.64312
@@ -7143,6 +7095,10 @@
    "at": 1798114504.0334716
   },
   "537f09c2d47e": 1797695093.3853173,
+  "538b72d881b2": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "53a48ccf6930": 1797763486.9631999,
   "53bd6c51e075": {
    "as": "shown",
@@ -7152,7 +7108,6 @@
    "as": "shown",
    "at": 1797909035.545077
   },
-  "5415691e2c4f": 1797551104.5571704,
   "541a38852f71": {
    "as": "shown",
    "at": 1798114504.0334716
@@ -7169,7 +7124,6 @@
    "as": "shown",
    "at": 1798546505.64312
   },
-  "544408a48afb": 1797551104.5571704,
   "545dccdd3745": 1797608703.441177,
   "5476362dc256": {
    "as": "shown",
@@ -7193,6 +7147,10 @@
    "as": "shown",
    "at": 1797909035.545077
   },
+  "55787b2afa1a": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "55a707650591": {
    "as": "shown",
    "at": 1798200903.6524556
@@ -7207,24 +7165,20 @@
    "as": "held",
    "at": 1798460124.4908423
   },
-  "56339ff83a63": 1797551104.5571704,
-  "56457dda4ffc": 1797522308.660421,
   "5663ccfb11ba": 1797867903.7503927,
-  "5678a31007ac": 1797590695.0327513,
   "56bf8b3b0596": {
    "as": "held",
    "at": 1798373732.6473682
   },
   "56d3b08402d8": {
-   "as": "held",
-   "at": 1798719343.2905312
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "56d4aff33888": 1797763486.9631999,
   "56dbcfa172ff": {
    "as": "held",
    "at": 1798114504.0334716
   },
-  "56e726e9076f": 1797551104.5571704,
   "5710cad76478": {
    "as": "shown",
    "at": 1798632918.1300447
@@ -7241,7 +7195,10 @@
    "as": "shown",
    "at": 1798719343.2905312
   },
-  "578978581cbc": 1797522308.660421,
+  "57898e8c0b2e": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "57a8c8ece423": 1797637499.4339,
   "57b92fa5f5aa": {
    "as": "shown",
@@ -7257,7 +7214,6 @@
    "as": "held",
    "at": 1798632918.1300447
   },
-  "580fbb220795": 1797590695.0327513,
   "58107ade0501": {
    "as": "shown",
    "at": 1798546505.64312
@@ -7300,6 +7256,10 @@
    "at": 1798028129.371579
   },
   "5a0de6cabd05": 1797608703.441177,
+  "5a143be3364d": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "5a2e2cc1cf7e": {
    "as": "shown",
    "at": 1798719343.2905312
@@ -7321,10 +7281,13 @@
    "as": "held",
    "at": 1798114504.0334716
   },
-  "5a7bddf673aa": 1797522308.660421,
   "5a7d4ab2f1d3": {
    "as": "held",
    "at": 1798632918.1300447
+  },
+  "5a9989a55274": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "5aada252b24b": {
    "as": "shown",
@@ -7335,17 +7298,23 @@
    "at": 1798114504.0334716
   },
   "5af0841f8e26": 1797810296.9517367,
-  "5b1a3813b79d": 1797522308.660421,
   "5b6e4d59ea0f": {
    "as": "held",
    "at": 1798373732.6473682
+  },
+  "5bc4a67cd0de": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "5bd4bbae2aaf": {
    "as": "shown",
    "at": 1798114504.0334716
   },
   "5be16733b316": 1797637499.4339,
-  "5be8db2223a3": 1797590695.0327513,
+  "5bebb73fc33a": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "5c2fe4389063": {
    "as": "held",
    "at": 1798719343.2905312
@@ -7353,6 +7322,10 @@
   "5c3a7716eba7": {
    "as": "shown",
    "at": 1798028129.371579
+  },
+  "5c571ea2e824": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "5cd8e6de8cad": {
    "as": "held",
@@ -7448,12 +7421,10 @@
    "as": "held",
    "at": 1798028129.371579
   },
-  "605c33777904": 1797551104.5571704,
   "60d760d24879": {
    "as": "held",
    "at": 1798546505.64312
   },
-  "60d9132da3fa": 1797551104.5571704,
   "60f93e50263b": {
    "as": "shown",
    "at": 1798028129.371579
@@ -7470,6 +7441,10 @@
    "as": "shown",
    "at": 1798028129.371579
   },
+  "6189e0df325a": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "61a1cc309d62": {
    "as": "shown",
    "at": 1798460124.4908423
@@ -7485,8 +7460,6 @@
    "as": "held",
    "at": 1797941707.2519214
   },
-  "62177ddd705f": 1797522308.660421,
-  "62416023b555": 1797551104.5571704,
   "6257b181a45c": {
    "as": "shown",
    "at": 1798028129.371579
@@ -7497,6 +7470,10 @@
    "at": 1798632918.1300447
   },
   "62777d409a6b": 1797608703.441177,
+  "6278dd6cc68e": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "62a1a220185b": {
    "as": "held",
    "at": 1798460124.4908423
@@ -7536,6 +7513,10 @@
    "as": "shown",
    "at": 1798028129.371579
   },
+  "63ec864f5148": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "640bc839f313": {
    "as": "shown",
    "at": 1798632918.1300447
@@ -7549,7 +7530,6 @@
    "as": "shown",
    "at": 1798546505.64312
   },
-  "645adeadf8d3": 1797551104.5571704,
   "645fdfd1c820": 1797695093.3853173,
   "6480c289e19c": {
    "as": "shown",
@@ -7575,8 +7555,6 @@
    "as": "shown",
    "at": 1798719343.2905312
   },
-  "65730be28c15": 1797590695.0327513,
-  "657e0002a1e2": 1797522308.660421,
   "6594a674c410": {
    "as": "held",
    "at": 1798632918.1300447
@@ -7612,6 +7590,10 @@
   "6689f9d4d011": {
    "as": "held",
    "at": 1798460124.4908423
+  },
+  "668cb3fdfa1f": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "66e9221b1031": {
    "as": "shown",
@@ -7650,14 +7632,20 @@
    "as": "shown",
    "at": 1798719343.2905312
   },
+  "67d8f9792637": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "67e4cd0269a6": 1797608703.441177,
   "67f98233aeca": 1797677098.5501187,
+  "682dae39a84d": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "683d68dd4337": {
    "as": "shown",
    "at": 1798719343.2905312
   },
-  "685c24ea379e": 1797590695.0327513,
-  "686a4df09a11": 1797522308.660421,
   "68894391f102": {
    "as": "held",
    "at": 1798460124.4908423
@@ -7708,6 +7696,14 @@
    "at": 1797941707.2519214
   },
   "6982ea98562b": 1797723894.6173255,
+  "698e4ea011e3": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
+  "699260314b15": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "69c0ece840c6": {
    "as": "shown",
    "at": 1798114504.0334716
@@ -7736,7 +7732,6 @@
    "as": "held",
    "at": 1798028129.371579
   },
-  "6a8a747cb335": 1797551104.5571704,
   "6a8c2a24fa0c": {
    "as": "shown",
    "at": 1798028129.371579
@@ -7763,10 +7758,13 @@
   },
   "6afbc9359f10": 1797867903.7503927,
   "6b5de4bd07fd": 1797637499.4339,
-  "6b715faa1f7f": 1797551104.5571704,
   "6b74e2e48713": {
    "as": "shown",
    "at": 1798114504.0334716
+  },
+  "6ba40b228ed3": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "6bb10c975247": {
    "as": "held",
@@ -7794,6 +7792,10 @@
   },
   "6c168d0ac4bb": 1797637499.4339,
   "6c17e8874118": 1797781502.4299564,
+  "6c19a45dcaac": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "6c20486bb36c": {
    "as": "held",
    "at": 1798373732.6473682
@@ -7807,6 +7809,10 @@
    "as": "shown",
    "at": 1798114504.0334716
   },
+  "6c4e5158e1fa": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "6c561a2249dd": {
    "as": "shown",
    "at": 1798114504.0334716
@@ -7819,13 +7825,11 @@
    "as": "shown",
    "at": 1797909035.545077
   },
-  "6cc3cff632b6": 1797522308.660421,
   "6cc7be836127": 1797608703.441177,
   "6d1a02df36b6": {
    "as": "held",
    "at": 1798028129.371579
   },
-  "6d2a4d0338bf": 1797522308.660421,
   "6d41965fdbe2": 1797608703.441177,
   "6d4499990bc9": {
    "as": "shown",
@@ -7833,6 +7837,10 @@
   },
   "6d5e29d759ac": 1797695093.3853173,
   "6d6968160cfb": 1797763486.9631999,
+  "6d86ad8a0198": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "6d8fa82df251": {
    "as": "held",
    "at": 1798719343.2905312
@@ -7851,7 +7859,6 @@
    "as": "shown",
    "at": 1798719343.2905312
   },
-  "6e2b3fdb2fe3": 1797590695.0327513,
   "6e2db7247ae9": {
    "as": "shown",
    "at": 1798546505.64312
@@ -7897,7 +7904,6 @@
    "as": "held",
    "at": 1798287290.187514
   },
-  "6fb616da700d": 1797551104.5571704,
   "6fb7e9ff7601": {
    "as": "held",
    "at": 1798632918.1300447
@@ -7930,7 +7936,6 @@
    "as": "held",
    "at": 1798632918.1300447
   },
-  "7021e334d7a8": 1797551104.5571704,
   "70260ba3a2e0": {
    "as": "shown",
    "at": 1798028129.371579
@@ -7943,6 +7948,10 @@
   "70a8a3ad3077": {
    "as": "held",
    "at": 1798632918.1300447
+  },
+  "70d647e0aa3a": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "70f6450c7c55": {
    "as": "shown",
@@ -7998,9 +8007,17 @@
    "as": "held",
    "at": 1798028129.371579
   },
+  "72bc810c3fd6": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "72c42ff32f96": {
    "as": "shown",
    "at": 1798114504.0334716
+  },
+  "72cab7da7004": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "72cb1a59ef9f": {
    "as": "held",
@@ -8027,9 +8044,11 @@
    "as": "shown",
    "at": 1798460124.4908423
   },
-  "73af693175b0": 1797590695.0327513,
+  "7372d3821067": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "73d05eb6378d": 1797608703.441177,
-  "73dcb258a155": 1797590695.0327513,
   "73f7e6d3c51f": {
    "as": "shown",
    "at": 1798719343.2905312
@@ -8074,6 +8093,10 @@
    "as": "held",
    "at": 1798114504.0334716
   },
+  "75e059b0850a": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "7646f914f249": {
    "as": "held",
    "at": 1798028129.371579
@@ -8090,7 +8113,6 @@
    "as": "held",
    "at": 1798200903.6524556
   },
-  "768e1b0ad2bb": 1797551104.5571704,
   "76a27b59d5a3": {
    "as": "shown",
    "at": 1797909035.545077
@@ -8107,7 +8129,6 @@
    "as": "shown",
    "at": 1798460124.4908423
   },
-  "7799c3bcb648": 1797551104.5571704,
   "779ca9bd523f": {
    "as": "shown",
    "at": 1798114504.0334716
@@ -8115,6 +8136,10 @@
   "77ac5d01461d": {
    "as": "held",
    "at": 1798114504.0334716
+  },
+  "78200a63f954": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "782375d2d76d": {
    "as": "held",
@@ -8127,6 +8152,10 @@
   "78bf3a80a32c": {
    "as": "shown",
    "at": 1798719343.2905312
+  },
+  "78e28cd51d3d": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "791ffa544abc": {
    "as": "held",
@@ -8148,7 +8177,6 @@
    "as": "shown",
    "at": 1798460124.4908423
   },
-  "7979ec97125d": 1797590695.0327513,
   "79a94b0234b8": {
    "as": "held",
    "at": 1798200903.6524556
@@ -8161,13 +8189,12 @@
   "79c9bd272f5b": 1797608703.441177,
   "79d16e35cda6": {
    "as": "shown",
-   "at": 1798719343.2905312
+   "at": 1798805761.7191813
   },
   "79f1341960cd": {
    "as": "held",
    "at": 1798373732.6473682
   },
-  "79f6311cc6bd": 1797590695.0327513,
   "7a1d23766df8": {
    "as": "shown",
    "at": 1798719343.2905312
@@ -8180,6 +8207,10 @@
   "7a6bc28b4e44": {
    "as": "shown",
    "at": 1798719343.2905312
+  },
+  "7a72194a5f4e": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "7a92ab0faa24": {
    "as": "held",
@@ -8205,7 +8236,6 @@
    "as": "held",
    "at": 1798546505.64312
   },
-  "7b560d209e80": 1797522308.660421,
   "7bc6304aaf4d": {
    "as": "shown",
    "at": 1798028129.371579
@@ -8217,6 +8247,10 @@
   "7c2e97ceb8bc": {
    "as": "shown",
    "at": 1798546505.64312
+  },
+  "7c78b1b4ff8b": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "7c90d7eac5eb": {
    "as": "shown",
@@ -8263,7 +8297,7 @@
   },
   "7e0336bfdeaa": {
    "as": "shown",
-   "at": 1798719343.2905312
+   "at": 1798805761.7191813
   },
   "7e133f9699fc": {
    "as": "held",
@@ -8278,7 +8312,10 @@
    "as": "shown",
    "at": 1798114504.0334716
   },
-  "7e5e11a08d4e": 1797590695.0327513,
+  "7e54c9083379": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "7e96874bb9f3": {
    "as": "shown",
    "at": 1797909035.545077
@@ -8317,10 +8354,18 @@
    "as": "shown",
    "at": 1797909035.545077
   },
+  "801123c27d9e": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "8049a393c84a": 1797695093.3853173,
   "805837c4f479": {
    "as": "held",
    "at": 1798632918.1300447
+  },
+  "8086f0475d3b": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "80b6a1dbe3c8": {
    "as": "shown",
@@ -8370,7 +8415,6 @@
    "as": "held",
    "at": 1798028129.371579
   },
-  "8278ec54b463": 1797551104.5571704,
   "82b188fce9be": {
    "as": "shown",
    "at": 1798200903.6524556
@@ -8391,7 +8435,10 @@
    "as": "shown",
    "at": 1798028129.371579
   },
-  "831d035d57bf": 1797590695.0327513,
+  "8316ea756401": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "83263d239b5f": {
    "as": "shown",
    "at": 1798114504.0334716
@@ -8419,9 +8466,17 @@
    "at": 1798114504.0334716
   },
   "84502163cfe9": 1797695093.3853173,
+  "845f98f77b3f": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "8472ea23d19b": {
    "as": "shown",
    "at": 1798719343.2905312
+  },
+  "8474d4ea12b2": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "849473ecf971": 1797849902.7484143,
   "849ab746886c": 1797695093.3853173,
@@ -8480,6 +8535,14 @@
    "as": "held",
    "at": 1798287290.187514
   },
+  "8660b426a304": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
+  "8667bda803d4": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "869acabebe7c": 1797723894.6173255,
   "86c77e44b829": {
    "as": "shown",
@@ -8493,7 +8556,6 @@
    "as": "shown",
    "at": 1798546505.64312
   },
-  "8703f988364a": 1797522308.660421,
   "87198ebd2d16": {
    "as": "held",
    "at": 1798114504.0334716
@@ -8506,7 +8568,6 @@
    "as": "held",
    "at": 1798200903.6524556
   },
-  "8754973b9a0e": 1797522308.660421,
   "8763ee7ad6be": {
    "as": "held",
    "at": 1798200903.6524556
@@ -8536,6 +8597,10 @@
   "88f159df838a": {
    "as": "shown",
    "at": 1798719343.2905312
+  },
+  "89af20276ac1": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "89c7da70fac1": {
    "as": "held",
@@ -8572,8 +8637,8 @@
    "at": 1798114504.0334716
   },
   "8b515ec42594": {
-   "as": "held",
-   "at": 1798719343.2905312
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "8b5a0358a41e": {
    "as": "shown",
@@ -8587,7 +8652,6 @@
    "as": "held",
    "at": 1798287290.187514
   },
-  "8bada0480c48": 1797551104.5571704,
   "8bf570c4c5fc": {
    "as": "shown",
    "at": 1798546505.64312
@@ -8635,6 +8699,10 @@
    "as": "shown",
    "at": 1798287290.187514
   },
+  "8d489e84b554": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "8d5412dc4f45": {
    "as": "held",
    "at": 1798546505.64312
@@ -8644,7 +8712,6 @@
    "as": "shown",
    "at": 1797909035.545077
   },
-  "8d7f9b61607a": 1797551104.5571704,
   "8dac008362a1": {
    "as": "held",
    "at": 1798460124.4908423
@@ -8670,7 +8737,6 @@
    "as": "held",
    "at": 1798719343.2905312
   },
-  "8ef84995f581": 1797590695.0327513,
   "8f042e9c91f3": {
    "as": "held",
    "at": 1798028129.371579
@@ -8698,7 +8764,6 @@
    "at": 1798719343.2905312
   },
   "90455c644489": 1797781502.4299564,
-  "90549adb51e2": 1797590695.0327513,
   "9098e01c5e39": {
    "as": "shown",
    "at": 1798546505.64312
@@ -8719,9 +8784,17 @@
    "as": "shown",
    "at": 1798632918.1300447
   },
+  "91075afc965a": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "911cd245ff78": {
    "as": "shown",
    "at": 1798546505.64312
+  },
+  "912383c2bdb3": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "913eff075a8b": {
    "as": "shown",
@@ -8739,7 +8812,6 @@
    "as": "shown",
    "at": 1798028129.371579
   },
-  "917094db7ef1": 1797522308.660421,
   "919c34ce7dc5": 1797608703.441177,
   "919fea7c5340": {
    "as": "held",
@@ -8765,7 +8837,10 @@
    "as": "held",
    "at": 1798028129.371579
   },
-  "925a3f80d64d": 1797590695.0327513,
+  "925c1f0837ec": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "9264d9f4a29e": {
    "as": "shown",
    "at": 1798632918.1300447
@@ -8773,6 +8848,10 @@
   "92832891c04d": {
    "as": "held",
    "at": 1798546505.64312
+  },
+  "929a05578353": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "92c9aec9c59c": 1797896701.4838605,
   "92e221e31f4c": {
@@ -8783,7 +8862,10 @@
    "as": "held",
    "at": 1798719343.2905312
   },
-  "9369fc03dfdc": 1797590695.0327513,
+  "93ad0fbe9d43": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "93b174df6b4a": {
    "as": "shown",
    "at": 1798114504.0334716
@@ -8812,6 +8894,10 @@
    "as": "held",
    "at": 1797909035.545077
   },
+  "94a1d971a0ba": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "94a866c56ada": {
    "as": "shown",
    "at": 1798719343.2905312
@@ -8833,6 +8919,10 @@
    "at": 1798114504.0334716
   },
   "94e9f4bb0963": 1797695093.3853173,
+  "94edecbc45ed": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "9503a33db91d": {
    "as": "held",
    "at": 1798546505.64312
@@ -8841,13 +8931,15 @@
    "as": "held",
    "at": 1798719343.2905312
   },
+  "9520241140dc": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "95233784a4ab": 1797695093.3853173,
   "953fa3330dc4": {
    "as": "held",
    "at": 1798719343.2905312
   },
-  "955020cbf2a5": 1797590695.0327513,
-  "95516195571e": 1797522308.660421,
   "9570395dab13": 1797637499.4339,
   "95a638d45c35": {
    "as": "held",
@@ -8923,6 +9015,10 @@
    "at": 1798719343.2905312
   },
   "98944eb12e8e": 1797695093.3853173,
+  "989e01459813": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "98ab4ad96328": {
    "as": "held",
    "at": 1798287290.187514
@@ -8949,8 +9045,6 @@
    "at": 1798546505.64312
   },
   "998111cfa3b1": 1797608703.441177,
-  "998bd9528a59": 1797590695.0327513,
-  "99a9e7f165ff": 1797551104.5571704,
   "9a0576f8bc7b": {
    "as": "shown",
    "at": 1798028129.371579
@@ -8967,14 +9061,21 @@
    "as": "shown",
    "at": 1798028129.371579
   },
-  "9a789539833e": 1797551104.5571704,
   "9a9e6e0a2b7e": {
    "as": "shown",
    "at": 1797941707.2519214
   },
+  "9ae42aeeef65": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "9ae78217767a": {
    "as": "shown",
    "at": 1798114504.0334716
+  },
+  "9b06ed823af2": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "9b2dfb1d6ae3": {
    "as": "shown",
@@ -8988,7 +9089,6 @@
    "as": "shown",
    "at": 1798373732.6473682
   },
-  "9b55c4a20ef0": 1797551104.5571704,
   "9b5fed0432ad": 1797867903.7503927,
   "9b66de9ba813": {
    "as": "held",
@@ -9004,12 +9104,10 @@
    "as": "shown",
    "at": 1798200903.6524556
   },
-  "9bd36fae5d9f": 1797522308.660421,
   "9c3ed5d10df9": {
    "as": "shown",
    "at": 1798114504.0334716
   },
-  "9c4e80db9059": 1797522308.660421,
   "9c7c4119bf31": 1797849902.7484143,
   "9c82aa57f2d0": {
    "as": "shown",
@@ -9055,7 +9153,6 @@
    "as": "shown",
    "at": 1798460124.4908423
   },
-  "9ce1949936c4": 1797522308.660421,
   "9d0a34511187": {
    "as": "held",
    "at": 1798632918.1300447
@@ -9087,8 +9184,8 @@
    "at": 1798719343.2905312
   },
   "9de8cdaff128": {
-   "as": "held",
-   "at": 1798719343.2905312
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "9df7d5e999db": {
    "as": "shown",
@@ -9097,6 +9194,10 @@
   "9df8da6892cc": {
    "as": "held",
    "at": 1798028129.371579
+  },
+  "9e221a659b0d": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "9e5687193f15": {
    "as": "held",
@@ -9147,7 +9248,6 @@
    "as": "shown",
    "at": 1798632918.1300447
   },
-  "9fd6ab0f7b44": 1797522308.660421,
   "9fd777241f9b": {
    "as": "held",
    "at": 1798200903.6524556
@@ -9157,8 +9257,8 @@
    "at": 1798546505.64312
   },
   "9febdb1cffa2": {
-   "as": "held",
-   "at": 1798719343.2905312
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "9fed65d5ce4d": {
    "as": "held",
@@ -9206,7 +9306,6 @@
    "as": "held",
    "at": 1798200903.6524556
   },
-  "a1c30f81f584": 1797522308.660421,
   "a2165ee7a9fb": {
    "as": "shown",
    "at": 1798200903.6524556
@@ -9219,8 +9318,10 @@
    "as": "held",
    "at": 1798287290.187514
   },
-  "a265469a6955": 1797522308.660421,
-  "a29195943290": 1797551104.5571704,
+  "a26f4bd95e39": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "a293562d2eac": {
    "as": "held",
    "at": 1798546505.64312
@@ -9262,8 +9363,6 @@
    "as": "held",
    "at": 1798719343.2905312
   },
-  "a3d106a611cb": 1797522308.660421,
-  "a3debeeb5ca8": 1797551104.5571704,
   "a407494b3b1d": {
    "as": "shown",
    "at": 1798546505.64312
@@ -9277,6 +9376,10 @@
    "as": "held",
    "at": 1798200903.6524556
   },
+  "a49c65ae9ddd": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "a4b999902801": {
    "as": "held",
    "at": 1798460124.4908423
@@ -9289,7 +9392,6 @@
    "as": "held",
    "at": 1798287290.187514
   },
-  "a4f22d0d961a": 1797522308.660421,
   "a5020c3f0a13": {
    "as": "shown",
    "at": 1797909035.545077
@@ -9319,7 +9421,6 @@
    "as": "shown",
    "at": 1798028129.371579
   },
-  "a61751544fdc": 1797522308.660421,
   "a633c2aa44bd": {
    "as": "held",
    "at": 1798373732.6473682
@@ -9336,7 +9437,6 @@
    "as": "shown",
    "at": 1798114504.0334716
   },
-  "a6ca69a82197": 1797551104.5571704,
   "a6d1d13af484": 1797695093.3853173,
   "a6ddf05e33b2": {
    "as": "held",
@@ -9346,10 +9446,13 @@
    "as": "shown",
    "at": 1797941707.2519214
   },
-  "a6faa66c612a": 1797522308.660421,
   "a764399b0253": {
    "as": "shown",
    "at": 1798546505.64312
+  },
+  "a7968be2efee": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "a79ccfa3cd2c": {
    "as": "shown",
@@ -9385,7 +9488,6 @@
    "at": 1798632918.1300447
   },
   "a86a17840243": 1797637499.4339,
-  "a86b84bc7b11": 1797590695.0327513,
   "a87a847fcf8e": {
    "as": "held",
    "at": 1798028129.371579
@@ -9439,7 +9541,6 @@
    "as": "held",
    "at": 1798287290.187514
   },
-  "aa6ff707c6c8": 1797590695.0327513,
   "aa9b796548e7": 1797677098.5501187,
   "aaa1392f62fb": {
    "as": "held",
@@ -9466,7 +9567,6 @@
    "as": "held",
    "at": 1798200903.6524556
   },
-  "abaeadcbd7bb": 1797551104.5571704,
   "abcdb08feab2": {
    "as": "shown",
    "at": 1798028129.371579
@@ -9501,6 +9601,10 @@
    "as": "shown",
    "at": 1798373732.6473682
   },
+  "adab0d829179": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "adcd84251d88": {
    "as": "held",
    "at": 1798373732.6473682
@@ -9517,7 +9621,10 @@
    "as": "shown",
    "at": 1798028129.371579
   },
-  "ae299fc8ed63": 1797522308.660421,
+  "ae7e27091294": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "ae84c0542634": {
    "as": "held",
    "at": 1798632918.1300447
@@ -9542,6 +9649,10 @@
    "as": "shown",
    "at": 1797909035.545077
   },
+  "af7e75ee2fd4": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "af93e7085741": {
    "as": "shown",
    "at": 1798200903.6524556
@@ -9558,8 +9669,11 @@
    "as": "shown",
    "at": 1797909035.545077
   },
-  "afe48e35cb59": 1797522308.660421,
   "aff03e37c3df": 1797637499.4339,
+  "b011b5608a3a": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "b01376f3a98b": {
    "as": "shown",
    "at": 1798028129.371579
@@ -9610,6 +9724,10 @@
    "at": 1797941707.2519214
   },
   "b0de69df07c4": 1797849902.7484143,
+  "b0df85893ecb": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "b130c25c2d8c": {
    "as": "shown",
    "at": 1797909035.545077
@@ -9709,6 +9827,14 @@
    "as": "held",
    "at": 1798460124.4908423
   },
+  "b48e9c8737f4": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
+  "b497c6e45e63": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "b49e2873d5fb": {
    "as": "held",
    "at": 1798632918.1300447
@@ -9726,6 +9852,10 @@
    "at": 1798719343.2905312
   },
   "b50cde207802": 1797896701.4838605,
+  "b51fde90e67d": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "b530755c2069": {
    "as": "held",
    "at": 1797941707.2519214
@@ -9784,6 +9914,10 @@
    "as": "shown",
    "at": 1798632918.1300447
   },
+  "b6664014b5fb": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "b6943c4a3ad8": {
    "as": "shown",
    "at": 1798632918.1300447
@@ -9826,6 +9960,10 @@
    "as": "held",
    "at": 1798719343.2905312
   },
+  "b7bc7cc6fb60": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "b828890cb0bb": {
    "as": "held",
    "at": 1798460124.4908423
@@ -9847,7 +9985,6 @@
    "as": "shown",
    "at": 1798719343.2905312
   },
-  "b942695e3111": 1797522308.660421,
   "b96323285bcc": {
    "as": "held",
    "at": 1798028129.371579
@@ -9870,13 +10007,21 @@
    "as": "shown",
    "at": 1798287290.187514
   },
+  "ba7ff7ccc4d8": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
+  "ba893c891159": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "baca50f465b5": {
    "as": "held",
    "at": 1798546505.64312
   },
   "bad402b14b7b": {
    "as": "shown",
-   "at": 1798719343.2905312
+   "at": 1798805761.7191813
   },
   "bae72e6b84ac": {
    "as": "shown",
@@ -9907,7 +10052,6 @@
    "as": "shown",
    "at": 1798028129.371579
   },
-  "bc1529a0e517": 1797522308.660421,
   "bc662dfdc0c1": {
    "as": "shown",
    "at": 1797909035.545077
@@ -9959,11 +10103,14 @@
    "as": "held",
    "at": 1798200903.6524556
   },
+  "bdfa6ba6f691": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "be0210672e67": {
    "as": "shown",
    "at": 1798028129.371579
   },
-  "be162d7676d9": 1797522308.660421,
   "be20b2127e8e": {
    "as": "held",
    "at": 1798546505.64312
@@ -9981,8 +10128,11 @@
    "at": 1798719343.2905312
   },
   "be436f76b521": 1797695093.3853173,
+  "be5d2e689ac3": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "be73fae967c1": 1797677098.5501187,
-  "becc136f209b": 1797522308.660421,
   "bf146ac217de": {
    "as": "shown",
    "at": 1798460124.4908423
@@ -10010,6 +10160,10 @@
    "as": "shown",
    "at": 1798028129.371579
   },
+  "bf9061385eec": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "bfce432bdbaf": {
    "as": "held",
    "at": 1798719343.2905312
@@ -10036,10 +10190,14 @@
    "as": "held",
    "at": 1798028129.371579
   },
+  "c06f7ce5a5a9": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "c0882a74d104": 1797608703.441177,
   "c09984897b54": {
    "as": "shown",
-   "at": 1798719343.2905312
+   "at": 1798805761.7191813
   },
   "c0bd76b28954": {
    "as": "shown",
@@ -10050,8 +10208,8 @@
    "at": 1798200903.6524556
   },
   "c0e6d2bb12a9": {
-   "as": "shown",
-   "at": 1798719343.2905312
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "c0f1571b2797": {
    "as": "shown",
@@ -10087,16 +10245,19 @@
    "as": "held",
    "at": 1798287290.187514
   },
+  "c1cd38e99949": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "c1de61a03ddc": 1797781502.4299564,
   "c23ccb7f2ba0": {
    "as": "shown",
-   "at": 1798719343.2905312
+   "at": 1798805761.7191813
   },
   "c26266ed5f01": {
    "as": "shown",
    "at": 1798373732.6473682
   },
-  "c2ca4f4c9b0e": 1797590695.0327513,
   "c2e596fbd783": 1797867903.7503927,
   "c30cb9cb05fe": 1797637499.4339,
   "c3944f15770b": {
@@ -10110,6 +10271,14 @@
   "c3bfb8a3ce42": {
    "as": "held",
    "at": 1798632918.1300447
+  },
+  "c3c9d6601bec": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
+  "c3f7cc134cf7": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "c42ee1922bff": 1797637499.4339,
   "c438623c63f0": {
@@ -10151,7 +10320,6 @@
   },
   "c50db17d6f1f": 1797896701.4838605,
   "c51e4c32074a": 1797896701.4838605,
-  "c52e3f62e926": 1797590695.0327513,
   "c52fa07156b4": {
    "as": "held",
    "at": 1798373732.6473682
@@ -10165,6 +10333,10 @@
    "as": "held",
    "at": 1798114504.0334716
   },
+  "c55c5cfca5ea": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "c5ac26a5641d": {
    "as": "shown",
    "at": 1798632918.1300447
@@ -10173,9 +10345,17 @@
    "as": "held",
    "at": 1798546505.64312
   },
+  "c5d5af86dd96": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "c601fd1ba6cf": {
    "as": "held",
    "at": 1797941707.2519214
+  },
+  "c63ca658a81e": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "c6718de5183a": {
    "as": "shown",
@@ -10193,7 +10373,7 @@
   },
   "c6c93468fb20": {
    "as": "shown",
-   "at": 1798719343.2905312
+   "at": 1798805761.7191813
   },
   "c6d2878417a3": {
    "as": "shown",
@@ -10210,7 +10390,7 @@
   "c71e450ea459": 1797695093.3853173,
   "c74b6fe77b91": {
    "as": "held",
-   "at": 1798719343.2905312
+   "at": 1798805761.7191813
   },
   "c781b1e34d61": {
    "as": "shown",
@@ -10243,7 +10423,10 @@
    "at": 1798632918.1300447
   },
   "c7e9fcbc5474": 1797608703.441177,
-  "c8078caf0c47": 1797551104.5571704,
+  "c80713f8cc27": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "c81948984c15": {
    "as": "shown",
    "at": 1798719343.2905312
@@ -10292,7 +10475,6 @@
    "as": "held",
    "at": 1798287290.187514
   },
-  "c94e2f0d0614": 1797522308.660421,
   "c9a0d5b30adb": 1797608703.441177,
   "c9a8b5963d37": {
    "as": "held",
@@ -10306,7 +10488,6 @@
    "as": "shown",
    "at": 1798373732.6473682
   },
-  "ca07282358f6": 1797522308.660421,
   "ca337f93e294": {
    "as": "held",
    "at": 1798200903.6524556
@@ -10338,7 +10519,6 @@
    "as": "held",
    "at": 1798719343.2905312
   },
-  "cbdb2cec6729": 1797590695.0327513,
   "cc0ad2cb4a23": {
    "as": "held",
    "at": 1798028129.371579
@@ -10376,8 +10556,8 @@
    "at": 1797941707.2519214
   },
   "cce10a8563c2": {
-   "as": "held",
-   "at": 1798632918.1300447
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "cdb1cd946d4c": 1797608703.441177,
   "ce0b1f076095": 1797896701.4838605,
@@ -10386,7 +10566,6 @@
    "at": 1798200903.6524556
   },
   "ce25987f13c6": 1797608703.441177,
-  "ce5fd12ced60": 1797522308.660421,
   "ce7ca42ec312": {
    "as": "held",
    "at": 1798719343.2905312
@@ -10429,7 +10608,6 @@
    "as": "shown",
    "at": 1798028129.371579
   },
-  "d06e2ce78d5e": 1797590695.0327513,
   "d08e4e762f13": {
    "as": "shown",
    "at": 1798028129.371579
@@ -10438,7 +10616,6 @@
    "as": "held",
    "at": 1798719343.2905312
   },
-  "d0ef5429686d": 1797590695.0327513,
   "d10636882b62": {
    "as": "shown",
    "at": 1798028129.371579
@@ -10474,7 +10651,14 @@
    "as": "held",
    "at": 1798287290.187514
   },
-  "d1c745ce4501": 1797551104.5571704,
+  "d1b618707589": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
+  "d21217dbac86": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "d2216be82393": {
    "as": "held",
    "at": 1797941707.2519214
@@ -10487,12 +10671,10 @@
    "as": "held",
    "at": 1798632918.1300447
   },
-  "d257d1614b43": 1797551104.5571704,
   "d268f1d82b8a": {
    "as": "shown",
    "at": 1798200903.6524556
   },
-  "d288b88d9eed": 1797522308.660421,
   "d2c2e1a51623": 1797677098.5501187,
   "d2de2ee70817": {
    "as": "held",
@@ -10556,13 +10738,11 @@
    "as": "shown",
    "at": 1798114504.0334716
   },
-  "d45785110df7": 1797522308.660421,
   "d48d9cd66191": {
    "as": "held",
    "at": 1798028129.371579
   },
   "d4ad64884ed8": 1797810296.9517367,
-  "d4b33ac4a6e3": 1797522308.660421,
   "d4f937eb8ab8": {
    "as": "held",
    "at": 1798114504.0334716
@@ -10583,12 +10763,10 @@
    "as": "shown",
    "at": 1798719343.2905312
   },
-  "d56cd184dee4": 1797590695.0327513,
   "d576b4a9ea5e": {
    "as": "shown",
    "at": 1798546505.64312
   },
-  "d57ee460bc69": 1797590695.0327513,
   "d58aa6b75a9d": 1797810296.9517367,
   "d5a9210d5972": {
    "as": "shown",
@@ -10597,6 +10775,10 @@
   "d5cc7018a964": {
    "as": "shown",
    "at": 1797941707.2519214
+  },
+  "d5d00904721e": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "d5e937c2b34d": 1797608703.441177,
   "d602f84bbda0": {
@@ -10613,6 +10795,10 @@
    "at": 1798200903.6524556
   },
   "d6b1469f7e89": 1797896701.4838605,
+  "d7086eda7ddd": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "d70fc7103d13": {
    "as": "held",
    "at": 1798028129.371579
@@ -10709,7 +10895,6 @@
    "as": "shown",
    "at": 1797941707.2519214
   },
-  "da4ee17c39b9": 1797551104.5571704,
   "da51590de803": {
    "as": "shown",
    "at": 1798460124.4908423
@@ -10828,17 +11013,22 @@
    "as": "shown",
    "at": 1798114504.0334716
   },
-  "de86daf62806": 1797590695.0327513,
-  "dea48b862056": 1797551104.5571704,
   "deab0f0dc192": {
    "as": "shown",
    "at": 1798287290.187514
   },
   "decad7e94bc2": 1797608703.441177,
-  "dee629ed3882": 1797551104.5571704,
+  "defc2f7d1b32": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "defd7016e7fb": {
    "as": "shown",
    "at": 1798373732.6473682
+  },
+  "df0950551b66": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "df18985bb17b": {
    "as": "held",
@@ -10868,6 +11058,10 @@
    "as": "shown",
    "at": 1798200903.6524556
   },
+  "df902386dcd1": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "df90d066e292": {
    "as": "shown",
    "at": 1798287290.187514
@@ -10885,7 +11079,6 @@
    "as": "shown",
    "at": 1797909035.545077
   },
-  "dfd1bf29568e": 1797551104.5571704,
   "dfe5b04a5843": {
    "as": "shown",
    "at": 1797941707.2519214
@@ -10940,6 +11133,10 @@
    "as": "held",
    "at": 1798287290.187514
   },
+  "e14cafe6ea9d": {
+   "as": "held",
+   "at": 1798805761.7191813
+  },
   "e14dd89cff48": {
    "as": "held",
    "at": 1798632918.1300447
@@ -10949,6 +11146,10 @@
    "at": 1798719343.2905312
   },
   "e1647b3a69bc": 1797637499.4339,
+  "e16f9682fb2d": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "e16fd10a25dd": {
    "as": "shown",
    "at": 1797941707.2519214
@@ -10960,15 +11161,19 @@
   "e1d1c1ccb335": 1797810296.9517367,
   "e21d1989180b": {
    "as": "shown",
-   "at": 1798719343.2905312
+   "at": 1798805761.7191813
   },
   "e21f897752ca": {
    "as": "held",
    "at": 1798287290.187514
   },
-  "e2885a0f86de": {
+  "e2666dca8ccd": {
    "as": "shown",
-   "at": 1798632918.1300447
+   "at": 1798805761.7191813
+  },
+  "e2885a0f86de": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "e2ab6baebc0c": {
    "as": "shown",
@@ -11059,14 +11264,13 @@
    "as": "held",
    "at": 1798028129.371579
   },
-  "e50e9efa846a": 1797590695.0327513,
   "e565ea89c8df": {
    "as": "held",
    "at": 1797941707.2519214
   },
   "e59f047846a1": {
-   "as": "shown",
-   "at": 1798632918.1300447
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "e6028911a093": {
    "as": "shown",
@@ -11077,6 +11281,10 @@
    "at": 1798028129.371579
   },
   "e640b7d4b01e": 1797810296.9517367,
+  "e64d30455e85": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "e6d38d20b5d6": {
    "as": "shown",
    "at": 1797941707.2519214
@@ -11095,16 +11303,14 @@
   },
   "e7443459d608": {
    "as": "shown",
-   "at": 1798719343.2905312
+   "at": 1798805761.7191813
   },
-  "e75de1606f40": 1797522308.660421,
   "e77d95fea04c": {
    "as": "shown",
    "at": 1797941707.2519214
   },
   "e77f43bc36b4": 1797677098.5501187,
   "e7812b11b479": 1797637499.4339,
-  "e798aa409d28": 1797522308.660421,
   "e7ae255f2972": {
    "as": "shown",
    "at": 1798632918.1300447
@@ -11125,12 +11331,10 @@
    "as": "shown",
    "at": 1798546505.64312
   },
-  "e86a31f51ea0": 1797522308.660421,
   "e8a21ad6bc30": {
    "as": "held",
    "at": 1798460124.4908423
   },
-  "e8ac36216000": 1797551104.5571704,
   "e8d3ab99c7ff": {
    "as": "held",
    "at": 1798460124.4908423
@@ -11172,7 +11376,6 @@
    "as": "shown",
    "at": 1798373732.6473682
   },
-  "eaa09d64b483": 1797551104.5571704,
   "eaa12d25769c": {
    "as": "held",
    "at": 1798460124.4908423
@@ -11181,7 +11384,6 @@
    "as": "shown",
    "at": 1798028129.371579
   },
-  "eae7aa5be6b7": 1797590695.0327513,
   "eaecf2434bb0": 1797677098.5501187,
   "eb05f277ceee": {
    "as": "shown",
@@ -11198,6 +11400,10 @@
   "eb374e658657": {
    "as": "shown",
    "at": 1798114504.0334716
+  },
+  "eb3c37b37a51": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "eb6e98805243": {
    "as": "shown",
@@ -11250,6 +11456,10 @@
    "as": "shown",
    "at": 1798114504.0334716
   },
+  "ed83a12023a8": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "ed8646e62a65": {
    "as": "shown",
    "at": 1798373732.6473682
@@ -11267,7 +11477,6 @@
    "as": "shown",
    "at": 1798632918.1300447
   },
-  "ee2250950a01": 1797551104.5571704,
   "ee32856b5402": {
    "as": "held",
    "at": 1798632918.1300447
@@ -11365,15 +11574,18 @@
    "at": 1798719343.2905312
   },
   "f22975bc636f": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
+  "f2805dd878c1": {
    "as": "held",
-   "at": 1798632918.1300447
+   "at": 1798805761.7191813
   },
   "f2986aa8ea62": 1797781502.4299564,
   "f2c0fc3a31ec": {
    "as": "shown",
    "at": 1798632918.1300447
   },
-  "f2c9a71fb53a": 1797551104.5571704,
   "f2eed507cc87": {
    "as": "held",
    "at": 1797941707.2519214
@@ -11468,7 +11680,6 @@
    "as": "held",
    "at": 1798114504.0334716
   },
-  "f63706098b64": 1797522308.660421,
   "f64321fb305d": {
    "as": "shown",
    "at": 1798546505.64312
@@ -11535,11 +11746,15 @@
   },
   "f7da89304853": {
    "as": "shown",
-   "at": 1798632918.1300447
+   "at": 1798805761.7191813
   },
   "f80cd409322f": {
    "as": "shown",
    "at": 1798460124.4908423
+  },
+  "f85860329c7f": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "f86928bd415a": {
    "as": "held",
@@ -11556,6 +11771,10 @@
   "f89b7f255fcb": {
    "as": "shown",
    "at": 1797941707.2519214
+  },
+  "f8ea873786df": {
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "f8fc68622b5f": {
    "as": "held",
@@ -11655,7 +11874,6 @@
    "as": "held",
    "at": 1798114504.0334716
   },
-  "fb533b0e0026": 1797551104.5571704,
   "fb54d8336062": {
    "as": "shown",
    "at": 1798373732.6473682
@@ -11670,9 +11888,8 @@
   },
   "fb8d542ceaf8": {
    "as": "shown",
-   "at": 1798719343.2905312
+   "at": 1798805761.7191813
   },
-  "fbf8c52f7e0c": 1797551104.5571704,
   "fc3879fd7d7f": {
    "as": "shown",
    "at": 1798114504.0334716
@@ -11685,10 +11902,9 @@
    "as": "shown",
    "at": 1798546505.64312
   },
-  "fca7a3c1e42d": 1797522308.660421,
   "fca9cec2c56f": {
-   "as": "shown",
-   "at": 1798632918.1300447
+   "as": "held",
+   "at": 1798805761.7191813
   },
   "fcb7b76ee255": {
    "as": "shown",
@@ -11702,7 +11918,6 @@
    "as": "shown",
    "at": 1798373732.6473682
   },
-  "fce6b659826a": 1797590695.0327513,
   "fceba283a9e8": 1797677098.5501187,
   "fd332ab1a404": {
    "as": "shown",
@@ -11721,6 +11936,10 @@
    "as": "held",
    "at": 1798200903.6524556
   },
+  "fd99fb4b46c7": {
+   "as": "shown",
+   "at": 1798805761.7191813
+  },
   "fda30b03d0f8": {
    "as": "held",
    "at": 1798632918.1300447
@@ -11736,6 +11955,10 @@
   "fdf4e6a040a3": {
    "as": "held",
    "at": 1798200903.6524556
+  },
+  "fe113f7e309f": {
+   "as": "shown",
+   "at": 1798805761.7191813
   },
   "fe16d6008929": {
    "as": "held",
@@ -11808,6 +12031,10 @@
    "at": 1797941707.2519214,
    "score": 2
   },
+  "053d84c9387a": {
+   "at": 1798805761.7191813,
+   "score": 2
+  },
   "0749d328d51b": {
    "at": 1798200903.6524556,
    "score": 3
@@ -11849,11 +12076,15 @@
    "score": 3
   },
   "156d7a4736fb": {
-   "at": 1798632918.1300447,
+   "at": 1798805761.7191813,
    "score": 2
   },
   "15d8370a7bde": {
    "at": 1798373732.6473682,
+   "score": 2
+  },
+  "17c868f3c42f": {
+   "at": 1798805761.7191813,
    "score": 2
   },
   "192c0a1b720d": {
@@ -11883,6 +12114,10 @@
   "1b08070b4552": {
    "at": 1798114504.0334716,
    "score": 3
+  },
+  "1c24688b31d3": {
+   "at": 1798805761.7191813,
+   "score": 2
   },
   "1d6890ce66dd": {
    "at": 1798460124.4908423,
@@ -11972,6 +12207,10 @@
    "at": 1798114504.0334716,
    "score": 2
   },
+  "2856c7de1e54": {
+   "at": 1798805761.7191813,
+   "score": 4
+  },
   "29dfe89dff1b": {
    "at": 1798719343.2905312,
    "score": 3
@@ -11996,6 +12235,10 @@
    "at": 1798632918.1300447,
    "score": 2
   },
+  "318283bd4995": {
+   "at": 1798805761.7191813,
+   "score": 1
+  },
   "32991e6482c2": {
    "at": 1798028129.371579,
    "score": 2
@@ -12012,6 +12255,10 @@
    "at": 1798200903.6524556,
    "score": 3
   },
+  "32e33ab7956c": {
+   "at": 1798805761.7191813,
+   "score": 1
+  },
   "33535c0a75ef": {
    "at": 1798287290.187514,
    "score": 1
@@ -12024,12 +12271,20 @@
    "at": 1798028129.371579,
    "score": 2
   },
+  "33d979cd621a": {
+   "at": 1798805761.7191813,
+   "score": 1
+  },
   "34b420abbaec": {
    "at": 1798373732.6473682,
    "score": 2
   },
   "3522bc6d53dc": {
    "at": 1798460124.4908423,
+   "score": 2
+  },
+  "3525d66eabd0": {
+   "at": 1798805761.7191813,
    "score": 2
   },
   "356fd9d137a0": {
@@ -12108,6 +12363,10 @@
    "at": 1797941707.2519214,
    "score": 2
   },
+  "412f5e101e1b": {
+   "at": 1798805761.7191813,
+   "score": 2
+  },
   "4412b5d063ff": {
    "at": 1798200903.6524556,
    "score": 3
@@ -12134,6 +12393,10 @@
   },
   "4805e4e47c30": {
    "at": 1798373732.6473682,
+   "score": 2
+  },
+  "4896524362d9": {
+   "at": 1798805761.7191813,
    "score": 2
   },
   "4898d91a4fbc": {
@@ -12172,6 +12435,10 @@
    "at": 1798200903.6524556,
    "score": 2
   },
+  "4f2b36225007": {
+   "at": 1798805761.7191813,
+   "score": 2
+  },
   "4fc83b19a12d": {
    "at": 1798028129.371579,
    "score": 3
@@ -12196,12 +12463,20 @@
    "at": 1798460124.4908423,
    "score": 2
   },
+  "538b72d881b2": {
+   "at": 1798805761.7191813,
+   "score": 1
+  },
   "5507ed4e6f89": {
    "at": 1798114504.0334716,
    "score": 4
   },
   "55a707650591": {
    "at": 1798200903.6524556,
+   "score": 2
+  },
+  "56d3b08402d8": {
+   "at": 1798805761.7191813,
    "score": 2
   },
   "5730dcf58c48": {
@@ -12228,12 +12503,20 @@
    "at": 1798719343.2905312,
    "score": 3
   },
+  "5a143be3364d": {
+   "at": 1798805761.7191813,
+   "score": 2
+  },
   "5a544e7bb34a": {
    "at": 1798114504.0334716,
    "score": 2
   },
   "5c3a7716eba7": {
    "at": 1798028129.371579,
+   "score": 2
+  },
+  "5c571ea2e824": {
+   "at": 1798805761.7191813,
    "score": 2
   },
   "5d465324bb9f": {
@@ -12272,6 +12555,10 @@
    "at": 1798287290.187514,
    "score": 2
   },
+  "668cb3fdfa1f": {
+   "at": 1798805761.7191813,
+   "score": 3
+  },
   "66e9221b1031": {
    "at": 1798028129.371579,
    "score": 3
@@ -12304,6 +12591,10 @@
    "at": 1798028129.371579,
    "score": 4
   },
+  "6ba40b228ed3": {
+   "at": 1798805761.7191813,
+   "score": 2
+  },
   "6bdb76cb699e": {
    "at": 1798719343.2905312,
    "score": 2
@@ -12335,6 +12626,10 @@
   "6fe89ad60ae1": {
    "at": 1798114504.0334716,
    "score": 2
+  },
+  "72bc810c3fd6": {
+   "at": 1798805761.7191813,
+   "score": 3
   },
   "7354c618cb2d": {
    "at": 1798460124.4908423,
@@ -12376,6 +12671,14 @@
    "at": 1797941707.2519214,
    "score": 2
   },
+  "7a72194a5f4e": {
+   "at": 1798805761.7191813,
+   "score": 2
+  },
+  "7c78b1b4ff8b": {
+   "at": 1798805761.7191813,
+   "score": 2
+  },
   "7d3ac997d959": {
    "at": 1798028129.371579,
    "score": 3
@@ -12385,7 +12688,7 @@
    "score": 2
   },
   "7e0336bfdeaa": {
-   "at": 1798719343.2905312,
+   "at": 1798805761.7191813,
    "score": 3
   },
   "7e3b19119646": {
@@ -12411,6 +12714,10 @@
   "800e8c793edd": {
    "at": 1797909035.545077,
    "score": 2
+  },
+  "801123c27d9e": {
+   "at": 1798805761.7191813,
+   "score": 3
   },
   "80c71722e48f": {
    "at": 1798719343.2905312,
@@ -12463,6 +12770,10 @@
   "883c2e30e496": {
    "at": 1798460124.4908423,
    "score": 3
+  },
+  "89af20276ac1": {
+   "at": 1798805761.7191813,
+   "score": 2
   },
   "8a1963de2653": {
    "at": 1797941707.2519214,
@@ -12518,6 +12829,10 @@
   },
   "91a46ca4458e": {
    "at": 1797941707.2519214,
+   "score": 2
+  },
+  "94a1d971a0ba": {
+   "at": 1798805761.7191813,
    "score": 2
   },
   "95c111cd5925": {
@@ -12580,6 +12895,10 @@
    "at": 1798114504.0334716,
    "score": 2
   },
+  "9de8cdaff128": {
+   "at": 1798805761.7191813,
+   "score": 2
+  },
   "9df7d5e999db": {
    "at": 1798719343.2905312,
    "score": 3
@@ -12598,6 +12917,10 @@
   },
   "9fcc16e63ac8": {
    "at": 1798632918.1300447,
+   "score": 2
+  },
+  "9febdb1cffa2": {
+   "at": 1798805761.7191813,
    "score": 2
   },
   "a01c63c6157a": {
@@ -12679,6 +13002,10 @@
   "ad55b100fe84": {
    "at": 1798028129.371579,
    "score": 2
+  },
+  "b011b5608a3a": {
+   "at": 1798805761.7191813,
+   "score": 1
   },
   "b0370e7cd788": {
    "at": 1797941707.2519214,
@@ -12764,8 +13091,12 @@
    "at": 1797909035.545077,
    "score": 2
   },
+  "ba893c891159": {
+   "at": 1798805761.7191813,
+   "score": 2
+  },
   "bad402b14b7b": {
-   "at": 1798719343.2905312,
+   "at": 1798805761.7191813,
    "score": 2
   },
   "bae72e6b84ac": {
@@ -12832,8 +13163,16 @@
    "at": 1797941707.2519214,
    "score": 1
   },
+  "c5d5af86dd96": {
+   "at": 1798805761.7191813,
+   "score": 2
+  },
   "c69732b2791f": {
    "at": 1797941707.2519214,
+   "score": 2
+  },
+  "c74b6fe77b91": {
+   "at": 1798805761.7191813,
    "score": 2
   },
   "c7865b21f1bf": {
@@ -12888,6 +13227,10 @@
    "at": 1797941707.2519214,
    "score": 2
   },
+  "cce10a8563c2": {
+   "at": 1798805761.7191813,
+   "score": 1
+  },
   "cfb81fe3bec1": {
    "at": 1798632918.1300447,
    "score": 2
@@ -12899,6 +13242,10 @@
   "d19c3a6668ba": {
    "at": 1798287290.187514,
    "score": 1
+  },
+  "d21217dbac86": {
+   "at": 1798805761.7191813,
+   "score": 3
   },
   "d341121690a4": {
    "at": 1798028129.371579,
@@ -13004,6 +13351,10 @@
    "at": 1797941707.2519214,
    "score": 2
   },
+  "e2666dca8ccd": {
+   "at": 1798805761.7191813,
+   "score": 2
+  },
   "e2885a0f86de": {
    "at": 1798632918.1300447,
    "score": 2
@@ -13026,6 +13377,10 @@
   },
   "e629b54f7f1f": {
    "at": 1798028129.371579,
+   "score": 2
+  },
+  "e64d30455e85": {
+   "at": 1798805761.7191813,
    "score": 2
   },
   "e6d38d20b5d6": {
@@ -13100,6 +13455,10 @@
    "at": 1798546505.64312,
    "score": 2
   },
+  "f7da89304853": {
+   "at": 1798805761.7191813,
+   "score": 3
+  },
   "f80cd409322f": {
    "at": 1798287290.187514,
    "score": 3
@@ -13125,7 +13484,7 @@
    "score": 2
   },
   "fb8d542ceaf8": {
-   "at": 1798719343.2905312,
+   "at": 1798805761.7191813,
    "score": 2
   },
   "fc4c0b97e7c0": {

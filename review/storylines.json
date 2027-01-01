@@ -5,6 +5,12 @@
   "name": "AI regulation",
   "started": 1798632918.1300447
  },
+ "canada-trade-war": {
+  "about": "Rising U.S. tariffs on Canadian cars and other goods, and Canada's response.",
+  "last": 1798805761.7191813,
+  "name": "Canada trade war",
+  "started": 1798805761.7191813
+ },
  "china-chip-exports": {
   "about": "The fight over selling advanced American A.I. chips to China.",
   "last": 1798632918.1300447,
@@ -25,19 +31,19 @@
  },
  "houthi-saudi-war": {
   "about": "Fighting between Yemen's Iran-allied Houthis and their foes, including strikes on Saudi Arabia.",
-  "last": 1798632918.1300447,
+  "last": 1798805761.7191813,
   "name": "Houthi war",
   "started": 1798373732.6473682
  },
  "iran-war": {
   "about": "The unresolved U.S.-Israeli war with Iran.",
-  "last": 1798719343.2905312,
+  "last": 1798805761.7191813,
   "name": "Iran war",
   "started": 1797941707.2519214
  },
  "israel-new-government": {
   "about": "Gadi Eisenkot's coalition takes power and Netanyahu's side pushes back.",
-  "last": 1798632918.1300447,
+  "last": 1798805761.7191813,
   "name": "Israel's new government",
   "started": 1797941707.2519214
  },
@@ -91,7 +97,7 @@
  },
  "us-cuba": {
   "about": "The Trump administration's pressure on Cuba.",
-  "last": 1798719343.2905312,
+  "last": 1798805761.7191813,
   "name": "U.S. and Cuba",
   "started": 1797941707.2519214
  },
